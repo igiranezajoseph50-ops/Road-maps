@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JavaScript Complete Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #050508;
+  --bg2: #0a0a12;
+  --card: #0f0f1a;
+  --border: rgba(255,255,255,0.07);
+  --yellow: #f7df1e;
+  --blue: #61dafb;
+  --green: #42b883;
+  --red: #ff4757;
+  --orange: #ff6b35;
+  --purple: #bd93f9;
+  --pink: #ff79c6;
+  --cyan: #00d2ff;
+  --white: #f8f8f2;
+  --muted: #4a5568;
+  --text: #cdd6f4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Exo 2',sans-serif;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* Scanline overlay */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+}
+
+/* Grid bg */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(247,223,30,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(247,223,30,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* Floating orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;animation:orbFloat 25s ease-in-out infinite alternate;}
+.o1{width:700px;height:700px;background:rgba(247,223,30,0.05);top:-300px;left:-200px;}
+.o2{width:500px;height:500px;background:rgba(97,218,251,0.05);top:30%;right:-200px;animation-delay:-10s;}
+.o3{width:400px;height:400px;background:rgba(189,147,249,0.04);bottom:-100px;left:40%;animation-delay:-18s;}
+@keyframes orbFloat{from{transform:translate(0,0)scale(1);}to{transform:translate(50px,40px)scale(1.15);}}
+
+/* Wrapper */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px 100px;}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding:80px 0 50px;
+}
+.hero-eyebrow{
+  font-family:'Orbitron',monospace;
+  font-size:10px;letter-spacing:6px;color:var(--yellow);
+  border:1px solid rgba(247,223,30,0.25);
+  display:inline-block;padding:6px 20px;border-radius:4px;
+  margin-bottom:28px;
+  background:rgba(247,223,30,0.04);
+  animation:fadeUp .5s ease both;
+}
+.hero-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(2.2rem,6vw,5rem);
+  font-weight:900;
+  line-height:1.05;
+  margin-bottom:16px;
+  animation:fadeUp .5s .1s ease both;
+}
+.hero-title span.js{color:var(--yellow);}
+.hero-title span.full{
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:13px;color:var(--muted);letter-spacing:3px;
+  animation:fadeUp .5s .2s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* Stats row */
+.stats{
+  display:flex;flex-wrap:wrap;gap:0;
+  margin:44px 0 56px;
+  border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  animation:fadeUp .5s .3s ease both;
+}
+.stat{
+  flex:1;min-width:100px;
+  padding:18px 16px;
+  text-align:center;
+  border-right:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.stat:last-child{border-right:none;}
+.stat-n{
+  font-family:'Orbitron',monospace;
+  font-size:26px;font-weight:900;
+  color:var(--yellow);
+}
+.stat-l{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+
+/* Control buttons */
+.controls{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-bottom:40px;
+}
+.btn{
+  padding:9px 20px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:rgba(255,255,255,0.03);
+  color:var(--text);
+  font-family:'Exo 2',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.btn:hover{background:rgba(255,255,255,0.08);border-color:var(--yellow);color:var(--yellow);}
+
+/* Phase label */
+.phase-label{
+  font-family:'Orbitron',monospace;
+  font-size:9px;letter-spacing:5px;
+  color:var(--muted);
+  margin:48px 0 20px;
+  padding-left:14px;
+  border-left:2px solid rgba(255,255,255,0.1);
+  text-transform:uppercase;
+}
+
+/* ===== STAGE CARD ===== */
+.stage{margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:border-color .3s;}
+.stage:hover{border-color:rgba(255,255,255,0.13);}
+.stage.open{border-color:rgba(255,255,255,0.15);}
+
+.stage-hdr{
+  display:flex;align-items:center;gap:16px;
+  padding:20px 26px;
+  cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:background .25s;
+  background:var(--card);
+  user-select:none;
+}
+.stage-hdr:hover{background:rgba(255,255,255,0.04);}
+.stage-hdr::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+}
+
+.s-icon{font-size:28px;flex-shrink:0;}
+.s-info{flex:1;}
+.s-tag{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:4px;font-weight:700;margin-bottom:5px;}
+.s-title{font-family:'Orbitron',monospace;font-size:16px;font-weight:700;color:var(--white);}
+.s-desc{font-size:11px;color:var(--muted);margin-top:4px;}
+.s-time{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px;}
+.s-arrow{font-size:16px;color:var(--muted);transition:transform .3s;flex-shrink:0;}
+.stage.open .s-arrow{transform:rotate(180deg);}
+
+.stage-body{display:none;background:#080810;border-top:1px solid var(--border);}
+.stage.open .stage-body{display:block;}
+
+/* Topic grid */
+.t-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:10px;
+  padding:20px;
+}
+.t-card{
+  padding:13px 16px;
+  background:rgba(255,255,255,0.025);
+  border-radius:8px;
+  border-left:3px solid;
+  transition:all .2s;
+}
+.t-card:hover{background:rgba(255,255,255,0.05);transform:translateX(4px);}
+.t-name{font-size:12px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.t-detail{font-size:10px;color:var(--muted);line-height:1.55;}
+
+/* Framework cards (larger) */
+.fw-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:14px;
+  padding:20px;
+}
+.fw-card{
+  padding:20px;
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  border-radius:10px;
+  transition:all .25s;
+}
+.fw-card:hover{background:rgba(255,255,255,0.05);transform:translateY(-3px);border-color:rgba(255,255,255,0.15);}
+.fw-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.fw-icon{font-size:22px;}
+.fw-name{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--white);}
+.fw-badge{font-size:9px;padding:2px 8px;border-radius:10px;margin-left:auto;font-weight:600;letter-spacing:1px;}
+.fw-items{list-style:none;}
+.fw-item{font-size:11px;color:#94a3b8;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.fw-item:last-child{border-bottom:none;}
+.fw-item::before{content:'› ';color:var(--muted);}
+
+/* Path cards */
+.path-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:14px;
+  padding:20px;
+}
+.path-card{
+  padding:20px;
+  border-radius:10px;
+  border:1px solid;
+  transition:all .25s;
+  cursor:default;
+}
+.path-card:hover{transform:translateY(-4px);filter:brightness(1.1);}
+.path-title{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;margin-bottom:12px;}
+.path-item{font-size:11px;color:#94a3b8;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.path-item:last-child{border-bottom:none;}
+.path-item::before{content:'→ ';}
+
+/* Section inner title */
+.inner-title{
+  font-family:'Orbitron',monospace;
+  font-size:11px;letter-spacing:3px;
+  color:var(--muted);
+  padding:16px 20px 0;
+  text-transform:uppercase;
+}
+
+/* Color themes per stage */
+.c-yellow .stage-hdr::before{background:var(--yellow);}
+.c-yellow .s-tag{color:var(--yellow);}
+.c-yellow .t-card{border-color:var(--yellow);}
+
+.c-blue .stage-hdr::before{background:var(--blue);}
+.c-blue .s-tag{color:var(--blue);}
+.c-blue .t-card{border-color:var(--blue);}
+
+.c-green .stage-hdr::before{background:var(--green);}
+.c-green .s-tag{color:var(--green);}
+.c-green .t-card{border-color:var(--green);}
+
+.c-orange .stage-hdr::before{background:var(--orange);}
+.c-orange .s-tag{color:var(--orange);}
+.c-orange .t-card{border-color:var(--orange);}
+
+.c-purple .stage-hdr::before{background:var(--purple);}
+.c-purple .s-tag{color:var(--purple);}
+.c-purple .t-card{border-color:var(--purple);}
+
+.c-pink .stage-hdr::before{background:var(--pink);}
+.c-pink .s-tag{color:var(--pink);}
+.c-pink .t-card{border-color:var(--pink);}
+
+.c-cyan .stage-hdr::before{background:var(--cyan);}
+.c-cyan .s-tag{color:var(--cyan);}
+.c-cyan .t-card{border-color:var(--cyan);}
+
+.c-red .stage-hdr::before{background:var(--red);}
+.c-red .s-tag{color:var(--red);}
+.c-red .t-card{border-color:var(--red);}
+
+/* Resources */
+.resources{
+  margin-top:56px;
+  padding:32px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.resources h2{
+  font-family:'Orbitron',monospace;
+  font-size:18px;font-weight:700;
+  color:var(--white);margin-bottom:24px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;}
+.res-a{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:8px;
+  text-decoration:none;color:var(--text);
+  font-size:12px;transition:all .2s;
+}
+.res-a:hover{background:rgba(255,255,255,0.07);border-color:var(--yellow);color:var(--yellow);transform:translateY(-2px);}
+.res-icon{font-size:18px;}
+.res-name{font-weight:700;font-size:12px;}
+.res-desc{font-size:10px;color:var(--muted);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#2d2d3d;border-radius:3px;}
+
+/* Footer */
+.footer{text-align:center;margin-top:60px;font-size:10px;color:var(--muted);letter-spacing:3px;font-family:'Orbitron',monospace;}
+
+@media(max-width:600px){
+  .t-grid,.fw-grid,.path-grid,.res-grid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+  .hero-title{font-size:1.8rem;}
+}
+</style>
+</head>
+<body>
+<div class="o1 orb"></div>
+<div class="o2 orb"></div>
+<div class="o3 orb"></div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">2026 COMPLETE EDITION · SAVE &amp; FOLLOW</div>
+  <h1 class="hero-title">
+    <span class="js">JS</span> <span class="full">JavaScript</span><br>Complete Roadmap
+  </h1>
+  <p class="hero-sub">FRONTEND · BACKEND · FULLSTACK · EVERY FRAMEWORK · ZERO TO EXPERT</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">12</div><div class="stat-l">STAGES</div></div>
+  <div class="stat"><div class="stat-n">120+</div><div class="stat-l">TOPICS</div></div>
+  <div class="stat"><div class="stat-n">50+</div><div class="stat-l">FRAMEWORKS</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">RUNTIMES</div></div>
+  <div class="stat"><div class="stat-n">18+</div><div class="stat-l">MONTHS</div></div>
+  <div class="stat"><div class="stat-n">∞</div><div class="stat-l">CAREER PATHS</div></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn" onclick="expandAll()">⚡ EXPAND ALL</button>
+  <button class="btn" onclick="collapseAll()">▪ COLLAPSE ALL</button>
+  <button class="btn" onclick="expandPhase('fe')">🎨 FRONTEND ONLY</button>
+  <button class="btn" onclick="expandPhase('be')">🖥 BACKEND ONLY</button>
+</div>
+
+<!-- ============================== -->
+<!--        PHASE: FOUNDATIONS      -->
+<!-- ============================== -->
+<div class="phase-label" id="fe">⬡ PHASE 1 — FOUNDATIONS (Month 0–2)</div>
+
+<!-- STAGE 1: HTML & CSS -->
+<div class="stage c-orange" id="s1">
+  <div class="stage-hdr" onclick="tog('s1')">
+    <span class="s-icon">🧱</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 1 · PRE-JAVASCRIPT</div>
+      <div class="s-title">HTML & CSS Mastery</div>
+      <div class="s-desc">The bedrock. You can't skip this.</div>
+      <div class="s-time">⏱ Month 0–1</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">HTML5 Semantics</div><div class="t-detail">article, section, nav, header, footer, figure, aside, main</div></div>
+      <div class="t-card"><div class="t-name">Forms & Validation</div><div class="t-detail">input types, required, pattern, fieldset, label, accessibility</div></div>
+      <div class="t-card"><div class="t-name">CSS Fundamentals</div><div class="t-detail">Box model, specificity, cascade, inheritance, units (rem/em/vh/vw)</div></div>
+      <div class="t-card"><div class="t-name">Flexbox</div><div class="t-detail">flex-direction, justify-content, align-items, flex-wrap, gap</div></div>
+      <div class="t-card"><div class="t-name">CSS Grid</div><div class="t-detail">grid-template, fr units, auto-fill, minmax, grid areas</div></div>
+      <div class="t-card"><div class="t-name">Responsive Design</div><div class="t-detail">Media queries, mobile-first, breakpoints, viewport meta</div></div>
+      <div class="t-card"><div class="t-name">CSS Variables</div><div class="t-detail">--custom-props, var(), :root, theming, dynamic changes</div></div>
+      <div class="t-card"><div class="t-name">CSS Animations</div><div class="t-detail">@keyframes, transition, transform, animation timing functions</div></div>
+      <div class="t-card"><div class="t-name">Accessibility (a11y)</div><div class="t-detail">ARIA roles, alt text, focus management, screen readers, contrast</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 2: JS Core -->
+<div class="stage c-yellow" id="s2">
+  <div class="stage-hdr" onclick="tog('s2')">
+    <span class="s-icon">⚡</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 2 · CORE LANGUAGE</div>
+      <div class="s-title">JavaScript Fundamentals</div>
+      <div class="s-desc">The language itself — before any framework</div>
+      <div class="s-time">⏱ Month 1–2</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">Variables & Scoping</div><div class="t-detail">var/let/const, hoisting, temporal dead zone, block scope</div></div>
+      <div class="t-card"><div class="t-name">Data Types</div><div class="t-detail">Primitive vs reference, typeof, null vs undefined, Symbol, BigInt</div></div>
+      <div class="t-card"><div class="t-name">Functions</div><div class="t-detail">declarations, expressions, arrow functions, default params, rest/spread</div></div>
+      <div class="t-card"><div class="t-name">Closures & Scope Chain</div><div class="t-detail">Lexical scope, closures, IIFE, module pattern</div></div>
+      <div class="t-card"><div class="t-name">Prototypes & this</div><div class="t-detail">Prototype chain, __proto__, call/apply/bind, this context rules</div></div>
+      <div class="t-card"><div class="t-name">ES6+ Classes</div><div class="t-detail">class, constructor, extends, super, static, private fields (#)</div></div>
+      <div class="t-card"><div class="t-name">Destructuring</div><div class="t-detail">Array & object destructuring, renaming, defaults, nested</div></div>
+      <div class="t-card"><div class="t-name">Promises & Async/Await</div><div class="t-detail">Promise, .then/.catch/.finally, async/await, Promise.all/race/allSettled</div></div>
+      <div class="t-card"><div class="t-name">Modules (ESM)</div><div class="t-detail">import/export, default vs named, dynamic import(), module bundling</div></div>
+      <div class="t-card"><div class="t-name">Error Handling</div><div class="t-detail">try/catch/finally, Error types, custom errors, async error handling</div></div>
+      <div class="t-card"><div class="t-name">Iterators & Generators</div><div class="t-detail">Symbol.iterator, for...of, function*, yield, async generators</div></div>
+      <div class="t-card"><div class="t-name">Proxy & Reflect</div><div class="t-detail">Intercept operations, traps, Reflect API, reactivity patterns</div></div>
+      <div class="t-card"><div class="t-name">Event Loop & Concurrency</div><div class="t-detail">Call stack, heap, Web APIs, microtask/macrotask queue, V8 internals</div></div>
+      <div class="t-card"><div class="t-name">DOM & Browser APIs</div><div class="t-detail">querySelector, events, fetch, localStorage, History API, Intersection Observer</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 3: TypeScript -->
+<div class="stage c-blue" id="s3">
+  <div class="stage-hdr" onclick="tog('s3')">
+    <span class="s-icon">🔷</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 3 · TYPED JAVASCRIPT</div>
+      <div class="s-title">TypeScript</div>
+      <div class="s-desc">Non-negotiable for modern JS development</div>
+      <div class="s-time">⏱ Month 2–3</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">Basic Types</div><div class="t-detail">string, number, boolean, null, undefined, any, unknown, never, void</div></div>
+      <div class="t-card"><div class="t-name">Interfaces & Types</div><div class="t-detail">interface vs type alias, extends, implements, intersection (&), union (|)</div></div>
+      <div class="t-card"><div class="t-name">Generics</div><div class="t-detail">T, constraints (extends), generic functions, generic classes, infer</div></div>
+      <div class="t-card"><div class="t-name">Utility Types</div><div class="t-detail">Partial, Required, Readonly, Pick, Omit, Record, ReturnType, Awaited</div></div>
+      <div class="t-card"><div class="t-name">Advanced Types</div><div class="t-detail">Conditional types, mapped types, template literal types, discriminated unions</div></div>
+      <div class="t-card"><div class="t-name">Decorators</div><div class="t-detail">Class/method/property decorators, experimentalDecorators, metadata</div></div>
+      <div class="t-card"><div class="t-name">tsconfig.json</div><div class="t-detail">strict mode, target, moduleResolution, paths, composite projects</div></div>
+      <div class="t-card"><div class="t-name">Type Checking Tools</div><div class="t-detail">mypy-equiv: tsc, ts-node, tsx, pyright, basedpyright</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!--      PHASE: FRONTEND           -->
+<!-- ============================== -->
+<div class="phase-label">🎨 PHASE 2 — FRONTEND FRAMEWORKS (Month 3–9)</div>
+
+<!-- STAGE 4: React Ecosystem -->
+<div class="stage c-blue" id="s4">
+  <div class="stage-hdr" onclick="tog('s4')">
+    <span class="s-icon">⚛️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 4 · FRONTEND KING</div>
+      <div class="s-title">React & Its Ecosystem</div>
+      <div class="s-desc">Most in-demand frontend skill on the planet</div>
+      <div class="s-time">⏱ Month 3–6</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="inner-title">▸ REACT CORE</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">JSX & Rendering</div><div class="t-detail">JSX syntax, Babel transform, React.createElement, reconciliation</div></div>
+      <div class="t-card"><div class="t-name">Components & Props</div><div class="t-detail">Functional components, prop types, children, composition pattern</div></div>
+      <div class="t-card"><div class="t-name">useState & useEffect</div><div class="t-detail">State updates, side effects, cleanup, dependency array gotchas</div></div>
+      <div class="t-card"><div class="t-name">useRef, useMemo, useCallback</div><div class="t-detail">DOM refs, memoization, performance optimization</div></div>
+      <div class="t-card"><div class="t-name">useContext & useReducer</div><div class="t-detail">Context API, reducer pattern, combining for state management</div></div>
+      <div class="t-card"><div class="t-name">Custom Hooks</div><div class="t-detail">useFetch, useLocalStorage, useDebounce — extracting logic</div></div>
+      <div class="t-card"><div class="t-name">React 19 Features</div><div class="t-detail">use() hook, Server Actions, useOptimistic, useFormStatus</div></div>
+      <div class="t-card"><div class="t-name">Error Boundaries</div><div class="t-detail">componentDidCatch, error boundary patterns, react-error-boundary</div></div>
+      <div class="t-card"><div class="t-name">Portals & Suspense</div><div class="t-detail">createPortal, Suspense + lazy, concurrent features</div></div>
+    </div>
+    <div class="inner-title">▸ REACT META-FRAMEWORKS</div>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">▲</span><span class="fw-name">Next.js 15</span><span class="fw-badge" style="background:rgba(255,255,255,0.08);color:#fff;">DOMINANT</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">App Router vs Pages Router</li>
+          <li class="fw-item">React Server Components (RSC)</li>
+          <li class="fw-item">Server Actions & mutations</li>
+          <li class="fw-item">SSR / SSG / ISR / PPR</li>
+          <li class="fw-item">Middleware & edge runtime</li>
+          <li class="fw-item">next/image, next/font, next/link</li>
+          <li class="fw-item">Vercel deployment & analytics</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">💿</span><span class="fw-name">Remix v2</span><span class="fw-badge" style="background:rgba(97,218,251,0.12);color:var(--blue);">RISING</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Nested routes & layouts</li>
+          <li class="fw-item">Loaders & actions pattern</li>
+          <li class="fw-item">Progressive enhancement</li>
+          <li class="fw-item">Form handling without JS</li>
+          <li class="fw-item">Error & catch boundaries</li>
+          <li class="fw-item">Multi-runtime support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner-title">▸ STATE MANAGEMENT</div>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🐻</span><span class="fw-name">Zustand</span><span class="fw-badge" style="background:rgba(66,184,131,0.12);color:var(--green);">RECOMMENDED</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Minimal boilerplate store</li>
+          <li class="fw-item">Slices pattern, middleware</li>
+          <li class="fw-item">Devtools, immer integration</li>
+          <li class="fw-item">Persist middleware (localStorage)</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🔧</span><span class="fw-name">Redux Toolkit</span><span class="fw-badge" style="background:rgba(189,147,249,0.12);color:var(--purple);">ENTERPRISE</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">createSlice, createAsyncThunk</li>
+          <li class="fw-item">RTK Query (data fetching)</li>
+          <li class="fw-item">Redux DevTools</li>
+          <li class="fw-item">Normalized state patterns</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">⚛</span><span class="fw-name">Jotai / Recoil</span><span class="fw-badge" style="background:rgba(255,107,53,0.12);color:var(--orange);">ATOMIC</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Atom-based state model</li>
+          <li class="fw-item">Derived atoms (selectors)</li>
+          <li class="fw-item">Suspense-friendly</li>
+          <li class="fw-item">Fine-grained re-renders</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🤖</span><span class="fw-name">XState</span><span class="fw-badge" style="background:rgba(255,121,198,0.12);color:var(--pink);">MACHINES</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Finite state machines</li>
+          <li class="fw-item">Statecharts, parallel states</li>
+          <li class="fw-item">Actor model</li>
+          <li class="fw-item">XState v5 + React integration</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner-title">▸ DATA FETCHING</div>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🔄</span><span class="fw-name">TanStack Query v5</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">useQuery, useMutation, useInfiniteQuery</li>
+          <li class="fw-item">Caching, background refetch, stale time</li>
+          <li class="fw-item">Optimistic updates</li>
+          <li class="fw-item">DevTools, SSR integration</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🌊</span><span class="fw-name">SWR</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Stale-while-revalidate strategy</li>
+          <li class="fw-item">useSWR hook, global config</li>
+          <li class="fw-item">Mutation, optimistic UI</li>
+          <li class="fw-item">Next.js-native integration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 5: Vue Ecosystem -->
+<div class="stage c-green" id="s5">
+  <div class="stage-hdr" onclick="tog('s5')">
+    <span class="s-icon">💚</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 5 · FRONTEND ALTERNATIVE</div>
+      <div class="s-title">Vue 3 & Nuxt 3</div>
+      <div class="s-desc">Elegant, approachable, powerful — massive in Asia & Europe</div>
+      <div class="s-time">⏱ Month 5–7</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">💚</span><span class="fw-name">Vue 3 Core</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Composition API (setup, ref, reactive)</li>
+          <li class="fw-item">Options API (data, methods, computed)</li>
+          <li class="fw-item">Lifecycle hooks</li>
+          <li class="fw-item">Directives: v-if, v-for, v-model, v-bind</li>
+          <li class="fw-item">Teleport, Suspense, Transition</li>
+          <li class="fw-item">Provide/Inject</li>
+          <li class="fw-item">Composables (useX pattern)</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🟩</span><span class="fw-name">Nuxt 3</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">File-based routing</li>
+          <li class="fw-item">Auto-imports</li>
+          <li class="fw-item">Server routes (Nitro engine)</li>
+          <li class="fw-item">SSR / SSG / SPA modes</li>
+          <li class="fw-item">Layers & modules system</li>
+          <li class="fw-item">useAsyncData, useFetch</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🍍</span><span class="fw-name">Pinia</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">defineStore, state, getters, actions</li>
+          <li class="fw-item">DevTools integration</li>
+          <li class="fw-item">Plugins, persistence</li>
+          <li class="fw-item">Composition store syntax</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🛣️</span><span class="fw-name">Vue Router 4</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Dynamic routes, params, query</li>
+          <li class="fw-item">Navigation guards (beforeEach)</li>
+          <li class="fw-item">Lazy loading routes</li>
+          <li class="fw-item">Nested routes & layouts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 6: Other Frontends -->
+<div class="stage c-pink" id="s6">
+  <div class="stage-hdr" onclick="tog('s6')">
+    <span class="s-icon">✨</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 6 · MODERN ALTERNATIVES</div>
+      <div class="s-title">Svelte · Angular · Solid · Astro</div>
+      <div class="s-desc">Cutting-edge frameworks reshaping the frontend landscape</div>
+      <div class="s-time">⏱ Month 6–9</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="fw-grid">
+      <div class="fw-card" style="border-top:3px solid #ff3e00;">
+        <div class="fw-top"><span class="fw-icon">🔥</span><span class="fw-name">Svelte 5 + SvelteKit</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Runes ($state, $derived, $effect)</li>
+          <li class="fw-item">No virtual DOM — compile-time reactivity</li>
+          <li class="fw-item">SvelteKit: file routing, form actions</li>
+          <li class="fw-item">Transitions & animations built-in</li>
+          <li class="fw-item">Stores, context, lifecycle</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #dd0031;">
+        <div class="fw-top"><span class="fw-icon">🅰️</span><span class="fw-name">Angular 18+</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Standalone components (no NgModule)</li>
+          <li class="fw-item">Signals-based reactivity</li>
+          <li class="fw-item">RxJS, Observables, operators</li>
+          <li class="fw-item">NgRx state management</li>
+          <li class="fw-item">Dependency injection, decorators</li>
+          <li class="fw-item">Angular CLI, Nx monorepo</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #446b9e;">
+        <div class="fw-top"><span class="fw-icon">💠</span><span class="fw-name">Solid.js</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Fine-grained reactivity (no vDOM)</li>
+          <li class="fw-item">createSignal, createEffect, createMemo</li>
+          <li class="fw-item">Stores, context, lazy components</li>
+          <li class="fw-item">SolidStart meta-framework</li>
+          <li class="fw-item">Extremely high performance</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #ff5d01;">
+        <div class="fw-top"><span class="fw-icon">🚀</span><span class="fw-name">Astro 5</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Islands architecture</li>
+          <li class="fw-item">Zero JS by default</li>
+          <li class="fw-item">Use React/Vue/Svelte together</li>
+          <li class="fw-item">Content collections, MDX</li>
+          <li class="fw-item">View Transitions API</li>
+          <li class="fw-item">SSR, SSG, hybrid modes</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #00b4d8;">
+        <div class="fw-top"><span class="fw-icon">⚡</span><span class="fw-name">Qwik + QwikCity</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Resumability (no hydration cost)</li>
+          <li class="fw-item">Lazy-load everything by default</li>
+          <li class="fw-item">$-prefixed reactive primitives</li>
+          <li class="fw-item">Edge-first architecture</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #325d79;">
+        <div class="fw-top"><span class="fw-icon">🔦</span><span class="fw-name">Lit (Web Components)</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">LitElement, LitHtml</li>
+          <li class="fw-item">Custom elements, shadow DOM</li>
+          <li class="fw-item">Reactive properties, decorators</li>
+          <li class="fw-item">Framework-agnostic components</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 7: UI Libraries & Styling -->
+<div class="stage c-purple" id="s7">
+  <div class="stage-hdr" onclick="tog('s7')">
+    <span class="s-icon">🎨</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 7 · STYLING & UI</div>
+      <div class="s-title">UI Libraries, Styling & Design Systems</div>
+      <div class="s-desc">Make it beautiful and accessible</div>
+      <div class="s-time">⏱ Month 4–8 (alongside frameworks)</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">💨</span><span class="fw-name">Tailwind CSS v4</span><span class="fw-badge" style="background:rgba(56,189,248,0.15);color:var(--blue);">#1 CHOICE</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Utility-first, JIT engine</li>
+          <li class="fw-item">CSS variables config (v4 change)</li>
+          <li class="fw-item">Arbitrary values, variants</li>
+          <li class="fw-item">Responsive & dark mode</li>
+          <li class="fw-item">Plugins, component extraction</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🌑</span><span class="fw-name">shadcn/ui</span><span class="fw-badge" style="background:rgba(66,184,131,0.15);color:var(--green);">TRENDING</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Copy-paste component model</li>
+          <li class="fw-item">Built on Radix UI primitives</li>
+          <li class="fw-item">Fully customizable source code</li>
+          <li class="fw-item">New York & Default themes</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🔵</span><span class="fw-name">Material UI (MUI v6)</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Google Material Design</li>
+          <li class="fw-item">sx prop, theme customization</li>
+          <li class="fw-item">Data Grid, Date Pickers</li>
+          <li class="fw-item">Joy UI (MUI alternative)</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🎪</span><span class="fw-name">Ant Design 5</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Enterprise-grade components</li>
+          <li class="fw-item">Design token system</li>
+          <li class="fw-item">ProComponents (tables, forms)</li>
+          <li class="fw-item">Huge component library</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🌸</span><span class="fw-name">Chakra UI v3</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Accessible by default</li>
+          <li class="fw-item">Panda CSS (new engine)</li>
+          <li class="fw-item">Themeable, composable</li>
+          <li class="fw-item">Dark mode built-in</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🎠</span><span class="fw-name">Radix UI + Headless UI</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Unstyled, accessible primitives</li>
+          <li class="fw-item">Dialog, Popover, Select, Tabs</li>
+          <li class="fw-item">WAI-ARIA compliant</li>
+          <li class="fw-item">Bring your own styles</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!--      PHASE: BACKEND            -->
+<!-- ============================== -->
+<div class="phase-label" id="be">🖥 PHASE 3 — BACKEND (Month 6–13)</div>
+
+<!-- STAGE 8: Node.js & Runtimes -->
+<div class="stage c-green" id="s8">
+  <div class="stage-hdr" onclick="tog('s8')">
+    <span class="s-icon">🟢</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 8 · RUNTIMES</div>
+      <div class="s-title">Node.js · Deno · Bun · Edge</div>
+      <div class="s-desc">JavaScript on the server — pick your runtime</div>
+      <div class="s-time">⏱ Month 6–8</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🟢</span><span class="fw-name">Node.js</span><span class="fw-badge" style="background:rgba(66,184,131,0.15);color:var(--green);">DOMINANT</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Event loop, libuv, V8 engine</li>
+          <li class="fw-item">fs, path, http, stream modules</li>
+          <li class="fw-item">npm / pnpm / yarn workspaces</li>
+          <li class="fw-item">Child processes, worker threads</li>
+          <li class="fw-item">Cluster module, PM2</li>
+          <li class="fw-item">Native ESM, CJS interop</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🦕</span><span class="fw-name">Deno 2</span><span class="fw-badge" style="background:rgba(97,218,251,0.12);color:var(--blue);">SECURE</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Secure by default (permissions)</li>
+          <li class="fw-item">Native TypeScript support</li>
+          <li class="fw-item">JSR package registry</li>
+          <li class="fw-item">Built-in tools (fmt, lint, test)</li>
+          <li class="fw-item">npm compat mode</li>
+          <li class="fw-item">Deno Deploy (edge)</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🍞</span><span class="fw-name">Bun</span><span class="fw-badge" style="background:rgba(255,107,53,0.12);color:var(--orange);">FASTEST</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">JavaScriptCore engine (Safari)</li>
+          <li class="fw-item">Built-in bundler, transpiler</li>
+          <li class="fw-item">Fast npm install (10x)</li>
+          <li class="fw-item">Built-in SQLite, .env</li>
+          <li class="fw-item">Bun.serve(), Bun.file()</li>
+          <li class="fw-item">Jest-compatible test runner</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">⚡</span><span class="fw-name">Cloudflare Workers</span><span class="fw-badge" style="background:rgba(255,121,198,0.12);color:var(--pink);">EDGE</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">V8 isolates (not containers)</li>
+          <li class="fw-item">KV, D1 (SQLite), R2 (S3)</li>
+          <li class="fw-item">Durable Objects</li>
+          <li class="fw-item">Wrangler CLI</li>
+          <li class="fw-item">Hono framework integration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 9: Backend Frameworks -->
+<div class="stage c-cyan" id="s9">
+  <div class="stage-hdr" onclick="tog('s9')">
+    <span class="s-icon">🖥️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 9 · BACKEND FRAMEWORKS</div>
+      <div class="s-title">Express · Fastify · NestJS · Hono · Elysia</div>
+      <div class="s-desc">Build APIs, microservices and server applications</div>
+      <div class="s-time">⏱ Month 7–11</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="fw-grid">
+      <div class="fw-card" style="border-top:3px solid #f7df1e;">
+        <div class="fw-top"><span class="fw-icon">🚂</span><span class="fw-name">Express.js</span><span class="fw-badge" style="background:rgba(247,223,30,0.12);color:var(--yellow);">LEARN FIRST</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Routing (GET/POST/PUT/DELETE)</li>
+          <li class="fw-item">Middleware chain pattern</li>
+          <li class="fw-item">Router, request/response objects</li>
+          <li class="fw-item">Error handling middleware</li>
+          <li class="fw-item">Static files, body-parser, cors</li>
+          <li class="fw-item">express-validator, multer (uploads)</li>
+          <li class="fw-item">REST API best practices</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #00b4d8;">
+        <div class="fw-top"><span class="fw-icon">⚡</span><span class="fw-name">Fastify v5</span><span class="fw-badge" style="background:rgba(0,180,216,0.12);color:var(--cyan);">PERFORMANCE</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">JSON schema validation (ajv)</li>
+          <li class="fw-item">Plugin system & decorators</li>
+          <li class="fw-item">Lifecycle hooks</li>
+          <li class="fw-item">Serialization speed</li>
+          <li class="fw-item">TypeScript-first support</li>
+          <li class="fw-item">fastify-swagger auto docs</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #ea2845;">
+        <div class="fw-top"><span class="fw-icon">🐈</span><span class="fw-name">NestJS</span><span class="fw-badge" style="background:rgba(234,40,69,0.12);color:var(--red);">ENTERPRISE</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Modules, Controllers, Providers</li>
+          <li class="fw-item">Dependency Injection (DI)</li>
+          <li class="fw-item">Guards, Interceptors, Pipes, Filters</li>
+          <li class="fw-item">TypeORM / Prisma integration</li>
+          <li class="fw-item">GraphQL (code-first / schema-first)</li>
+          <li class="fw-item">Microservices (TCP, Redis, Kafka)</li>
+          <li class="fw-item">OpenAPI / Swagger auto-gen</li>
+          <li class="fw-item">WebSockets, gRPC</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #ff6b35;">
+        <div class="fw-top"><span class="fw-icon">🔥</span><span class="fw-name">Hono</span><span class="fw-badge" style="background:rgba(255,107,53,0.12);color:var(--orange);">ULTRA-LIGHT</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Multi-runtime (Node, Deno, Bun, CF Workers)</li>
+          <li class="fw-item">Web-standard Request/Response</li>
+          <li class="fw-item">Middleware, routing, JSX renderer</li>
+          <li class="fw-item">RPC client (type-safe API calls)</li>
+          <li class="fw-item">~14kb bundle size</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #bd93f9;">
+        <div class="fw-top"><span class="fw-icon">🦋</span><span class="fw-name">Elysia (Bun-native)</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">End-to-end type safety</li>
+          <li class="fw-item">Eden Treaty (tRPC-like client)</li>
+          <li class="fw-item">Macro & lifecycle plugin system</li>
+          <li class="fw-item">Schema validation with TypeBox</li>
+          <li class="fw-item">Fastest JS HTTP framework</li>
+        </ul>
+      </div>
+      <div class="fw-card" style="border-top:3px solid #42b883;">
+        <div class="fw-top"><span class="fw-icon">🌿</span><span class="fw-name">AdonisJS v6</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Full MVC framework (Laravel-like)</li>
+          <li class="fw-item">Lucid ORM (Active Record)</li>
+          <li class="fw-item">Authentication, authorization</li>
+          <li class="fw-item">Bouncer (policies), Ally (OAuth)</li>
+          <li class="fw-item">Ace CLI, migrations, seeders</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner-title">▸ API PATTERNS</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">REST API Design</div><div class="t-detail">HTTP methods, status codes, versioning, HATEOAS, pagination</div></div>
+      <div class="t-card"><div class="t-name">GraphQL</div><div class="t-detail">Apollo Server/Client, schema, resolvers, subscriptions, dataloaders</div></div>
+      <div class="t-card"><div class="t-name">tRPC</div><div class="t-detail">End-to-end type safety, procedures, routers, React Query integration</div></div>
+      <div class="t-card"><div class="t-name">gRPC</div><div class="t-detail">Protocol buffers, service definitions, bidirectional streaming</div></div>
+      <div class="t-card"><div class="t-name">WebSockets</div><div class="t-detail">socket.io, ws library, rooms, namespaces, real-time patterns</div></div>
+      <div class="t-card"><div class="t-name">Authentication</div><div class="t-detail">JWT, sessions, OAuth2, Passport.js, Auth.js (NextAuth), Clerk</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 10: Databases -->
+<div class="stage c-orange" id="s10">
+  <div class="stage-hdr" onclick="tog('s10')">
+    <span class="s-icon">🗄️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 10 · DATABASES & ORM</div>
+      <div class="s-title">Databases, ORMs & Data Layer</div>
+      <div class="s-desc">Store, query, and manage your data</div>
+      <div class="s-time">⏱ Month 8–11</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🔺</span><span class="fw-name">Prisma ORM</span><span class="fw-badge" style="background:rgba(97,218,251,0.12);color:var(--blue);">RECOMMENDED</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">schema.prisma file</li>
+          <li class="fw-item">Type-safe generated client</li>
+          <li class="fw-item">Migrations & seed scripts</li>
+          <li class="fw-item">Prisma Studio (GUI)</li>
+          <li class="fw-item">Multi-db: PG, MySQL, SQLite, MongoDB</li>
+          <li class="fw-item">Prisma Accelerate (connection pooling)</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">💧</span><span class="fw-name">Drizzle ORM</span><span class="fw-badge" style="background:rgba(66,184,131,0.12);color:var(--green);">SQL-FIRST</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">TypeScript-native, zero abstractions</li>
+          <li class="fw-item">Write SQL, get types back</li>
+          <li class="fw-item">drizzle-kit migrations</li>
+          <li class="fw-item">Edge-compatible</li>
+          <li class="fw-item">Drizzle Studio</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🍃</span><span class="fw-name">Mongoose (MongoDB)</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Schema definition, models</li>
+          <li class="fw-item">Validation, middleware hooks</li>
+          <li class="fw-item">Populate (references)</li>
+          <li class="fw-item">Aggregation pipelines</li>
+          <li class="fw-item">Atlas Search integration</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🔷</span><span class="fw-name">TypeORM</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Active Record & Data Mapper</li>
+          <li class="fw-item">Entity decorators</li>
+          <li class="fw-item">Relations: OneToMany, ManyToMany</li>
+          <li class="fw-item">Migrations, synchronize</li>
+          <li class="fw-item">NestJS-native integration</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner-title">▸ DATABASES TO KNOW</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">PostgreSQL</div><div class="t-detail">JSONB, full-text search, indexes, CTE, window functions, RLS</div></div>
+      <div class="t-card"><div class="t-name">MySQL / MariaDB</div><div class="t-detail">InnoDB, transactions, stored procedures, replication</div></div>
+      <div class="t-card"><div class="t-name">MongoDB</div><div class="t-detail">Documents, collections, aggregation pipeline, Atlas</div></div>
+      <div class="t-card"><div class="t-name">Redis</div><div class="t-detail">Caching, pub/sub, queues, sessions, rate limiting, ioredis</div></div>
+      <div class="t-card"><div class="t-name">SQLite</div><div class="t-detail">Embedded DB, Turso (edge SQLite), LibSQL, Bun built-in</div></div>
+      <div class="t-card"><div class="t-name">Supabase / PlanetScale</div><div class="t-detail">Managed Postgres, row-level security, branching</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!--     PHASE: ADVANCED            -->
+<!-- ============================== -->
+<div class="phase-label">🔥 PHASE 4 — ADVANCED & PRODUCTION (Month 12–18+)</div>
+
+<!-- STAGE 11: Tooling & Testing -->
+<div class="stage c-purple" id="s11">
+  <div class="stage-hdr" onclick="tog('s11')">
+    <span class="s-icon">🧪</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 11 · TOOLING & TESTING</div>
+      <div class="s-title">Build Tools · Testing · CI/CD</div>
+      <div class="s-desc">Ship with confidence — automate everything</div>
+      <div class="s-time">⏱ Month 10–14</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="inner-title">▸ BUILD TOOLS</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">Vite</div><div class="t-detail">HMR, Rollup bundling, plugins, SSR mode, library mode</div></div>
+      <div class="t-card"><div class="t-name">Webpack 5</div><div class="t-detail">Module federation, loaders, plugins, code splitting, tree-shaking</div></div>
+      <div class="t-card"><div class="t-name">esbuild</div><div class="t-detail">Go-based, extremely fast, used inside Vite, API mode</div></div>
+      <div class="t-card"><div class="t-name">Turbopack</div><div class="t-detail">Rust-based, Next.js default, incremental bundling</div></div>
+      <div class="t-card"><div class="t-name">Rollup</div><div class="t-detail">ES module bundler, library publishing, tree-shaking</div></div>
+      <div class="t-card"><div class="t-name">Bun Bundler</div><div class="t-detail">Integrated bundler/transpiler, Bun.build() API</div></div>
+    </div>
+    <div class="inner-title">▸ TESTING</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">Vitest</div><div class="t-detail">Vite-native, Jest-compatible, ESM-first, in-source testing</div></div>
+      <div class="t-card"><div class="t-name">Jest</div><div class="t-detail">snapshots, mocking, coverage, fake timers, expect matchers</div></div>
+      <div class="t-card"><div class="t-name">Testing Library</div><div class="t-detail">Render, screen, fireEvent, userEvent — user-centric queries</div></div>
+      <div class="t-card"><div class="t-name">Cypress</div><div class="t-detail">E2E + component testing, time-travel debugger, cy.intercept()</div></div>
+      <div class="t-card"><div class="t-name">Playwright</div><div class="t-detail">Cross-browser, trace viewer, code generation, API testing</div></div>
+      <div class="t-card"><div class="t-name">Storybook</div><div class="t-detail">Component development, visual testing, docs, a11y addon</div></div>
+    </div>
+    <div class="inner-title">▸ CODE QUALITY & CI/CD</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">ESLint + Prettier</div><div class="t-detail">Flat config, custom rules, plugins, format-on-save</div></div>
+      <div class="t-card"><div class="t-name">Husky + lint-staged</div><div class="t-detail">Pre-commit hooks, run linters only on changed files</div></div>
+      <div class="t-card"><div class="t-name">GitHub Actions</div><div class="t-detail">Workflows, matrix builds, secrets, deployment gates</div></div>
+      <div class="t-card"><div class="t-name">Docker + Node.js</div><div class="t-detail">Multi-stage builds, .dockerignore, alpine images, compose</div></div>
+      <div class="t-card"><div class="t-name">Turborepo / Nx</div><div class="t-detail">Monorepo build orchestration, caching, task pipelines</div></div>
+      <div class="t-card"><div class="t-name">Changesets</div><div class="t-detail">Versioning, changelogs, npm publishing automation</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 12: Mobile, Desktop, Expert -->
+<div class="stage c-red" id="s12">
+  <div class="stage-hdr" onclick="tog('s12')">
+    <span class="s-icon">👑</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 12 · EXPERT TERRITORY</div>
+      <div class="s-title">Mobile · Desktop · Performance · Architecture</div>
+      <div class="s-desc">Go beyond the browser — master the full JS universe</div>
+      <div class="s-time">⏱ Month 14–18+</div>
+    </div>
+    <div class="s-arrow">▾</div>
+  </div>
+  <div class="stage-body">
+    <div class="inner-title">▸ MOBILE</div>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">📱</span><span class="fw-name">React Native</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">New Architecture (Fabric, TurboModules, JSI)</li>
+          <li class="fw-item">StyleSheet, FlatList, Navigation</li>
+          <li class="fw-item">Native modules & bridging</li>
+          <li class="fw-item">react-navigation, Reanimated</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🚀</span><span class="fw-name">Expo (SDK 52)</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Expo Router (file-based nav)</li>
+          <li class="fw-item">EAS Build & Submit</li>
+          <li class="fw-item">expo-modules API</li>
+          <li class="fw-item">Universal apps (web + native)</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">⚡</span><span class="fw-name">Ionic + Capacitor</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Web-based hybrid apps</li>
+          <li class="fw-item">Capacitor native APIs</li>
+          <li class="fw-item">Works with React/Vue/Angular</li>
+          <li class="fw-item">App Store deployment</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner-title">▸ DESKTOP</div>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🖥️</span><span class="fw-name">Electron</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Main + Renderer processes</li>
+          <li class="fw-item">IPC communication</li>
+          <li class="fw-item">Native APIs, tray, notifications</li>
+          <li class="fw-item">electron-builder packaging</li>
+        </ul>
+      </div>
+      <div class="fw-card">
+        <div class="fw-top"><span class="fw-icon">🦀</span><span class="fw-name">Tauri v2</span></div>
+        <ul class="fw-items">
+          <li class="fw-item">Rust backend, WebView frontend</li>
+          <li class="fw-item">3–10x smaller than Electron</li>
+          <li class="fw-item">Mobile support (iOS/Android)</li>
+          <li class="fw-item">Plugin system</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inner-title">▸ PERFORMANCE & ARCHITECTURE</div>
+    <div class="t-grid">
+      <div class="t-card"><div class="t-name">Core Web Vitals</div><div class="t-detail">LCP, CLS, INP — measure, audit, optimize with Lighthouse</div></div>
+      <div class="t-card"><div class="t-name">Code Splitting</div><div class="t-detail">Dynamic imports, lazy(), Suspense, route-based splitting</div></div>
+      <div class="t-card"><div class="t-name">Web Workers</div><div class="t-detail">comlink, heavy computation off main thread</div></div>
+      <div class="t-card"><div class="t-name">Service Workers & PWA</div><div class="t-detail">Offline support, caching strategies, push notifications</div></div>
+      <div class="t-card"><div class="t-name">Micro-frontends</div><div class="t-detail">Module Federation, single-spa, Bit — team-scale architecture</div></div>
+      <div class="t-card"><div class="t-name">WebAssembly (WASM)</div><div class="t-detail">Rust/C++ → WASM, wasm-bindgen, heavy compute in browser</div></div>
+      <div class="t-card"><div class="t-name">Design Patterns</div><div class="t-detail">Observer, Factory, Singleton, Command, Pub/Sub in JS</div></div>
+      <div class="t-card"><div class="t-name">System Design</div><div class="t-detail">Caching (Redis), CDN, load balancing, rate limiting, queues</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="resources">
+  <h2>📚 Essential Resources</h2>
+  <div class="res-grid">
+    <a class="res-a" href="https://developer.mozilla.org" target="_blank"><span class="res-icon">📘</span><div><div class="res-name">MDN Web Docs</div><div class="res-desc">The JS bible</div></div></a>
+    <a class="res-a" href="https://javascript.info" target="_blank"><span class="res-icon">📗</span><div><div class="res-name">javascript.info</div><div class="res-desc">Modern JS tutorial</div></div></a>
+    <a class="res-a" href="https://react.dev" target="_blank"><span class="res-icon">⚛️</span><div><div class="res-name">React Docs</div><div class="res-desc">Official new docs</div></div></a>
+    <a class="res-a" href="https://nextjs.org/docs" target="_blank"><span class="res-icon">▲</span><div><div class="res-name">Next.js Docs</div><div class="res-desc">App Router guide</div></div></a>
+    <a class="res-a" href="https://vuejs.org" target="_blank"><span class="res-icon">💚</span><div><div class="res-name">Vue 3 Docs</div><div class="res-desc">Composition API</div></div></a>
+    <a class="res-a" href="https://www.typescriptlang.org/docs" target="_blank"><span class="res-icon">🔷</span><div><div class="res-name">TypeScript Docs</div><div class="res-desc">Official handbook</div></div></a>
+    <a class="res-a" href="https://nodejs.org/docs" target="_blank"><span class="res-icon">🟢</span><div><div class="res-name">Node.js Docs</div><div class="res-desc">API reference</div></div></a>
+    <a class="res-a" href="https://prisma.io/docs" target="_blank"><span class="res-icon">🔺</span><div><div class="res-name">Prisma Docs</div><div class="res-desc">ORM guide</div></div></a>
+    <a class="res-a" href="https://roadmap.sh/javascript" target="_blank"><span class="res-icon">🗺️</span><div><div class="res-name">roadmap.sh</div><div class="res-desc">Visual roadmaps</div></div></a>
+    <a class="res-a" href="https://frontendmasters.com" target="_blank"><span class="res-icon">🎓</span><div><div class="res-name">Frontend Masters</div><div class="res-desc">Expert courses</div></div></a>
+    <a class="res-a" href="https://elysia.dev" target="_blank"><span class="res-icon">🦋</span><div><div class="res-name">Elysia Docs</div><div class="res-desc">Bun framework</div></div></a>
+    <a class="res-a" href="https://docs.nestjs.com" target="_blank"><span class="res-icon">🐈</span><div><div class="res-name">NestJS Docs</div><div class="res-desc">Enterprise Node</div></div></a>
+  </div>
+</div>
+
+<div class="footer">JAVASCRIPT COMPLETE ROADMAP 2026 · FRONTEND + BACKEND + FULLSTACK · SAVE FREELY</div>
+
+</div><!-- /wrap -->
+
+<script>
+function tog(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+function expandAll(){
+  document.querySelectorAll('.stage').forEach(s=>s.classList.add('open'));
+}
+function collapseAll(){
+  document.querySelectorAll('.stage').forEach(s=>s.classList.remove('open'));
+}
+function expandPhase(phase){
+  collapseAll();
+  if(phase==='fe'){
+    ['s1','s2','s3','s4','s5','s6','s7'].forEach(id=>document.getElementById(id).classList.add('open'));
+    document.getElementById('s1').scrollIntoView({behavior:'smooth'});
+  } else {
+    ['s8','s9','s10','s11','s12'].forEach(id=>document.getElementById(id).classList.add('open'));
+    document.getElementById('s8').scrollIntoView({behavior:'smooth'});
+  }
+}
+// Open first stage by default
+document.getElementById('s1').classList.add('open');
+</script>
+</body>
+</html>
