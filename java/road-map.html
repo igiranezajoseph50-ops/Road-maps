@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Java Complete Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@300;400;500&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0c0800;
+  --bg2:#120d00;
+  --card:#160f00;
+  --java:#f89820;
+  --java2:#e65c00;
+  --blue:#4db8ff;
+  --green:#56e39f;
+  --red:#ff4757;
+  --purple:#9b72cf;
+  --pink:#ff6b9d;
+  --teal:#00d4b4;
+  --yellow:#ffe066;
+  --border:rgba(248,152,32,0.12);
+  --text:#e8d5b0;
+  --muted:#5a4a30;
+  --white:#fff8ee;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+}
+
+/* Warm glow background */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% -10%,rgba(248,152,32,0.07) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 50%,rgba(230,92,0,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 80%,rgba(155,114,207,0.04) 0%,transparent 60%),
+    repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(248,152,32,0.01) 40px,rgba(248,152,32,0.01) 41px);
+}
+
+/* Duke mascot ASCII art */
+.duke{
+  position:fixed;right:20px;bottom:20px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;line-height:1.3;
+  color:rgba(248,152,32,0.15);
+  pointer-events:none;z-index:0;
+  white-space:pre;
+}
+
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 20px 100px;}
+
+/* ===== HERO ===== */
+.hero{
+  padding:72px 0 56px;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:40px;
+}
+.hero-left{}
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:4px;
+  color:var(--java);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--java);}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:900;
+  line-height:.95;
+  color:var(--white);
+  margin-bottom:20px;
+}
+.hero-title .accent{
+  background:linear-gradient(135deg,var(--java) 0%,var(--java2) 60%,var(--yellow) 100%);
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-desc{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--muted);
+  letter-spacing:2px;line-height:1.8;
+  max-width:500px;
+}
+.hero-right{
+  text-align:center;
+  flex-shrink:0;
+}
+.java-logo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(5rem,12vw,10rem);
+  font-weight:900;
+  line-height:1;
+  background:linear-gradient(180deg,var(--java) 0%,var(--java2) 50%,#8b3a00 100%);
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 60px rgba(248,152,32,0.4));
+  animation:pulse 3s ease-in-out infinite alternate;
+}
+@keyframes pulse{from{filter:drop-shadow(0 0 40px rgba(248,152,32,0.3));}to{filter:drop-shadow(0 0 80px rgba(248,152,32,0.6));}}
+.java-version{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:3px;color:var(--muted);
+  margin-top:6px;
+}
+
+.hero-divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--java),var(--java2),transparent);
+  margin:48px 0;
+  opacity:.3;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Stats */
+.stats{
+  display:flex;flex-wrap:wrap;gap:0;
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  margin-bottom:36px;
+}
+.stat{
+  flex:1;min-width:90px;
+  padding:18px 14px;text-align:center;
+  border-right:1px solid var(--border);
+  background:rgba(248,152,32,0.03);
+}
+.stat:last-child{border-right:none;}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;
+  color:var(--java);
+}
+.stat-l{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:3px;margin-top:4px;}
+
+/* Buttons */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.btn{
+  padding:9px 20px;
+  border:1px solid rgba(248,152,32,0.25);
+  border-radius:4px;
+  background:rgba(248,152,32,0.05);
+  color:var(--java);
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:1px;
+  cursor:pointer;transition:all .2s;
+}
+.btn:hover{background:rgba(248,152,32,0.12);border-color:var(--java);box-shadow:0 0 20px rgba(248,152,32,0.15);}
+
+/* Phase */
+.phase{
+  display:flex;align-items:center;gap:14px;
+  margin:52px 0 18px;
+}
+.phase-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+.phase-text{
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:5px;
+  color:var(--java);
+  white-space:nowrap;
+  padding:5px 14px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:rgba(248,152,32,0.04);
+}
+
+/* Stage */
+.stage{
+  margin-bottom:10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  transition:all .3s;
+}
+.stage:hover{border-color:rgba(248,152,32,0.25);}
+.stage.open{border-color:rgba(248,152,32,0.35);box-shadow:0 4px 40px rgba(248,152,32,0.05);}
+
+.shdr{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 24px;
+  cursor:pointer;
+  background:var(--card);
+  transition:background .2s;
+  position:relative;overflow:hidden;
+  user-select:none;
+}
+.shdr::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+.shdr:hover{background:rgba(248,152,32,0.04);}
+.shdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 2px 2px 0;}
+
+.s-icon{font-size:26px;flex-shrink:0;}
+.s-info{flex:1;}
+.s-tag{
+  font-family:'DM Mono',monospace;
+  font-size:8px;letter-spacing:4px;font-weight:500;
+  margin-bottom:4px;
+}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:var(--white);
+}
+.s-desc{font-size:12px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace;}
+.s-time{font-size:10px;color:var(--muted);margin-top:3px;font-family:'DM Mono',monospace;}
+.s-count{
+  font-family:'DM Mono',monospace;
+  font-size:9px;color:var(--muted);
+  padding:3px 10px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  flex-shrink:0;
+}
+.s-arr{font-size:12px;color:var(--muted);transition:transform .3s;flex-shrink:0;margin-left:8px;}
+.stage.open .s-arr{transform:rotate(180deg);}
+
+.sbody{display:none;background:#0e0800;border-top:1px solid var(--border);}
+.stage.open .sbody{display:block;}
+
+/* Topic grid */
+.tgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+  gap:8px;padding:18px;
+}
+.tc{
+  padding:12px 15px;
+  background:rgba(248,152,32,0.03);
+  border-radius:6px;
+  border-left:2px solid;
+  transition:all .2s;
+}
+.tc:hover{background:rgba(248,152,32,0.07);transform:translateX(3px);}
+.tn{font-size:12px;font-weight:700;color:var(--white);margin-bottom:3px;letter-spacing:.3px;}
+.td{font-size:10px;color:var(--muted);line-height:1.6;font-family:'DM Mono',monospace;}
+
+/* Framework cards */
+.fgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;padding:18px;
+}
+.fc{
+  padding:18px;
+  background:rgba(248,152,32,0.02);
+  border:1px solid var(--border);
+  border-radius:8px;
+  transition:all .25s;
+}
+.fc:hover{background:rgba(248,152,32,0.05);transform:translateY(-3px);border-color:rgba(248,152,32,0.2);}
+.fc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.fc-icon{font-size:20px;}
+.fc-name{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:700;color:var(--white);
+}
+.fc-badge{
+  font-family:'DM Mono',monospace;
+  font-size:8px;padding:2px 8px;border-radius:3px;
+  margin-left:auto;letter-spacing:1px;
+}
+.fc-items{list-style:none;}
+.fc-item{
+  font-size:10px;color:#7a6040;
+  padding:3px 0;
+  border-bottom:1px solid rgba(248,152,32,0.06);
+  font-family:'DM Mono',monospace;
+}
+.fc-item:last-child{border-bottom:none;}
+.fc-item::before{content:'→ ';color:var(--muted);}
+
+/* Inner title */
+.ititle{
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:5px;
+  color:var(--muted);
+  padding:14px 18px 2px;
+  text-transform:uppercase;
+}
+
+/* Code block */
+.codeblock{
+  margin:8px 18px 16px;
+  background:#080500;
+  border:1px solid rgba(248,152,32,0.08);
+  border-radius:6px;
+  padding:14px 18px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:#a08060;
+  line-height:1.75;
+  overflow-x:auto;
+}
+.kw{color:var(--java);}
+.cl{color:var(--yellow);}
+.cm{color:#3a3020;}
+.str{color:var(--green);}
+.an{color:var(--purple);}
+.fn{color:var(--blue);}
+.num{color:var(--pink);}
+
+/* Career path cards */
+.cgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px;padding:18px;
+}
+.cc-card{
+  padding:20px;border-radius:8px;
+  border:1px solid;transition:all .25s;
+}
+.cc-card:hover{transform:translateY(-4px);}
+.cc-title{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;
+  margin-bottom:14px;
+}
+.cc-item{
+  font-size:10px;color:#7a6040;
+  padding:4px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-family:'DM Mono',monospace;
+}
+.cc-item:last-child{border-bottom:none;}
+.cc-item::before{content:'✦ ';}
+
+/* Color themes */
+.co .shdr::before{background:var(--java);}
+.co .s-tag{color:var(--java);}
+.co .tc{border-color:var(--java);}
+.cb .shdr::before{background:var(--blue);}
+.cb .s-tag{color:var(--blue);}
+.cb .tc{border-color:var(--blue);}
+.cg .shdr::before{background:var(--green);}
+.cg .s-tag{color:var(--green);}
+.cg .tc{border-color:var(--green);}
+.cr .shdr::before{background:var(--red);}
+.cr .s-tag{color:var(--red);}
+.cr .tc{border-color:var(--red);}
+.cp .shdr::before{background:var(--purple);}
+.cp .s-tag{color:var(--purple);}
+.cp .tc{border-color:var(--purple);}
+.ct .shdr::before{background:var(--teal);}
+.ct .s-tag{color:var(--teal);}
+.ct .tc{border-color:var(--teal);}
+.cy .shdr::before{background:var(--yellow);}
+.cy .s-tag{color:var(--yellow);}
+.cy .tc{border-color:var(--yellow);}
+.ck .shdr::before{background:var(--pink);}
+.ck .s-tag{color:var(--pink);}
+.ck .tc{border-color:var(--pink);}
+
+/* Resources */
+.resources{
+  margin-top:56px;
+  padding:32px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.resources h2{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;
+  color:var(--white);margin-bottom:22px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.ra{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 15px;
+  background:rgba(248,152,32,0.03);
+  border:1px solid var(--border);
+  border-radius:6px;
+  text-decoration:none;color:var(--text);
+  font-size:12px;transition:all .2s;
+}
+.ra:hover{background:rgba(248,152,32,0.08);border-color:var(--java);color:var(--java);transform:translateY(-2px);}
+.ri{font-size:18px;}
+.rn{font-weight:700;font-size:12px;color:var(--white);}
+.rd{font-size:9px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace;}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#2a1a08;border-radius:3px;}
+
+.footer{
+  text-align:center;margin-top:60px;
+  font-size:9px;color:var(--muted);letter-spacing:4px;
+  font-family:'DM Mono',monospace;
+}
+
+@media(max-width:700px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .tgrid,.fgrid,.rgrid,.cgrid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+
+<div class="duke">  ☕
+ /|  |\
+/ |  | \
+  |  |
+  |__|</div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">2026 COMPLETE EDITION</div>
+      <h1 class="hero-title">
+        <span class="accent">Java</span><br>Developer<br>Roadmap
+      </h1>
+      <p class="hero-desc">
+        // Write Once, Run Anywhere<br>
+        // Zero → Enterprise Architect<br>
+        // Every Framework · Every Tool<br>
+        // Backend · Android · Cloud · Microservices
+      </p>
+    </div>
+    <div class="hero-right">
+      <div class="java-logo">☕</div>
+      <div class="java-version">JAVA 8 → 23 LTS</div>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">12</div><div class="stat-l">STAGES</div></div>
+  <div class="stat"><div class="stat-n">110+</div><div class="stat-l">TOPICS</div></div>
+  <div class="stat"><div class="stat-n">30+</div><div class="stat-l">FRAMEWORKS</div></div>
+  <div class="stat"><div class="stat-n">99%</div><div class="stat-l">ENTERPRISES</div></div>
+  <div class="stat"><div class="stat-n">JVM</div><div class="stat-l">PLATFORM</div></div>
+  <div class="stat"><div class="stat-n">18+</div><div class="stat-l">MONTHS</div></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn" onclick="expandAll()">☕ EXPAND ALL</button>
+  <button class="btn" onclick="collapseAll()">▪ COLLAPSE ALL</button>
+  <button class="btn" onclick="jump('core')">CORE JAVA</button>
+  <button class="btn" onclick="jump('backend')">BACKEND</button>
+  <button class="btn" onclick="jump('advanced')">ADVANCED</button>
+  <button class="btn" onclick="jump('enterprise')">ENTERPRISE</button>
+</div>
+
+<!-- ===================== -->
+<!--  PHASE 1: CORE JAVA  -->
+<!-- ===================== -->
+<div class="phase" id="core">
+  <div class="phase-line"></div>
+  <div class="phase-text">PHASE 01 · CORE JAVA (Month 0–3)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 1: Setup -->
+<div class="stage co" id="s1">
+  <div class="shdr" onclick="tog('s1')">
+    <span class="s-icon">⚙️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 01 · ENVIRONMENT</div>
+      <div class="s-title">Setup & Toolchain</div>
+      <div class="s-desc">// get your Java workshop ready</div>
+      <div class="s-time">⏱ Week 1</div>
+    </div>
+    <div class="s-count">10 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">JDK Installation</div><div class="td">JDK vs JRE vs JVM, OpenJDK, Oracle JDK, Eclipse Temurin, SDKMAN</div></div>
+      <div class="tc"><div class="tn">IDE Setup</div><div class="td">IntelliJ IDEA (recommended), Eclipse, VS Code + Extension Pack for Java</div></div>
+      <div class="tc"><div class="tn">Build Tools: Maven</div><div class="td">pom.xml, lifecycle phases, dependencies, plugins, repositories</div></div>
+      <div class="tc"><div class="tn">Build Tools: Gradle</div><div class="td">build.gradle (Groovy/Kotlin DSL), tasks, dependencies, Gradle wrapper</div></div>
+      <div class="tc"><div class="tn">JVM Architecture</div><div class="td">ClassLoader, bytecode, JIT compiler, HotSpot, GraalVM</div></div>
+      <div class="tc"><div class="tn">Compilation Process</div><div class="td">javac, .class files, classpath, JAR files, modules (JPMS)</div></div>
+      <div class="tc"><div class="tn">Java Versions</div><div class="td">LTS: Java 8, 11, 17, 21 — release cadence, feature flags, preview features</div></div>
+      <div class="tc"><div class="tn">Debugging in IDE</div><div class="td">Breakpoints, watch expressions, step over/into, evaluate, hot reload</div></div>
+      <div class="tc"><div class="tn">Version Control</div><div class="td">Git + Java projects, .gitignore for Maven/Gradle, monorepo vs multi-repo</div></div>
+      <div class="tc"><div class="tn">Package Structure</div><div class="td">src/main/java, src/test/java, packages naming conventions</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 2: Syntax -->
+<div class="stage cb" id="s2">
+  <div class="shdr" onclick="tog('s2')">
+    <span class="s-icon">📝</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 02 · FUNDAMENTALS</div>
+      <div class="s-title">Core Syntax & Language Basics</div>
+      <div class="s-desc">// the grammar of Java</div>
+      <div class="s-time">⏱ Month 1</div>
+    </div>
+    <div class="s-count">14 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Primitive Types</div><div class="td">byte, short, int, long, float, double, char, boolean — sizes & ranges</div></div>
+      <div class="tc"><div class="tn">Wrapper Classes</div><div class="td">Integer, Long, Double, Character, autoboxing, unboxing, valueOf, parseInt</div></div>
+      <div class="tc"><div class="tn">Variables & Scope</div><div class="td">local, instance, class (static), final, var (Java 10+), shadowing</div></div>
+      <div class="tc"><div class="tn">Operators</div><div class="td">Arithmetic, relational, logical, bitwise, shift, ternary, instanceof</div></div>
+      <div class="tc"><div class="tn">Control Flow</div><div class="td">if/else, switch (classic + enhanced), for, while, do-while, break, continue</div></div>
+      <div class="tc"><div class="tn">Arrays</div><div class="td">1D/multi-dimensional, Arrays class, array of objects, System.arraycopy</div></div>
+      <div class="tc"><div class="tn">Strings</div><div class="td">String pool, immutability, StringBuilder, StringBuffer, String methods, regex</div></div>
+      <div class="tc"><div class="tn">Methods</div><div class="td">Overloading, varargs, return types, static vs instance, pass-by-value</div></div>
+      <div class="tc"><div class="tn">Input / Output</div><div class="td">Scanner, System.in/out/err, printf, formatted strings, text blocks (Java 15+)</div></div>
+      <div class="tc"><div class="tn">Math Class</div><div class="td">Math.abs, pow, sqrt, floor, ceil, random, min, max</div></div>
+      <div class="tc"><div class="tn">Type Casting</div><div class="td">Widening vs narrowing, explicit cast, ClassCastException, casting objects</div></div>
+      <div class="tc"><div class="tn">Exception Basics</div><div class="td">try/catch/finally, throws, throw, checked vs unchecked, common exceptions</div></div>
+      <div class="tc"><div class="tn">Packages & Imports</div><div class="td">package declaration, import, wildcard import, static import, FQCN</div></div>
+      <div class="tc"><div class="tn">Access Modifiers</div><div class="td">public, private, protected, package-private — visibility rules</div></div>
+    </div>
+    <div class="ititle">// HELLO JAVA</div>
+    <div class="codeblock">
+<span class="kw">public class</span> <span class="cl">HelloWorld</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// Text block (Java 15+)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String msg = <span class="str">"""<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hello, Java World!<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Version: %d<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"""</span>.<span class="fn">formatted</span>(<span class="num">21</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.<span class="fn">println</span>(msg);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 3: OOP -->
+<div class="stage cg" id="s3">
+  <div class="shdr" onclick="tog('s3')">
+    <span class="s-icon">🏛️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 03 · OOP</div>
+      <div class="s-title">Object-Oriented Programming</div>
+      <div class="s-desc">// Java's soul — 4 pillars mastered</div>
+      <div class="s-time">⏱ Month 1–2</div>
+    </div>
+    <div class="s-count">14 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Classes & Objects</div><div class="td">class definition, new keyword, instance creation, object lifecycle</div></div>
+      <div class="tc"><div class="tn">Constructors</div><div class="td">Default, parameterized, constructor chaining (this()), copy constructor</div></div>
+      <div class="tc"><div class="tn">Encapsulation</div><div class="td">private fields, getters/setters, data hiding, JavaBean convention</div></div>
+      <div class="tc"><div class="tn">Inheritance</div><div class="td">extends, super(), method overriding, @Override, Object as root class</div></div>
+      <div class="tc"><div class="tn">Polymorphism</div><div class="td">Compile-time (overloading), runtime (overriding), upcasting, dynamic dispatch</div></div>
+      <div class="tc"><div class="tn">Abstraction</div><div class="td">abstract classes, abstract methods, template method pattern</div></div>
+      <div class="tc"><div class="tn">Interfaces</div><div class="td">interface, implements, default methods (Java 8), static interface methods</div></div>
+      <div class="tc"><div class="tn">Interface vs Abstract Class</div><div class="td">Multiple interface implementation, when to use which, sealed interfaces</div></div>
+      <div class="tc"><div class="tn">static Keyword</div><div class="td">Static fields, static methods, static blocks, static nested classes</div></div>
+      <div class="tc"><div class="tn">this & super</div><div class="td">this reference, super reference, constructor delegation, method calls</div></div>
+      <div class="tc"><div class="tn">Object Class Methods</div><div class="td">toString(), equals(), hashCode(), clone(), finalize() — overriding properly</div></div>
+      <div class="tc"><div class="tn">Nested Classes</div><div class="td">Static nested, inner, local, anonymous classes — use cases</div></div>
+      <div class="tc"><div class="tn">Enums</div><div class="td">enum with methods, fields, constructors, EnumSet, EnumMap, ordinal</div></div>
+      <div class="tc"><div class="tn">Records (Java 16+)</div><div class="td">record Person(String name, int age), compact constructor, immutability</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= -->
+<!--  PHASE 2: JAVA MASTERY  -->
+<!-- ======================= -->
+<div class="phase">
+  <div class="phase-line"></div>
+  <div class="phase-text">PHASE 02 · JAVA MASTERY (Month 3–7)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 4: Collections & Generics -->
+<div class="stage co" id="s4">
+  <div class="shdr" onclick="tog('s4')">
+    <span class="s-icon">📦</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 04 · COLLECTIONS</div>
+      <div class="s-title">Collections Framework & Generics</div>
+      <div class="s-desc">// the data structure library every Java dev lives in</div>
+      <div class="s-time">⏱ Month 2–3</div>
+    </div>
+    <div class="s-count">12 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Generics</div><div class="td">T, E, K, V, wildcards (? extends, ? super), bounded types, type erasure</div></div>
+      <div class="tc"><div class="tn">List Interface</div><div class="td">ArrayList, LinkedList, Vector, CopyOnWriteArrayList — when to use which</div></div>
+      <div class="tc"><div class="tn">Set Interface</div><div class="td">HashSet, LinkedHashSet, TreeSet — uniqueness, ordering, performance</div></div>
+      <div class="tc"><div class="tn">Map Interface</div><div class="td">HashMap, LinkedHashMap, TreeMap, Hashtable, ConcurrentHashMap</div></div>
+      <div class="tc"><div class="tn">Queue & Deque</div><div class="td">ArrayDeque, PriorityQueue, LinkedList as Queue, BlockingQueue</div></div>
+      <div class="tc"><div class="tn">Stack</div><div class="td">Deque as stack pattern, legacy Stack class, ArrayDeque preferred</div></div>
+      <div class="tc"><div class="tn">Collections Utility Class</div><div class="td">sort(), shuffle(), reverse(), frequency(), unmodifiableList(), synchronizedList()</div></div>
+      <div class="tc"><div class="tn">Comparable & Comparator</div><div class="td">compareTo(), Comparator.comparing(), chained comparators, reversed()</div></div>
+      <div class="tc"><div class="tn">Iterable & Iterator</div><div class="td">for-each loop internals, custom iterators, ListIterator, remove()</div></div>
+      <div class="tc"><div class="tn">Immutable Collections</div><div class="td">List.of(), Map.of(), Set.of() (Java 9+), Collections.unmodifiable*</div></div>
+      <div class="tc"><div class="tn">Optional (Java 8)</div><div class="td">Optional.of/empty/ofNullable, map, flatMap, orElse, ifPresent, filter</div></div>
+      <div class="tc"><div class="tn">Arrays vs Collections</div><div class="td">Arrays.asList(), List.copyOf(), toArray(), performance tradeoffs</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 5: Functional Java -->
+<div class="stage cr" id="s5">
+  <div class="shdr" onclick="tog('s5')">
+    <span class="s-icon">λ</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 05 · FUNCTIONAL</div>
+      <div class="s-title">Lambdas, Streams & Functional Java</div>
+      <div class="s-desc">// modern Java — write less, do more</div>
+      <div class="s-time">⏱ Month 3–4</div>
+    </div>
+    <div class="s-count">12 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Lambda Expressions</div><div class="td">(a, b) -> a + b syntax, effectively final, lambda vs anonymous class</div></div>
+      <div class="tc"><div class="tn">Functional Interfaces</div><div class="td">@FunctionalInterface, Function, Predicate, Consumer, Supplier, BiFunction</div></div>
+      <div class="tc"><div class="tn">Method References</div><div class="td">Class::method, instance::method, Class::new — four types</div></div>
+      <div class="tc"><div class="tn">Stream API</div><div class="td">stream(), parallelStream(), lazy evaluation, intermediate vs terminal ops</div></div>
+      <div class="tc"><div class="tn">Stream Intermediate Ops</div><div class="td">filter(), map(), flatMap(), sorted(), distinct(), limit(), skip(), peek()</div></div>
+      <div class="tc"><div class="tn">Stream Terminal Ops</div><div class="td">collect(), forEach(), reduce(), count(), min(), max(), findFirst(), anyMatch()</div></div>
+      <div class="tc"><div class="tn">Collectors</div><div class="td">toList(), toMap(), groupingBy(), partitioningBy(), joining(), counting()</div></div>
+      <div class="tc"><div class="tn">Parallel Streams</div><div class="td">parallelStream(), ForkJoinPool, when to use, thread-safety concerns</div></div>
+      <div class="tc"><div class="tn">Optional Chaining</div><div class="td">map(), flatMap(), filter(), or(), ifPresentOrElse(), stream()</div></div>
+      <div class="tc"><div class="tn">Function Composition</div><div class="td">andThen(), compose(), Predicate.and/or/negate()</div></div>
+      <div class="tc"><div class="tn">Comparator Lambdas</div><div class="td">Comparator.comparing(), thenComparing(), reversed(), naturalOrder()</div></div>
+      <div class="tc"><div class="tn">Map with Lambdas</div><div class="td">computeIfAbsent(), merge(), forEach(), replaceAll(), getOrDefault()</div></div>
+    </div>
+    <div class="ititle">// STREAMS IN ACTION</div>
+    <div class="codeblock">
+<span class="cm">// Get top 3 highest-paid engineers as list of names</span><br>
+List&lt;String&gt; result = employees.<span class="fn">stream</span>()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">filter</span>(e -> e.<span class="fn">getRole</span>().<span class="fn">equals</span>(<span class="str">"Engineer"</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">sorted</span>(Comparator.<span class="fn">comparingDouble</span>(Employee::getSalary).<span class="fn">reversed</span>())<br>
+&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">limit</span>(<span class="num">3</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">map</span>(Employee::getName)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;.<span class="fn">collect</span>(Collectors.<span class="fn">toList</span>());
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 6: Concurrency -->
+<div class="stage cp" id="s6">
+  <div class="shdr" onclick="tog('s6')">
+    <span class="s-icon">⚡</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 06 · CONCURRENCY</div>
+      <div class="s-title">Multithreading & Concurrency</div>
+      <div class="s-desc">// Java's superpower — and most dangerous area</div>
+      <div class="s-time">⏱ Month 4–6</div>
+    </div>
+    <div class="s-count">14 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Thread Basics</div><div class="td">Thread class, Runnable, Thread.start(), sleep(), join(), interrupt()</div></div>
+      <div class="tc"><div class="tn">Thread Lifecycle</div><div class="td">NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED</div></div>
+      <div class="tc"><div class="tn">Synchronization</div><div class="td">synchronized keyword, intrinsic locks, synchronized blocks vs methods</div></div>
+      <div class="tc"><div class="tn">volatile Keyword</div><div class="td">Visibility guarantee, no atomicity, happens-before, memory model</div></div>
+      <div class="tc"><div class="tn">ExecutorService</div><div class="td">ThreadPoolExecutor, Executors.newFixedThreadPool, submit, shutdown</div></div>
+      <div class="tc"><div class="tn">Future & Callable</div><div class="td">Callable<V>, Future.get(), isDone(), cancel(), ExecutionException</div></div>
+      <div class="tc"><div class="tn">CompletableFuture</div><div class="td">supplyAsync, thenApply, thenAccept, thenCombine, exceptionally, allOf</div></div>
+      <div class="tc"><div class="tn">java.util.concurrent</div><div class="td">ReentrantLock, ReadWriteLock, Semaphore, CountDownLatch, CyclicBarrier</div></div>
+      <div class="tc"><div class="tn">Concurrent Collections</div><div class="td">ConcurrentHashMap, CopyOnWriteArrayList, BlockingQueue, ConcurrentLinkedQueue</div></div>
+      <div class="tc"><div class="tn">Atomic Classes</div><div class="td">AtomicInteger, AtomicLong, AtomicReference, compareAndSet, getAndIncrement</div></div>
+      <div class="tc"><div class="tn">Thread-Local Storage</div><div class="td">ThreadLocal<T>, initialValue, set/get/remove, InheritableThreadLocal</div></div>
+      <div class="tc"><div class="tn">Fork/Join Framework</div><div class="td">ForkJoinPool, RecursiveTask, RecursiveAction, work-stealing algorithm</div></div>
+      <div class="tc"><div class="tn">Virtual Threads (Java 21)</div><div class="td">Project Loom, Thread.ofVirtual(), structured concurrency, carrier threads</div></div>
+      <div class="tc"><div class="tn">Common Problems</div><div class="td">Deadlock, livelock, starvation, race conditions — detection and prevention</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 7: Modern Java -->
+<div class="stage ct" id="s7">
+  <div class="shdr" onclick="tog('s7')">
+    <span class="s-icon">🆕</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 07 · MODERN JAVA</div>
+      <div class="s-title">Java 9–23 Modern Features</div>
+      <div class="s-desc">// Java grew up — don't use Java 8 patterns forever</div>
+      <div class="s-time">⏱ Month 5–7</div>
+    </div>
+    <div class="s-count">12 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Module System (Java 9)</div><div class="td">module-info.java, requires, exports, opens, services — JPMS</div></div>
+      <div class="tc"><div class="tn">var — Local Type Inference (Java 10)</div><div class="td">var x = new ArrayList<>(), limitations, readability guidelines</div></div>
+      <div class="tc"><div class="tn">Switch Expressions (Java 14)</div><div class="td">switch as expression, -> arrow syntax, yield, multiple labels</div></div>
+      <div class="tc"><div class="tn">Records (Java 16)</div><div class="td">Immutable data classes, compact constructors, custom accessors, with</div></div>
+      <div class="tc"><div class="tn">Sealed Classes (Java 17)</div><div class="td">sealed, permits, non-sealed — algebraic data types in Java</div></div>
+      <div class="tc"><div class="tn">Pattern Matching instanceof (Java 16)</div><div class="td">if (obj instanceof String s) — eliminating casts</div></div>
+      <div class="tc"><div class="tn">Pattern Matching switch (Java 21)</div><div class="td">case String s, case Point(int x, int y) — deconstruction patterns</div></div>
+      <div class="tc"><div class="tn">Text Blocks (Java 15)</div><div class="td">""" multiline strings, indentation stripping, formatted(), \</div></div>
+      <div class="tc"><div class="tn">Sequenced Collections (Java 21)</div><div class="td">SequencedCollection, SequencedMap — getFirst/getLast, reversed()</div></div>
+      <div class="tc"><div class="tn">Virtual Threads (Java 21)</div><div class="td">Lightweight threads, Project Loom, structured concurrency scope</div></div>
+      <div class="tc"><div class="tn">String API Improvements</div><div class="td">isBlank(), strip(), repeat(), lines(), indent() (Java 11–15)</div></div>
+      <div class="tc"><div class="tn">HTTP Client (Java 11)</div><div class="td">HttpClient, HttpRequest, HttpResponse, async calls, WebSocket</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= -->
+<!--  PHASE 3: BACKEND JAVA   -->
+<!-- ========================= -->
+<div class="phase" id="backend">
+  <div class="phase-line"></div>
+  <div class="phase-text">PHASE 03 · BACKEND FRAMEWORKS (Month 7–13)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 8: Spring Ecosystem -->
+<div class="stage co" id="s8">
+  <div class="shdr" onclick="tog('s8')">
+    <span class="s-icon">🌱</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 08 · SPRING ECOSYSTEM</div>
+      <div class="s-title">Spring Framework & Spring Boot</div>
+      <div class="s-desc">// the king of Java backend — most jobs require this</div>
+      <div class="s-time">⏱ Month 7–11</div>
+    </div>
+    <div class="s-count">massive</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ititle">▸ SPRING CORE</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">IoC & Dependency Injection</div><div class="td">@Component, @Service, @Repository, @Controller, @Bean, ApplicationContext</div></div>
+      <div class="tc"><div class="tn">@Autowired & DI Modes</div><div class="td">Constructor injection (preferred), setter, field injection, @Qualifier, @Primary</div></div>
+      <div class="tc"><div class="tn">Bean Lifecycle</div><div class="td">@PostConstruct, @PreDestroy, InitializingBean, scope: singleton, prototype</div></div>
+      <div class="tc"><div class="tn">Spring AOP</div><div class="td">Aspects, @Aspect, @Before/@After/@Around, pointcuts, cross-cutting concerns</div></div>
+      <div class="tc"><div class="tn">Spring Events</div><div class="td">ApplicationEvent, @EventListener, publishEvent(), async events</div></div>
+    </div>
+    <div class="ititle">▸ SPRING BOOT</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Auto-Configuration</div><div class="td">@SpringBootApplication, @EnableAutoConfiguration, spring.factories, conditions</div></div>
+      <div class="tc"><div class="tn">application.properties/yml</div><div class="td">@Value, @ConfigurationProperties, profiles, environment variables, externalized config</div></div>
+      <div class="tc"><div class="tn">Actuator</div><div class="td">Health, metrics, info, env endpoints — monitoring and ops</div></div>
+      <div class="tc"><div class="tn">Embedded Servers</div><div class="td">Tomcat, Jetty, Undertow — configuration, SSL, HTTP/2</div></div>
+    </div>
+    <div class="ititle">▸ SPRING WEB MVC / REST</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">REST Controllers</div><div class="td">@RestController, @RequestMapping, @GetMapping/@PostMapping etc., @PathVariable</div></div>
+      <div class="tc"><div class="tn">Request/Response</div><div class="td">@RequestBody, @ResponseBody, @RequestParam, ResponseEntity, HttpStatus</div></div>
+      <div class="tc"><div class="tn">Exception Handling</div><div class="td">@ControllerAdvice, @ExceptionHandler, ProblemDetail (RFC 7807), @ResponseStatus</div></div>
+      <div class="tc"><div class="tn">Validation</div><div class="td">@Valid, @NotNull, @Size, @Email, Bean Validation (Jakarta), BindingResult</div></div>
+      <div class="tc"><div class="tn">Filters & Interceptors</div><div class="td">OncePerRequestFilter, HandlerInterceptor, filter chain, request logging</div></div>
+    </div>
+    <div class="ititle">▸ SPRING DATA</div>
+    <div class="fgrid">
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🗄️</span><span class="fc-name">Spring Data JPA</span><span class="fc-badge" style="background:rgba(248,152,32,0.12);color:var(--java);">ESSENTIAL</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">JpaRepository, CrudRepository</li>
+          <li class="fc-item">@Entity, @Table, @Column, @Id</li>
+          <li class="fc-item">Relationships: @OneToMany, @ManyToMany</li>
+          <li class="fc-item">JPQL & @Query, named queries</li>
+          <li class="fc-item">Derived query methods (findByName...)</li>
+          <li class="fc-item">Pagination (Pageable, Page)</li>
+          <li class="fc-item">Projections, DTO mapping</li>
+          <li class="fc-item">@Transactional, transaction propagation</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🍃</span><span class="fc-name">Spring Data MongoDB</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">MongoRepository</li>
+          <li class="fc-item">@Document, @Field annotations</li>
+          <li class="fc-item">MongoTemplate for complex queries</li>
+          <li class="fc-item">Aggregation pipelines</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">⚡</span><span class="fc-name">Spring Data Redis</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">RedisTemplate, StringRedisTemplate</li>
+          <li class="fc-item">@Cacheable, @CacheEvict, @CachePut</li>
+          <li class="fc-item">Pub/Sub with Redis</li>
+          <li class="fc-item">Session management</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ititle">▸ SPRING SECURITY</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">SecurityFilterChain</div><div class="td">HttpSecurity, authorizeHttpRequests, securityMatcher, CSRF config</div></div>
+      <div class="tc"><div class="tn">Authentication</div><div class="td">UserDetailsService, PasswordEncoder (BCrypt), AuthenticationProvider</div></div>
+      <div class="tc"><div class="tn">JWT Authentication</div><div class="td">JWT token generation/validation, JwtDecoder, BearerTokenAuthentication</div></div>
+      <div class="tc"><div class="tn">OAuth2 / OIDC</div><div class="td">spring-security-oauth2-client, Keycloak, Auth0, Google provider</div></div>
+      <div class="tc"><div class="tn">Method Security</div><div class="td">@PreAuthorize, @PostAuthorize, @Secured, @RolesAllowed</div></div>
+    </div>
+    <div class="ititle">▸ SPRING REACTIVE (WebFlux)</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Project Reactor</div><div class="td">Mono<T>, Flux<T>, subscribe(), map(), flatMap(), zip(), merge()</div></div>
+      <div class="tc"><div class="tn">WebFlux Controllers</div><div class="td">@RestController reactive, Router functions, functional endpoints</div></div>
+      <div class="tc"><div class="tn">Reactive Data</div><div class="td">R2DBC (reactive SQL), ReactiveMongoRepository, WebClient</div></div>
+      <div class="tc"><div class="tn">Backpressure</div><div class="td">Publisher, Subscriber, Subscription, request(n) — reactive streams spec</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 9: Other Frameworks -->
+<div class="stage cy" id="s9">
+  <div class="shdr" onclick="tog('s9')">
+    <span class="s-icon">🔥</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 09 · ALTERNATIVE FRAMEWORKS</div>
+      <div class="s-title">Quarkus · Micronaut · Helidon · Jakarta EE</div>
+      <div class="s-desc">// cloud-native, fast-startup Java alternatives</div>
+      <div class="s-time">⏱ Month 10–13</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="fgrid">
+      <div class="fc" style="border-top:3px solid #4695eb;">
+        <div class="fc-top"><span class="fc-icon">⚡</span><span class="fc-name">Quarkus</span><span class="fc-badge" style="background:rgba(70,149,235,0.12);color:#4695eb;">CLOUD-NATIVE #1</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Supersonic, subatomic Java</li>
+          <li class="fc-item">Native image via GraalVM</li>
+          <li class="fc-item">Dev mode (live reload)</li>
+          <li class="fc-item">Panache ORM (active record)</li>
+          <li class="fc-item">Quarkus REST (RESTEasy Reactive)</li>
+          <li class="fc-item">SmallRye: config, fault-tolerance, health</li>
+          <li class="fc-item">Kubernetes-native extensions</li>
+          <li class="fc-item">Vert.x integration</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid #29b6f6;">
+        <div class="fc-top"><span class="fc-icon">🔬</span><span class="fc-name">Micronaut</span><span class="fc-badge" style="background:rgba(41,182,246,0.12);color:#29b6f6;">LOW MEMORY</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Compile-time DI (no reflection)</li>
+          <li class="fc-item">Ultra-fast startup time</li>
+          <li class="fc-item">Micronaut Data (compile-time queries)</li>
+          <li class="fc-item">GraalVM native support</li>
+          <li class="fc-item">Serverless-friendly</li>
+          <li class="fc-item">AOP at compile time</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--java);">
+        <div class="fc-top"><span class="fc-icon">☁️</span><span class="fc-name">Helidon</span><span class="fc-badge" style="background:rgba(248,152,32,0.12);color:var(--java);">ORACLE</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Helidon SE (reactive, no framework)</li>
+          <li class="fc-item">Helidon MP (MicroProfile)</li>
+          <li class="fc-item">Virtual threads (Níma)</li>
+          <li class="fc-item">gRPC support</li>
+          <li class="fc-item">OpenAPI integration</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--purple);">
+        <div class="fc-top"><span class="fc-icon">🏢</span><span class="fc-name">Jakarta EE 10</span><span class="fc-badge" style="background:rgba(155,114,207,0.12);color:var(--purple);">ENTERPRISE</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Jakarta Servlet, JSP, JSF</li>
+          <li class="fc-item">EJB, CDI (Context & DI)</li>
+          <li class="fc-item">JAX-RS (REST), JAX-WS (SOAP)</li>
+          <li class="fc-item">JPA (Hibernate, EclipseLink)</li>
+          <li class="fc-item">JMS (message-driven beans)</li>
+          <li class="fc-item">WildFly, Payara, GlassFish, TomEE</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--  PHASE 4: ADVANCED/EXPERT  -->
+<!-- ========================== -->
+<div class="phase" id="advanced">
+  <div class="phase-line"></div>
+  <div class="phase-text">PHASE 04 · ADVANCED JAVA (Month 11–16)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 10: Databases & Persistence -->
+<div class="stage cg" id="s10">
+  <div class="shdr" onclick="tog('s10')">
+    <span class="s-icon">🗄️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 10 · PERSISTENCE</div>
+      <div class="s-title">Databases, JPA, Hibernate & ORM</div>
+      <div class="s-desc">// how Java talks to databases</div>
+      <div class="s-time">⏱ Month 8–12</div>
+    </div>
+    <div class="s-count">12 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">JDBC</div><div class="td">DriverManager, Connection, PreparedStatement, ResultSet, connection pooling</div></div>
+      <div class="tc"><div class="tn">Hibernate ORM</div><div class="td">SessionFactory, Session, HQL, Criteria API, N+1 problem, fetch strategies</div></div>
+      <div class="tc"><div class="tn">JPA Entity Mapping</div><div class="td">@Entity, @Table, @Column, @Embedded, inheritance strategies (SINGLE_TABLE etc.)</div></div>
+      <div class="tc"><div class="tn">JPA Relationships</div><div class="td">@OneToOne, @OneToMany, @ManyToOne, @ManyToMany, cascade, orphanRemoval</div></div>
+      <div class="tc"><div class="tn">Lazy vs Eager Loading</div><div class="td">FetchType.LAZY/EAGER, LazyInitializationException, fetch joins, entity graphs</div></div>
+      <div class="tc"><div class="tn">JPQL & Criteria API</div><div class="td">SELECT e FROM Employee e, named queries, CriteriaBuilder, type-safe queries</div></div>
+      <div class="tc"><div class="tn">Database Migrations</div><div class="td">Flyway, Liquibase — versioned migrations, rollback, Java-based migrations</div></div>
+      <div class="tc"><div class="tn">Connection Pooling</div><div class="td">HikariCP (default Spring Boot), C3P0, DBCP2 — pool configuration</div></div>
+      <div class="tc"><div class="tn">Transactions</div><div class="td">ACID, @Transactional propagation (REQUIRED, REQUIRES_NEW), isolation levels</div></div>
+      <div class="tc"><div class="tn">jOOQ</div><div class="td">Type-safe SQL DSL, code generation, complex queries, no ORM overhead</div></div>
+      <div class="tc"><div class="tn">NoSQL with Java</div><div class="td">MongoDB Java driver, Redis Jedis/Lettuce, Cassandra Driver, Elasticsearch</div></div>
+      <div class="tc"><div class="tn">Database Testing</div><div class="td">H2 in-memory, Testcontainers, @DataJpaTest, @Sql annotation</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 11: Testing -->
+<div class="stage ck" id="s11">
+  <div class="shdr" onclick="tog('s11')">
+    <span class="s-icon">🧪</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 11 · TESTING</div>
+      <div class="s-title">Testing, Quality & CI/CD</div>
+      <div class="s-desc">// a Java dev who can't test is half a developer</div>
+      <div class="s-time">⏱ Month 9–13</div>
+    </div>
+    <div class="s-count">12 topics</div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">JUnit 5</div><div class="td">@Test, @BeforeEach, @AfterEach, @Nested, @ParameterizedTest, assertions</div></div>
+      <div class="tc"><div class="tn">Mockito</div><div class="td">@Mock, @InjectMocks, when().thenReturn(), verify(), ArgumentCaptor, spy()</div></div>
+      <div class="tc"><div class="tn">Spring Boot Test</div><div class="td">@SpringBootTest, @WebMvcTest, @DataJpaTest, MockMvc, @MockBean</div></div>
+      <div class="tc"><div class="tn">Integration Testing</div><div class="td">Testcontainers (real DB in Docker), RestAssured, WireMock</div></div>
+      <div class="tc"><div class="tn">TDD</div><div class="td">Red-Green-Refactor cycle, test first, design through tests</div></div>
+      <div class="tc"><div class="tn">AssertJ</div><div class="td">Fluent assertions, assertThat().isEqualTo(), soft assertions</div></div>
+      <div class="tc"><div class="tn">Code Coverage</div><div class="td">JaCoCo, line/branch coverage, coverage gates in CI, SonarQube</div></div>
+      <div class="tc"><div class="tn">Static Analysis</div><div class="td">SpotBugs, PMD, Checkstyle, SonarLint, ErrorProne</div></div>
+      <div class="tc"><div class="tn">Performance Testing</div><div class="td">JMH (microbenchmarks), Gatling (load testing), JMeter</div></div>
+      <div class="tc"><div class="tn">Maven/Gradle Testing</div><div class="td">Surefire (unit), Failsafe (integration), test profiles, skip flags</div></div>
+      <div class="tc"><div class="tn">GitHub Actions for Java</div><div class="td">setup-java action, cache Maven/Gradle, matrix builds, deploy to registry</div></div>
+      <div class="tc"><div class="tn">Docker for Java</div><div class="td">Multi-stage Dockerfile, distroless images, JLink custom runtime, Jib plugin</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 12: Enterprise & Expert -->
+<div class="stage co" id="s12">
+  <div class="shdr" onclick="tog('s12')">
+    <span class="s-icon">👑</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 12 · EXPERT & ENTERPRISE</div>
+      <div class="s-title">Microservices, Cloud & Architecture</div>
+      <div class="s-desc">// where senior Java developers live</div>
+      <div class="s-time">⏱ Month 13–18+</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody" id="enterprise">
+    <div class="ititle">▸ MICROSERVICES PATTERNS</div>
+    <div class="fgrid">
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🌩️</span><span class="fc-name">Spring Cloud</span><span class="fc-badge" style="background:rgba(248,152,32,0.12);color:var(--java);">STANDARD</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Eureka Service Discovery</li>
+          <li class="fc-item">Spring Cloud Gateway (API gateway)</li>
+          <li class="fc-item">Config Server (centralized config)</li>
+          <li class="fc-item">Feign Client (declarative REST)</li>
+          <li class="fc-item">Resilience4j (circuit breaker, retry)</li>
+          <li class="fc-item">Sleuth + Zipkin (distributed tracing)</li>
+          <li class="fc-item">Spring Cloud LoadBalancer</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">📨</span><span class="fc-name">Messaging</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Apache Kafka + Spring Kafka</li>
+          <li class="fc-item">RabbitMQ + Spring AMQP</li>
+          <li class="fc-item">ActiveMQ, IBM MQ (JMS)</li>
+          <li class="fc-item">Spring Cloud Stream (abstraction)</li>
+          <li class="fc-item">Event-driven architecture patterns</li>
+          <li class="fc-item">Outbox pattern, saga pattern</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">☸️</span><span class="fc-name">Cloud & Kubernetes</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Docker + Java production builds</li>
+          <li class="fc-item">Kubernetes deployments, services</li>
+          <li class="fc-item">Helm charts for Spring apps</li>
+          <li class="fc-item">GraalVM native images</li>
+          <li class="fc-item">AWS SDK for Java v2</li>
+          <li class="fc-item">AWS Lambda with Java (SnapStart)</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🔍</span><span class="fc-name">Observability</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Micrometer metrics</li>
+          <li class="fc-item">Prometheus + Grafana dashboards</li>
+          <li class="fc-item">OpenTelemetry Java agent</li>
+          <li class="fc-item">ELK stack (logs)</li>
+          <li class="fc-item">Spring Boot Actuator endpoints</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ititle">▸ JVM INTERNALS & PERFORMANCE</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Garbage Collection</div><div class="td">G1GC, ZGC, Shenandoah, Serial/Parallel, GC tuning flags, GC logs</div></div>
+      <div class="tc"><div class="tn">JVM Profiling</div><div class="td">JFR (Java Flight Recorder), JMC, async-profiler, heap dumps, thread dumps</div></div>
+      <div class="tc"><div class="tn">Memory Leaks</div><div class="td">Heap analysis, Eclipse MAT, VisualVM, memory-sensitive caches</div></div>
+      <div class="tc"><div class="tn">JVM Flags</div><div class="td">-Xms/-Xmx, -XX:+UseZGC, -XX:MaxGCPauseMillis, -Xss, -verbose:gc</div></div>
+      <div class="tc"><div class="tn">Project Valhalla</div><div class="td">Value types, primitive classes — upcoming JVM performance revolution</div></div>
+      <div class="tc"><div class="tn">GraalVM</div><div class="td">Native image, polyglot, Truffle framework, AOT compilation</div></div>
+    </div>
+
+    <div class="ititle">▸ CAREER PATHS</div>
+    <div class="cgrid">
+      <div class="cc-card" style="border-color:rgba(248,152,32,0.25);background:rgba(248,152,32,0.03);">
+        <div class="cc-title" style="color:var(--java);">🌱 Backend Engineer</div>
+        <div class="cc-item">Spring Boot REST APIs</div>
+        <div class="cc-item">Microservices architecture</div>
+        <div class="cc-item">Database design & ORM</div>
+        <div class="cc-item">CI/CD pipelines</div>
+        <div class="cc-item">Most in-demand Java role</div>
+      </div>
+      <div class="cc-card" style="border-color:rgba(86,227,159,0.25);background:rgba(86,227,159,0.03);">
+        <div class="cc-title" style="color:var(--green);">📱 Android Developer</div>
+        <div class="cc-item">Android SDK + Jetpack</div>
+        <div class="cc-item">Activities, Fragments, Compose</div>
+        <div class="cc-item">Room DB, Retrofit, Hilt</div>
+        <div class="cc-item">Google Play publishing</div>
+        <div class="cc-item">Kotlin is preferred now</div>
+      </div>
+      <div class="cc-card" style="border-color:rgba(77,184,255,0.25);background:rgba(77,184,255,0.03);">
+        <div class="cc-title" style="color:var(--blue);">🏢 Enterprise Architect</div>
+        <div class="cc-item">System design at scale</div>
+        <div class="cc-item">Jakarta EE / Spring</div>
+        <div class="cc-item">Integration patterns (EIP)</div>
+        <div class="cc-item">SOA, ESB, APIs governance</div>
+        <div class="cc-item">Highest-paid Java role</div>
+      </div>
+      <div class="cc-card" style="border-color:rgba(255,71,87,0.25);background:rgba(255,71,87,0.03);">
+        <div class="cc-title" style="color:var(--red);">📊 Big Data Engineer</div>
+        <div class="cc-item">Apache Spark (Java API)</div>
+        <div class="cc-item">Hadoop ecosystem</div>
+        <div class="cc-item">Apache Flink (streaming)</div>
+        <div class="cc-item">Kafka Streams</div>
+        <div class="cc-item">Data pipelines at scale</div>
+      </div>
+      <div class="cc-card" style="border-color:rgba(155,114,207,0.25);background:rgba(155,114,207,0.03);">
+        <div class="cc-title" style="color:var(--purple);">☁️ Cloud/DevOps Java</div>
+        <div class="cc-item">AWS / GCP / Azure SDKs</div>
+        <div class="cc-item">Quarkus / Micronaut native</div>
+        <div class="cc-item">Kubernetes + Helm</div>
+        <div class="cc-item">Serverless Java (Lambda)</div>
+        <div class="cc-item">GraalVM native images</div>
+      </div>
+      <div class="cc-card" style="border-color:rgba(0,212,180,0.25);background:rgba(0,212,180,0.03);">
+        <div class="cc-title" style="color:var(--teal);">⚡ Performance Engineer</div>
+        <div class="cc-item">JVM tuning & profiling</div>
+        <div class="cc-item">GC optimization</div>
+        <div class="cc-item">Low-latency systems</div>
+        <div class="cc-item">HFT / financial systems</div>
+        <div class="cc-item">Benchmarking with JMH</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="resources">
+  <h2>Essential Resources</h2>
+  <div class="rgrid">
+    <a class="ra" href="https://docs.oracle.com/en/java/" target="_blank"><span class="ri">📘</span><div><div class="rn">Oracle Java Docs</div><div class="rd">Official Java docs</div></div></a>
+    <a class="ra" href="https://docs.spring.io/spring-boot/docs/current/reference/html/" target="_blank"><span class="ri">🌱</span><div><div class="rn">Spring Boot Docs</div><div class="rd">The Spring reference</div></div></a>
+    <a class="ra" href="https://www.baeldung.com" target="_blank"><span class="ri">🎓</span><div><div class="rn">Baeldung</div><div class="rd">Best Java tutorials</div></div></a>
+    <a class="ra" href="https://www.geeksforgeeks.org/java/" target="_blank"><span class="ri">📗</span><div><div class="rn">GeeksForGeeks Java</div><div class="rd">DSA + Java examples</div></div></a>
+    <a class="ra" href="https://hibernate.org/orm/documentation/" target="_blank"><span class="ri">🗄️</span><div><div class="rn">Hibernate Docs</div><div class="rd">JPA/ORM reference</div></div></a>
+    <a class="ra" href="https://junit.org/junit5/docs/current/user-guide/" target="_blank"><span class="ri">🧪</span><div><div class="rn">JUnit 5 Docs</div><div class="rd">Testing guide</div></div></a>
+    <a class="ra" href="https://quarkus.io/guides/" target="_blank"><span class="ri">⚡</span><div><div class="rn">Quarkus Guides</div><div class="rd">Cloud-native Java</div></div></a>
+    <a class="ra" href="https://openjdk.org/jeps/0" target="_blank"><span class="ri">📋</span><div><div class="rn">OpenJDK JEPs</div><div class="rd">Java enhancement proposals</div></div></a>
+    <a class="ra" href="https://www.java67.com" target="_blank"><span class="ri">💡</span><div><div class="rn">Java67</div><div class="rd">Interview & tips</div></div></a>
+    <a class="ra" href="https://jenkov.com/tutorials/java/index.html" target="_blank"><span class="ri">📙</span><div><div class="rn">Jenkov Tutorials</div><div class="rd">Deep dive articles</div></div></a>
+    <a class="ra" href="https://www.testcontainers.org" target="_blank"><span class="ri">🐳</span><div><div class="rn">Testcontainers</div><div class="rd">Integration testing</div></div></a>
+    <a class="ra" href="https://kafka.apache.org/documentation/" target="_blank"><span class="ri">📨</span><div><div class="rn">Kafka Docs</div><div class="rd">Event streaming</div></div></a>
+  </div>
+</div>
+
+<div class="footer">☕ JAVA DEVELOPER ROADMAP 2026 · ZERO TO ENTERPRISE ARCHITECT · SAVE & FOLLOW THE PATH ☕</div>
+
+</div>
+
+<script>
+function tog(id){ document.getElementById(id).classList.toggle('open'); }
+function expandAll(){ document.querySelectorAll('.stage').forEach(s=>s.classList.add('open')); }
+function collapseAll(){ document.querySelectorAll('.stage').forEach(s=>s.classList.remove('open')); }
+function jump(phase){
+  collapseAll();
+  const map={
+    'core':['s1','s2','s3'],
+    'backend':['s8','s9'],
+    'advanced':['s4','s5','s6','s7','s10','s11'],
+    'enterprise':['s12']
+  };
+  map[phase].forEach(id=>document.getElementById(id).classList.add('open'));
+  document.getElementById(map[phase][0]).scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('s1').classList.add('open');
+</script>
+</body>
+</html>
