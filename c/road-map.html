@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>C Language Complete Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#020408;
+  --bg2:#050d15;
+  --card:#080f1a;
+  --border:rgba(0,200,255,0.1);
+  --c1:#00c8ff;
+  --c2:#00ff9f;
+  --c3:#ff6b00;
+  --c4:#ff2d55;
+  --c5:#bf5fff;
+  --c6:#ffdd00;
+  --c7:#00ffcc;
+  --c8:#ff4fa3;
+  --text:#b8d4e8;
+  --muted:#2a4a5e;
+  --white:#e8f4ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  overflow-x:hidden;
+}
+
+/* Matrix rain background effect */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%,rgba(0,200,255,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 70%,rgba(0,255,159,0.03) 0%,transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,200,255,0.01) 3px,rgba(0,200,255,0.01) 4px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(0,200,255,0.02) 59px,rgba(0,200,255,0.02) 60px);
+}
+
+/* Floating particles */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.p{position:absolute;width:2px;height:2px;background:var(--c1);border-radius:50%;opacity:0;animation:fall linear infinite;}
+@keyframes fall{0%{opacity:0;transform:translateY(-10px);}10%{opacity:.6;}90%{opacity:.2;}100%{opacity:0;transform:translateY(100vh);}}
+
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 100px;}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding:70px 0 50px;
+  position:relative;
+}
+.hero::after{
+  content:'';
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:600px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--c1),transparent);
+}
+.hero-badge{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:4px;
+  color:var(--c2);
+  border:1px solid rgba(0,255,159,0.3);
+  display:inline-block;padding:6px 20px;border-radius:2px;
+  margin-bottom:30px;
+  background:rgba(0,255,159,0.04);
+  animation:glitch .1s ease both, fadeUp .6s ease both;
+}
+.hero-c{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(6rem,18vw,14rem);
+  line-height:.9;
+  letter-spacing:-4px;
+  background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 60%,var(--c7) 100%);
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+  animation:fadeUp .4s .1s ease both;
+  text-shadow:none;
+  filter:drop-shadow(0 0 40px rgba(0,200,255,0.3));
+}
+.hero-sub-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.4rem,4vw,2.8rem);
+  letter-spacing:8px;
+  color:var(--white);
+  margin-top:-10px;
+  animation:fadeUp .4s .2s ease both;
+}
+.hero-desc{
+  font-size:13px;color:var(--muted);letter-spacing:3px;
+  margin-top:16px;
+  animation:fadeUp .4s .3s ease both;
+  font-family:'Share Tech Mono',monospace;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Stats */
+.stats{
+  display:flex;flex-wrap:wrap;
+  margin:48px 0 40px;
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+}
+.stat{
+  flex:1;min-width:90px;
+  padding:16px 12px;text-align:center;
+  border-right:1px solid var(--border);
+  background:rgba(0,200,255,0.02);
+}
+.stat:last-child{border-right:none;}
+.stat-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;color:var(--c1);
+  letter-spacing:2px;
+}
+.stat-l{font-size:9px;color:var(--muted);letter-spacing:3px;font-family:'Share Tech Mono',monospace;}
+
+/* Buttons */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+.btn{
+  padding:8px 18px;
+  border:1px solid rgba(0,200,255,0.2);
+  border-radius:2px;
+  background:rgba(0,200,255,0.04);
+  color:var(--c1);
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:2px;
+  cursor:pointer;transition:all .2s;
+}
+.btn:hover{background:rgba(0,200,255,0.12);border-color:var(--c1);box-shadow:0 0 16px rgba(0,200,255,0.2);}
+
+/* Phase label */
+.phase{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:5px;
+  padding:10px 14px;
+  margin:44px 0 16px;
+  background:rgba(0,200,255,0.03);
+  border-left:3px solid var(--c1);
+  color:var(--c1);
+  text-transform:uppercase;
+}
+
+/* Stage */
+.stage{
+  margin-bottom:12px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  transition:border-color .3s;
+}
+.stage:hover{border-color:rgba(0,200,255,0.25);}
+.stage.open{border-color:rgba(0,200,255,0.3);}
+
+.shdr{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;
+  cursor:pointer;
+  background:var(--card);
+  transition:background .2s;
+  position:relative;overflow:hidden;
+  user-select:none;
+}
+.shdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.shdr:hover{background:rgba(0,200,255,0.04);}
+
+.s-icon{font-size:26px;flex-shrink:0;}
+.s-info{flex:1;}
+.s-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:4px;font-weight:700;
+  margin-bottom:5px;
+}
+.s-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:3px;color:var(--white);
+}
+.s-desc{font-size:12px;color:var(--muted);margin-top:2px;font-family:'Share Tech Mono',monospace;}
+.s-time{font-size:10px;color:var(--muted);margin-top:3px;font-family:'Share Tech Mono',monospace;}
+.s-arr{font-size:14px;color:var(--muted);transition:transform .3s;flex-shrink:0;font-family:'Share Tech Mono',monospace;}
+.stage.open .s-arr{transform:rotate(180deg);}
+
+.sbody{display:none;background:#040b12;border-top:1px solid var(--border);}
+.stage.open .sbody{display:block;}
+
+/* Grids */
+.tgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:8px;padding:18px;
+}
+.tc{
+  padding:12px 15px;
+  background:rgba(0,200,255,0.025);
+  border-radius:3px;
+  border-left:2px solid;
+  transition:all .2s;
+}
+.tc:hover{background:rgba(0,200,255,0.06);transform:translateX(3px);}
+.tn{font-size:12px;font-weight:700;color:var(--white);margin-bottom:3px;font-family:'Rajdhani',sans-serif;letter-spacing:.5px;}
+.td{font-size:10px;color:var(--muted);line-height:1.55;font-family:'Share Tech Mono',monospace;}
+
+/* App cards */
+.agrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;padding:18px;
+}
+.ac{
+  padding:18px;
+  background:rgba(0,200,255,0.02);
+  border:1px solid var(--border);
+  border-radius:4px;
+  transition:all .25s;
+}
+.ac:hover{background:rgba(0,200,255,0.05);transform:translateY(-3px);border-color:rgba(0,200,255,0.2);}
+.ac-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.ac-icon{font-size:20px;}
+.ac-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:16px;letter-spacing:2px;color:var(--white);
+}
+.ac-badge{
+  font-family:'Share Tech Mono',monospace;
+  font-size:8px;padding:2px 7px;border-radius:2px;margin-left:auto;letter-spacing:1px;
+}
+.ac-items{list-style:none;}
+.ac-item{
+  font-size:10px;color:#6a90a8;
+  padding:3px 0;
+  border-bottom:1px solid rgba(0,200,255,0.05);
+  font-family:'Share Tech Mono',monospace;
+}
+.ac-item:last-child{border-bottom:none;}
+.ac-item::before{content:'> ';color:var(--muted);}
+
+/* Inner title */
+.ititle{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:5px;
+  color:var(--muted);
+  padding:14px 18px 2px;
+  text-transform:uppercase;
+}
+
+/* Code snippet display */
+.code-block{
+  margin:10px 18px 18px;
+  background:#020810;
+  border:1px solid rgba(0,200,255,0.1);
+  border-radius:4px;
+  padding:14px 16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  color:#7ec8e3;
+  line-height:1.7;
+  overflow-x:auto;
+}
+.code-block .kw{color:var(--c1);}
+.code-block .fn{color:var(--c2);}
+.code-block .cm{color:#2a6a3e;}
+.code-block .str{color:var(--c6);}
+.code-block .num{color:var(--c5);}
+
+/* Color themes */
+.ca .shdr::before{background:var(--c1);}
+.ca .s-tag{color:var(--c1);}
+.ca .tc{border-color:var(--c1);}
+.cb .shdr::before{background:var(--c2);}
+.cb .s-tag{color:var(--c2);}
+.cb .tc{border-color:var(--c2);}
+.cc .shdr::before{background:var(--c3);}
+.cc .s-tag{color:var(--c3);}
+.cc .tc{border-color:var(--c3);}
+.cd .shdr::before{background:var(--c4);}
+.cd .s-tag{color:var(--c4);}
+.cd .tc{border-color:var(--c4);}
+.ce .shdr::before{background:var(--c5);}
+.ce .s-tag{color:var(--c5);}
+.ce .tc{border-color:var(--c5);}
+.cf .shdr::before{background:var(--c6);}
+.cf .s-tag{color:var(--c6);}
+.cf .tc{border-color:var(--c6);}
+.cg .shdr::before{background:var(--c7);}
+.cg .s-tag{color:var(--c7);}
+.cg .tc{border-color:var(--c7);}
+.ch .shdr::before{background:var(--c8);}
+.ch .s-tag{color:var(--c8);}
+.ch .tc{border-color:var(--c8);}
+
+/* Resources */
+.resources{
+  margin-top:52px;
+  padding:28px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:4px;
+}
+.resources h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;letter-spacing:4px;
+  color:var(--white);margin-bottom:20px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.ra{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 15px;
+  background:rgba(0,200,255,0.03);
+  border:1px solid var(--border);
+  border-radius:3px;
+  text-decoration:none;color:var(--text);
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;transition:all .2s;
+}
+.ra:hover{background:rgba(0,200,255,0.08);border-color:var(--c1);color:var(--c1);transform:translateY(-2px);}
+.ri{font-size:18px;}
+.rn{font-weight:700;font-size:11px;color:var(--white);}
+.rd{font-size:9px;color:var(--muted);margin-top:2px;}
+
+/* Career paths */
+.career-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px;padding:18px;
+}
+.career{
+  padding:18px;border-radius:4px;
+  border:1px solid;transition:all .25s;
+}
+.career:hover{transform:translateY(-4px);filter:brightness(1.1);}
+.career-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:3px;
+  margin-bottom:12px;
+}
+.career-item{
+  font-size:10px;color:#6a90a8;
+  padding:3px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-family:'Share Tech Mono',monospace;
+}
+.career-item:last-child{border-bottom:none;}
+.career-item::before{content:'// ';}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#0a2030;border-radius:3px;}
+
+.footer{
+  text-align:center;margin-top:60px;
+  font-size:9px;color:var(--muted);letter-spacing:4px;
+  font-family:'Share Tech Mono',monospace;
+}
+
+@media(max-width:600px){
+  .tgrid,.agrid,.rgrid,.career-grid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+  .hero-c{font-size:7rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="pts"></div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">// 2026 COMPLETE EDITION · SYSTEMS PROGRAMMING MASTERY</div>
+  <div class="hero-c">C</div>
+  <div class="hero-sub-title">Language Roadmap</div>
+  <div class="hero-desc">/* ZERO → KERNEL DEVELOPER · EVERY CONCEPT · EVERY TOOL */</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">11</div><div class="stat-l">STAGES</div></div>
+  <div class="stat"><div class="stat-n">100+</div><div class="stat-l">TOPICS</div></div>
+  <div class="stat"><div class="stat-n">6</div><div class="stat-l">CAREER PATHS</div></div>
+  <div class="stat"><div class="stat-n">1972</div><div class="stat-l">BORN</div></div>
+  <div class="stat"><div class="stat-n">C23</div><div class="stat-l">LATEST STD</div></div>
+  <div class="stat"><div class="stat-n">∞</div><div class="stat-l">POWER</div></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn" onclick="expandAll()">[ EXPAND ALL ]</button>
+  <button class="btn" onclick="collapseAll()">[ COLLAPSE ALL ]</button>
+  <button class="btn" onclick="jumpTo('fund')">[ FUNDAMENTALS ]</button>
+  <button class="btn" onclick="jumpTo('adv')">[ ADVANCED ]</button>
+  <button class="btn" onclick="jumpTo('sys')">[ SYSTEMS ]</button>
+</div>
+
+<!-- ======================== -->
+<!--   PHASE 1: FOUNDATIONS   -->
+<!-- ======================== -->
+<div class="phase" id="fund">// PHASE_01 :: FOUNDATIONS (Month 0–2)</div>
+
+<!-- STAGE 1 -->
+<div class="stage ca" id="s1">
+  <div class="shdr" onclick="tog('s1')">
+    <span class="s-icon">🛠️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_01 :: SETUP</div>
+      <div class="s-title">Environment & Toolchain</div>
+      <div class="s-desc">// configure your weapons before the battle</div>
+      <div class="s-time">⏱ Week 1–2</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Compiler: GCC</div><div class="td">gcc hello.c -o hello, -Wall, -Wextra, -std=c11/c17/c23</div></div>
+      <div class="tc"><div class="tn">Compiler: Clang</div><div class="td">clang, clang-format, clang-tidy, address sanitizer</div></div>
+      <div class="tc"><div class="tn">Build: Make</div><div class="td">Makefile, targets, variables, pattern rules, phony targets</div></div>
+      <div class="tc"><div class="tn">Build: CMake</div><div class="td">CMakeLists.txt, targets, find_package, modern CMake (3.x+)</div></div>
+      <div class="tc"><div class="tn">Debugger: GDB</div><div class="td">breakpoints, watchpoints, backtrace, examine memory, TUI mode</div></div>
+      <div class="tc"><div class="tn">Debugger: LLDB</div><div class="td">Alternative to GDB, Xcode integration, Python scripting</div></div>
+      <div class="tc"><div class="tn">Memory: Valgrind</div><div class="td">memcheck, helgrind, callgrind — detect leaks and race conditions</div></div>
+      <div class="tc"><div class="tn">Sanitizers</div><div class="td">AddressSanitizer (-fsanitize=address), UBSan, ThreadSanitizer</div></div>
+      <div class="tc"><div class="tn">Editor Setup</div><div class="td">VS Code + clangd LSP, vim/nvim, CLion, ccls language server</div></div>
+      <div class="tc"><div class="tn">Version Control</div><div class="td">Git basics, .gitignore for C projects, build artifact management</div></div>
+    </div>
+    <div class="ititle">// FIRST PROGRAM</div>
+    <div class="code-block">
+<span class="cm">/* hello.c — your first C program */</span><br>
+<span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span><br><br>
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">printf</span>(<span class="str">"Hello, C World!\n"</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="num">0</span>;<br>
+}<br><br>
+<span class="cm">// compile: gcc -Wall -std=c17 hello.c -o hello</span><br>
+<span class="cm">// run:     ./hello</span>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 2 -->
+<div class="stage cb" id="s2">
+  <div class="shdr" onclick="tog('s2')">
+    <span class="s-icon">⚡</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_02 :: SYNTAX</div>
+      <div class="s-title">Core Language Syntax</div>
+      <div class="s-desc">// the building blocks of everything</div>
+      <div class="s-time">⏱ Month 1–2</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Data Types</div><div class="td">char, int, float, double, void — sizes, signed/unsigned, type limits</div></div>
+      <div class="tc"><div class="tn">Modifiers</div><div class="td">short, long, long long, unsigned, signed — platform differences</div></div>
+      <div class="tc"><div class="tn">Variables & Constants</div><div class="td">declarations, initialization, const, #define, enum constants</div></div>
+      <div class="tc"><div class="tn">Operators</div><div class="td">Arithmetic, relational, logical, bitwise (&, |, ^, ~, <<, >>), ternary</div></div>
+      <div class="tc"><div class="tn">Control Flow</div><div class="td">if/else, switch/case, for, while, do-while, break, continue, goto</div></div>
+      <div class="tc"><div class="tn">Functions</div><div class="td">declarations, definitions, prototypes, return types, pass by value</div></div>
+      <div class="tc"><div class="tn">Arrays</div><div class="td">1D/2D/multi-dimensional, initialization, bounds, VLAs (C99)</div></div>
+      <div class="tc"><div class="tn">Strings</div><div class="td">char arrays, null terminator, string literals, string.h functions</div></div>
+      <div class="tc"><div class="tn">Structs</div><div class="td">struct definition, member access (. and ->), struct padding/alignment</div></div>
+      <div class="tc"><div class="tn">Unions</div><div class="td">Shared memory layout, use cases, tagged unions pattern</div></div>
+      <div class="tc"><div class="tn">Enums</div><div class="td">enum declarations, underlying type, bitmask enums</div></div>
+      <div class="tc"><div class="tn">typedef</div><div class="td">type aliases, typedef struct, function pointer typedefs</div></div>
+      <div class="tc"><div class="tn">Scope & Linkage</div><div class="td">block scope, file scope, static, extern, auto, register</div></div>
+      <div class="tc"><div class="tn">Type Casting</div><div class="td">Implicit vs explicit, safe casts, integer promotion rules</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 3 -->
+<div class="stage cc" id="s3">
+  <div class="shdr" onclick="tog('s3')">
+    <span class="s-icon">🎯</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_03 :: POINTERS</div>
+      <div class="s-title">Pointers — The Heart of C</div>
+      <div class="s-desc">// master this or master nothing</div>
+      <div class="s-time">⏱ Month 2–3</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Pointer Basics</div><div class="td">& address-of, * dereference, pointer types, NULL pointer, size</div></div>
+      <div class="tc"><div class="tn">Pointer Arithmetic</div><div class="td">ptr++, ptr+n, ptr1-ptr2, array-pointer duality, element stepping</div></div>
+      <div class="tc"><div class="tn">Pointers & Arrays</div><div class="td">Array decay, pointer to first element, array iteration via pointer</div></div>
+      <div class="tc"><div class="tn">Pointers & Functions</div><div class="td">Pass by reference simulation, return pointer, modify caller variables</div></div>
+      <div class="tc"><div class="tn">Pointer to Pointer</div><div class="td">**ptr, argv pattern, dynamic 2D arrays, pass-by-pointer-to-pointer</div></div>
+      <div class="tc"><div class="tn">const Pointers</div><div class="td">const int *p (data const), int * const p (ptr const), both</div></div>
+      <div class="tc"><div class="tn">void Pointers</div><div class="td">void *, generic data containers, malloc return, casting rules</div></div>
+      <div class="tc"><div class="tn">Function Pointers</div><div class="td">int (*fp)(int,int), callbacks, dispatch tables, typedef fp</div></div>
+      <div class="tc"><div class="tn">Pointer to Struct</div><div class="td">struct Node *p, arrow operator (->), linked list building blocks</div></div>
+      <div class="tc"><div class="tn">Pointer Safety</div><div class="td">Dangling pointers, wild pointers, NULL checks, use-after-free</div></div>
+    </div>
+    <div class="ititle">// POINTER EXAMPLE</div>
+    <div class="code-block">
+<span class="kw">void</span> <span class="fn">swap</span>(<span class="kw">int</span> *a, <span class="kw">int</span> *b) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">int</span> tmp = *a;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*a = *b;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*b = tmp;<br>
+}<br><br>
+<span class="cm">// Function pointer — callback pattern</span><br>
+<span class="kw">int</span> (*<span class="fn">compare</span>)(<span class="kw">const void</span>*, <span class="kw">const void</span>*);<br>
+<span class="fn">qsort</span>(arr, n, <span class="kw">sizeof</span>(<span class="kw">int</span>), compare);
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 4 -->
+<div class="stage cd" id="s4">
+  <div class="shdr" onclick="tog('s4')">
+    <span class="s-icon">🧠</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_04 :: MEMORY</div>
+      <div class="s-title">Memory Management</div>
+      <div class="s-desc">// you control the machine, the machine doesn't control you</div>
+      <div class="s-time">⏱ Month 2–4</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Memory Layout</div><div class="td">Stack, heap, BSS, data segment, text segment — virtual memory model</div></div>
+      <div class="tc"><div class="tn">Stack Memory</div><div class="td">Automatic allocation, LIFO, stack frames, stack overflow, limits</div></div>
+      <div class="tc"><div class="tn">malloc / free</div><div class="td">Dynamic allocation, heap, always free what you malloc, NULL check</div></div>
+      <div class="tc"><div class="tn">calloc</div><div class="td">Allocate + zero-initialize, calloc(n, size) vs malloc(n*size)</div></div>
+      <div class="tc"><div class="tn">realloc</div><div class="td">Resize allocations, safe realloc pattern, return value handling</div></div>
+      <div class="tc"><div class="tn">Memory Errors</div><div class="td">Buffer overflow, use-after-free, double free, memory leaks, OOB</div></div>
+      <div class="tc"><div class="tn">memset / memcpy / memmove</div><div class="td">Initialize memory, copy blocks, overlapping memory regions</div></div>
+      <div class="tc"><div class="tn">Alignment</div><div class="td">Data alignment rules, _Alignas, struct padding, packed structs</div></div>
+      <div class="tc"><div class="tn">Custom Allocators</div><div class="td">Arena allocator, pool allocator, bump allocator — performance patterns</div></div>
+      <div class="tc"><div class="tn">Garbage Collection in C</div><div class="td">Boehm GC, reference counting patterns, manual RC with macros</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== -->
+<!--   PHASE 2: INTERMEDIATE  -->
+<!-- ======================== -->
+<div class="phase" id="adv">// PHASE_02 :: INTERMEDIATE (Month 3–7)</div>
+
+<!-- STAGE 5 -->
+<div class="stage ce" id="s5">
+  <div class="shdr" onclick="tog('s5')">
+    <span class="s-icon">📂</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_05 :: STANDARD LIBRARY</div>
+      <div class="s-title">C Standard Library (libc)</div>
+      <div class="s-desc">// your toolkit — know every tool</div>
+      <div class="s-time">⏱ Month 3–5</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">&lt;stdio.h&gt;</div><div class="td">printf, scanf, fopen/fclose, fread/fwrite, fgets, fprintf, sscanf</div></div>
+      <div class="tc"><div class="tn">&lt;stdlib.h&gt;</div><div class="td">malloc/free/calloc/realloc, exit, atoi, qsort, bsearch, rand</div></div>
+      <div class="tc"><div class="tn">&lt;string.h&gt;</div><div class="td">strcpy, strcat, strlen, strcmp, strncmp, strstr, strtok, memcpy</div></div>
+      <div class="tc"><div class="tn">&lt;math.h&gt;</div><div class="td">sqrt, pow, floor, ceil, fabs, sin/cos/tan, log, exp (-lm flag)</div></div>
+      <div class="tc"><div class="tn">&lt;time.h&gt;</div><div class="td">time(), clock(), difftime, struct tm, strftime, mktime</div></div>
+      <div class="tc"><div class="tn">&lt;errno.h&gt;</div><div class="td">errno global, EINVAL, ENOMEM, ENOENT, perror, strerror</div></div>
+      <div class="tc"><div class="tn">&lt;limits.h&gt; / &lt;stdint.h&gt;</div><div class="td">INT_MAX, UINT8_MAX, int32_t, uint64_t, SIZE_MAX, fixed-width types</div></div>
+      <div class="tc"><div class="tn">&lt;stdbool.h&gt;</div><div class="td">bool, true, false (C99+), _Bool</div></div>
+      <div class="tc"><div class="tn">&lt;assert.h&gt;</div><div class="td">assert(), NDEBUG, static_assert (C11), compile-time checks</div></div>
+      <div class="tc"><div class="tn">&lt;signal.h&gt;</div><div class="td">signal(), SIGINT, SIGTERM, SIGSEGV, sigaction for robust handling</div></div>
+      <div class="tc"><div class="tn">&lt;setjmp.h&gt;</div><div class="td">setjmp/longjmp, non-local jumps, error handling patterns</div></div>
+      <div class="tc"><div class="tn">&lt;stdarg.h&gt;</div><div class="td">Variadic functions, va_list, va_start, va_arg, va_end</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 6 -->
+<div class="stage cf" id="s6">
+  <div class="shdr" onclick="tog('s6')">
+    <span class="s-icon">🔧</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_06 :: PREPROCESSOR & C STANDARDS</div>
+      <div class="s-title">Preprocessor, Macros & C Standards</div>
+      <div class="s-desc">// compile-time power and language evolution</div>
+      <div class="s-time">⏱ Month 4–6</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Preprocessor Directives</div><div class="td">#include, #define, #undef, #ifdef/#ifndef, #if/#elif/#else/#endif</div></div>
+      <div class="tc"><div class="tn">Object-like Macros</div><div class="td">#define PI 3.14159, constants, include guards, #pragma once</div></div>
+      <div class="tc"><div class="tn">Function-like Macros</div><div class="td">#define MAX(a,b), token pasting (##), stringizing (#), pitfalls</div></div>
+      <div class="tc"><div class="tn">Predefined Macros</div><div class="td">__FILE__, __LINE__, __func__, __DATE__, __TIME__, __STDC__</div></div>
+      <div class="tc"><div class="tn">C89/C90</div><div class="td">Original standard, no // comments, declarations at top of block</div></div>
+      <div class="tc"><div class="tn">C99 Features</div><div class="td">// comments, VLAs, designated initializers, flexible array members, inline</div></div>
+      <div class="tc"><div class="tn">C11 Features</div><div class="td">_Generic, _Static_assert, _Alignas/_Alignof, atomic types, threads</div></div>
+      <div class="tc"><div class="tn">C17 Features</div><div class="td">Bug-fix release, deprecated gets(), various clarifications</div></div>
+      <div class="tc"><div class="tn">C23 Features</div><div class="td">typeof, constexpr, nullptr, #embed, bool/true/false as keywords</div></div>
+      <div class="tc"><div class="tn">X-Macros Pattern</div><div class="td">Generate repetitive code, table-driven programming, enum+string sync</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 7 -->
+<div class="stage cg" id="s7">
+  <div class="shdr" onclick="tog('s7')">
+    <span class="s-icon">🏗️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_07 :: DATA STRUCTURES</div>
+      <div class="s-title">Data Structures in C</div>
+      <div class="s-desc">// build everything from scratch — no hand-holding</div>
+      <div class="s-time">⏱ Month 4–7</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Dynamic Array (Vector)</div><div class="td">Growable array, realloc doubling strategy, capacity vs size</div></div>
+      <div class="tc"><div class="tn">Linked List</div><div class="td">Singly/doubly linked, sentinel nodes, insert/delete/traverse</div></div>
+      <div class="tc"><div class="tn">Stack</div><div class="td">Array-based and linked-list based, push/pop/peek, overflow check</div></div>
+      <div class="tc"><div class="tn">Queue</div><div class="td">Circular buffer, head/tail pointers, dequeue, producer-consumer</div></div>
+      <div class="tc"><div class="tn">Hash Table</div><div class="td">Hash functions (djb2, FNV-1a), chaining, open addressing, load factor</div></div>
+      <div class="tc"><div class="tn">Binary Search Tree</div><div class="td">Insert/search/delete, inorder traversal, balance considerations</div></div>
+      <div class="tc"><div class="tn">AVL / Red-Black Tree</div><div class="td">Self-balancing BSTs, rotations, height guarantees</div></div>
+      <div class="tc"><div class="tn">Heap / Priority Queue</div><div class="td">Min-heap, max-heap, heapify, heap sort, parent/child index math</div></div>
+      <div class="tc"><div class="tn">Graph</div><div class="td">Adjacency matrix, adjacency list, BFS, DFS, weighted edges</div></div>
+      <div class="tc"><div class="tn">Trie</div><div class="td">Prefix tree, autocomplete, insert/search/delete, memory optimization</div></div>
+      <div class="tc"><div class="tn">Generic Containers</div><div class="td">void* generics, macro-based generics, _Generic (C11), type-safety</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== -->
+<!--   PHASE 3: ADVANCED      -->
+<!-- ======================== -->
+<div class="phase" id="sys">// PHASE_03 :: SYSTEMS PROGRAMMING (Month 7–14)</div>
+
+<!-- STAGE 8 -->
+<div class="stage ch" id="s8">
+  <div class="shdr" onclick="tog('s8')">
+    <span class="s-icon">🐧</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_08 :: SYSTEMS PROGRAMMING</div>
+      <div class="s-title">Linux / POSIX Systems Programming</div>
+      <div class="s-desc">// talk directly to the operating system</div>
+      <div class="s-time">⏱ Month 7–11</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">File I/O (POSIX)</div><div class="td">open/close/read/write, file descriptors, lseek, O_flags, permissions</div></div>
+      <div class="tc"><div class="tn">Process Management</div><div class="td">fork(), exec() family, wait()/waitpid(), zombie processes, orphans</div></div>
+      <div class="tc"><div class="tn">Signals</div><div class="td">kill(), sigaction(), signal masks, SIGCHLD, async-signal-safe functions</div></div>
+      <div class="tc"><div class="tn">Pipes & FIFOs</div><div class="td">pipe(), named pipes (mkfifo), unidirectional IPC, shell pipes</div></div>
+      <div class="tc"><div class="tn">Shared Memory</div><div class="td">shmget/shmat/shmdt (SysV), shm_open/mmap (POSIX)</div></div>
+      <div class="tc"><div class="tn">Semaphores & Mutexes</div><div class="td">sem_init, pthread_mutex_t, critical sections, deadlock prevention</div></div>
+      <div class="tc"><div class="tn">Threads (pthreads)</div><div class="td">pthread_create/join, thread args, mutex, condition variables, rwlocks</div></div>
+      <div class="tc"><div class="tn">Sockets (TCP/UDP)</div><div class="td">socket(), bind(), listen(), accept(), connect(), send/recv, select/poll</div></div>
+      <div class="tc"><div class="tn">mmap</div><div class="td">Memory-mapped files, anonymous mappings, MAP_SHARED vs MAP_PRIVATE</div></div>
+      <div class="tc"><div class="tn">epoll / kqueue</div><div class="td">High-performance I/O multiplexing, event-driven servers</div></div>
+      <div class="tc"><div class="tn">Directory & Filesystem</div><div class="td">opendir/readdir, stat(), mkdir/rmdir, symlinks, inotify</div></div>
+      <div class="tc"><div class="tn">System Calls</div><div class="td">syscall() interface, strace debugging, /proc filesystem</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 9 -->
+<div class="stage ca" id="s9">
+  <div class="shdr" onclick="tog('s9')">
+    <span class="s-icon">⚙️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_09 :: ADVANCED C</div>
+      <div class="s-title">Advanced Language Features & Patterns</div>
+      <div class="s-desc">// the dark arts of C programming</div>
+      <div class="s-time">⏱ Month 8–12</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Bitwise Operations</div><div class="td">Bit flags, masks, set/clear/toggle/test bits, bit fields in structs</div></div>
+      <div class="tc"><div class="tn">Bit Fields</div><div class="td">struct { unsigned int x:4; }, packed data, hardware register maps</div></div>
+      <div class="tc"><div class="tn">Flexible Array Members</div><div class="td">struct hack, trailing [], runtime-sized structs (C99)</div></div>
+      <div class="tc"><div class="tn">Designated Initializers</div><div class="td">.field = value, [index] = value, sparse array init (C99)</div></div>
+      <div class="tc"><div class="tn">Compound Literals</div><div class="td">(struct Point){.x=1,.y=2}, temporary struct/array values (C99)</div></div>
+      <div class="tc"><div class="tn">restrict Keyword</div><div class="td">Pointer aliasing hint, compiler optimization, memcpy vs memmove</div></div>
+      <div class="tc"><div class="tn">volatile Keyword</div><div class="td">Prevent optimizer removal, hardware registers, signal handlers</div></div>
+      <div class="tc"><div class="tn">Inline Functions</div><div class="td">inline keyword, header-defined functions, vs macros tradeoffs</div></div>
+      <div class="tc"><div class="tn">_Generic (C11)</div><div class="td">Type-generic macros, compile-time type dispatch, tgmath.h</div></div>
+      <div class="tc"><div class="tn">Atomic Operations (C11)</div><div class="td">_Atomic, stdatomic.h, lock-free programming, memory ordering</div></div>
+      <div class="tc"><div class="tn">OOP Patterns in C</div><div class="td">vtable pattern, opaque pointers, inheritance via struct embedding</div></div>
+      <div class="tc"><div class="tn">Error Handling Patterns</div><div class="td">Return codes, errno, out-params, Result type via struct, cleanup goto</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 10 -->
+<div class="stage cb" id="s10">
+  <div class="shdr" onclick="tog('s10')">
+    <span class="s-icon">🚀</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_10 :: PERFORMANCE</div>
+      <div class="s-title">Performance, Optimization & Profiling</div>
+      <div class="s-desc">// squeeze every CPU cycle</div>
+      <div class="s-time">⏱ Month 10–14</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Compiler Optimization Flags</div><div class="td">-O0, -O1, -O2, -O3, -Os, -Ofast, -march=native, -flto</div></div>
+      <div class="tc"><div class="tn">CPU Cache Optimization</div><div class="td">Cache lines (64B), spatial/temporal locality, cache-friendly structs</div></div>
+      <div class="tc"><div class="tn">Branch Prediction</div><div class="td">__builtin_expect, branchless code, sorting hot/cold paths</div></div>
+      <div class="tc"><div class="tn">SIMD / Intrinsics</div><div class="td">SSE2, AVX2, _mm256_add_ps, auto-vectorization, manual vectorization</div></div>
+      <div class="tc"><div class="tn">Profiling: perf</div><div class="td">perf stat, perf record/report, flame graphs, hardware counters</div></div>
+      <div class="tc"><div class="tn">Profiling: gprof</div><div class="td">-pg flag, gprof output, call graph, flat profile</div></div>
+      <div class="tc"><div class="tn">Profiling: Callgrind</div><div class="td">Valgrind's callgrind, kcachegrind visualization, cache simulation</div></div>
+      <div class="tc"><div class="tn">Memory Pool</div><div class="td">Pre-allocate large blocks, slab allocator, reduce malloc overhead</div></div>
+      <div class="tc"><div class="tn">Whole Program Optimization</div><div class="td">Link-time optimization (-flto), profile-guided optimization (PGO)</div></div>
+      <div class="tc"><div class="tn">Lock-Free Structures</div><div class="td">CAS operations, atomic queues, ABA problem, memory fences</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 11 -->
+<div class="stage cc" id="s11">
+  <div class="shdr" onclick="tog('s11')">
+    <span class="s-icon">👑</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE_11 :: EXPERT</div>
+      <div class="s-title">Embedded, Kernel & Expert Territory</div>
+      <div class="s-desc">// where C truly reigns supreme</div>
+      <div class="s-time">⏱ Month 12–18+</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="agrid">
+      <div class="ac" style="border-top:3px solid var(--c1);">
+        <div class="ac-top"><span class="ac-icon">💻</span><span class="ac-name">Embedded Systems</span><span class="ac-badge" style="background:rgba(0,200,255,0.1);color:var(--c1);">HIGH DEMAND</span></div>
+        <ul class="ac-items">
+          <li class="ac-item">Bare-metal programming (no OS)</li>
+          <li class="ac-item">Microcontrollers: AVR, ARM Cortex-M</li>
+          <li class="ac-item">Registers, GPIO, UART, SPI, I2C</li>
+          <li class="ac-item">Interrupt service routines (ISRs)</li>
+          <li class="ac-item">RTOS: FreeRTOS, Zephyr, RT-Thread</li>
+          <li class="ac-item">Linker scripts, startup code</li>
+          <li class="ac-item">Cross-compilation toolchains</li>
+          <li class="ac-item">Hardware debugging: JTAG, SWD</li>
+        </ul>
+      </div>
+      <div class="ac" style="border-top:3px solid var(--c2);">
+        <div class="ac-top"><span class="ac-icon">🐧</span><span class="ac-name">Linux Kernel Dev</span><span class="ac-badge" style="background:rgba(0,255,159,0.1);color:var(--c2);">ELITE</span></div>
+        <ul class="ac-items">
+          <li class="ac-item">Kernel module writing (LKM)</li>
+          <li class="ac-item">Character device drivers</li>
+          <li class="ac-item">Kernel data structures (list, rb-tree)</li>
+          <li class="ac-item">Memory management (kmalloc, vmalloc)</li>
+          <li class="ac-item">Synchronization (spinlocks, RCU)</li>
+          <li class="ac-item">System call implementation</li>
+          <li class="ac-item">eBPF programs in C</li>
+          <li class="ac-item">Kernel debugging: ftrace, kgdb</li>
+        </ul>
+      </div>
+      <div class="ac" style="border-top:3px solid var(--c3);">
+        <div class="ac-top"><span class="ac-icon">🔒</span><span class="ac-name">Security & Exploitation</span><span class="ac-badge" style="background:rgba(255,107,0,0.1);color:var(--c3);">SPECIALIZED</span></div>
+        <ul class="ac-items">
+          <li class="ac-item">Buffer overflow mechanics</li>
+          <li class="ac-item">Stack smashing, heap exploitation</li>
+          <li class="ac-item">Format string vulnerabilities</li>
+          <li class="ac-item">Return-oriented programming (ROP)</li>
+          <li class="ac-item">ASLR, stack canaries, NX bit</li>
+          <li class="ac-item">Secure coding (CERT C standard)</li>
+          <li class="ac-item">Fuzzing with AFL++, libFuzzer</li>
+        </ul>
+      </div>
+      <div class="ac" style="border-top:3px solid var(--c4);">
+        <div class="ac-top"><span class="ac-icon">🌐</span><span class="ac-name">Network Programming</span></div>
+        <ul class="ac-items">
+          <li class="ac-item">TCP server from scratch</li>
+          <li class="ac-item">HTTP/1.1 parser implementation</li>
+          <li class="ac-item">Non-blocking I/O, epoll server</li>
+          <li class="ac-item">TLS with OpenSSL/mbedTLS</li>
+          <li class="ac-item">Protocol buffer parsing</li>
+          <li class="ac-item">Raw sockets, packet crafting</li>
+        </ul>
+      </div>
+      <div class="ac" style="border-top:3px solid var(--c5);">
+        <div class="ac-top"><span class="ac-icon">🗃️</span><span class="ac-name">Database Internals</span></div>
+        <ul class="ac-items">
+          <li class="ac-item">SQLite source code study</li>
+          <li class="ac-item">B-tree implementation</li>
+          <li class="ac-item">Write-ahead logging (WAL)</li>
+          <li class="ac-item">Page cache management</li>
+          <li class="ac-item">LMDB (memory-mapped DB)</li>
+        </ul>
+      </div>
+      <div class="ac" style="border-top:3px solid var(--c6);">
+        <div class="ac-top"><span class="ac-icon">🎮</span><span class="ac-name">Game Dev / Graphics</span></div>
+        <ul class="ac-items">
+          <li class="ac-item">SDL2 — window, events, rendering</li>
+          <li class="ac-item">OpenGL with C (glad, glfw)</li>
+          <li class="ac-item">Raylib — simple game framework</li>
+          <li class="ac-item">Entity-component system (ECS)</li>
+          <li class="ac-item">Fixed-point math for embedded</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ititle">// CAREER PATHS IN C</div>
+    <div class="career-grid">
+      <div class="career" style="border-color:rgba(0,200,255,0.2);background:rgba(0,200,255,0.03);">
+        <div class="career-title" style="color:var(--c1);">🔌 Embedded Engineer</div>
+        <div class="career-item">Firmware development</div>
+        <div class="career-item">IoT devices & sensors</div>
+        <div class="career-item">Automotive (AUTOSAR)</div>
+        <div class="career-item">Medical devices</div>
+        <div class="career-item">Aerospace/defense systems</div>
+      </div>
+      <div class="career" style="border-color:rgba(0,255,159,0.2);background:rgba(0,255,159,0.03);">
+        <div class="career-title" style="color:var(--c2);">🐧 Kernel/Systems Dev</div>
+        <div class="career-item">Linux kernel contributor</div>
+        <div class="career-item">Device driver author</div>
+        <div class="career-item">OS development</div>
+        <div class="career-item">Hypervisor/virtualization</div>
+        <div class="career-item">eBPF/observability tools</div>
+      </div>
+      <div class="career" style="border-color:rgba(255,107,0,0.2);background:rgba(255,107,0,0.03);">
+        <div class="career-title" style="color:var(--c3);">⚡ Performance Engineer</div>
+        <div class="career-item">HFT / trading systems</div>
+        <div class="career-item">Game engine core dev</div>
+        <div class="career-item">Database internals</div>
+        <div class="career-item">Compiler development</div>
+        <div class="career-item">Scientific computing (HPC)</div>
+      </div>
+      <div class="career" style="border-color:rgba(255,45,85,0.2);background:rgba(255,45,85,0.03);">
+        <div class="career-title" style="color:var(--c4);">🔒 Security Researcher</div>
+        <div class="career-item">Vulnerability research</div>
+        <div class="career-item">Exploit development</div>
+        <div class="career-item">Malware analysis</div>
+        <div class="career-item">Fuzzing & security audits</div>
+        <div class="career-item">Reverse engineering</div>
+      </div>
+      <div class="career" style="border-color:rgba(191,95,255,0.2);background:rgba(191,95,255,0.03);">
+        <div class="career-title" style="color:var(--c5);">🌐 Network/Protocol</div>
+        <div class="career-item">Network stack development</div>
+        <div class="career-item">Protocol implementation</div>
+        <div class="career-item">VPN/firewall development</div>
+        <div class="career-item">SDN (Software Defined Net)</div>
+        <div class="career-item">DPDK, network acceleration</div>
+      </div>
+      <div class="career" style="border-color:rgba(255,221,0,0.2);background:rgba(255,221,0,0.03);">
+        <div class="career-title" style="color:var(--c6);">🛠️ Compiler/Tools Dev</div>
+        <div class="career-item">LLVM/Clang contributions</div>
+        <div class="career-item">Language runtime dev</div>
+        <div class="career-item">Profiling tool development</div>
+        <div class="career-item">Static analysis tools</div>
+        <div class="career-item">Build system internals</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="resources">
+  <h2>// ESSENTIAL RESOURCES</h2>
+  <div class="rgrid">
+    <a class="ra" href="https://en.cppreference.com/w/c" target="_blank"><span class="ri">📘</span><div><div class="rn">cppreference.com</div><div class="rd">Complete C reference</div></div></a>
+    <a class="ra" href="https://beej.us/guide/bgc/" target="_blank"><span class="ri">📗</span><div><div class="rn">Beej's Guide to C</div><div class="rd">Best free C book</div></div></a>
+    <a class="ra" href="https://beej.us/guide/bgnp/" target="_blank"><span class="ri">🌐</span><div><div class="rn">Beej's Network Guide</div><div class="rd">Sockets in C</div></div></a>
+    <a class="ra" href="https://www.cs.yale.edu/homes/aspnes/classes/223/notes.html" target="_blank"><span class="ri">🎓</span><div><div class="rn">Yale CS223 Notes</div><div class="rd">Data structures in C</div></div></a>
+    <a class="ra" href="https://github.com/oz123/awesome-c" target="_blank"><span class="ri">⭐</span><div><div class="rn">Awesome-C (GitHub)</div><div class="rd">Curated C libraries</div></div></a>
+    <a class="ra" href="https://valgrind.org/docs/manual/" target="_blank"><span class="ri">🔍</span><div><div class="rn">Valgrind Manual</div><div class="rd">Memory debugging</div></div></a>
+    <a class="ra" href="https://sourceware.org/gdb/documentation/" target="_blank"><span class="ri">🐛</span><div><div class="rn">GDB Manual</div><div class="rd">Debugger reference</div></div></a>
+    <a class="ra" href="https://www.kernel.org/doc/html/latest/" target="_blank"><span class="ri">🐧</span><div><div class="rn">Linux Kernel Docs</div><div class="rd">Kernel dev guide</div></div></a>
+    <a class="ra" href="https://www.freertos.org/Documentation/" target="_blank"><span class="ri">💡</span><div><div class="rn">FreeRTOS Docs</div><div class="rd">RTOS for embedded</div></div></a>
+    <a class="ra" href="https://craftinginterpreters.com" target="_blank"><span class="ri">🔨</span><div><div class="rn">Crafting Interpreters</div><div class="rd">Build a language in C</div></div></a>
+    <a class="ra" href="https://github.com/nothings/stb" target="_blank"><span class="ri">📦</span><div><div class="rn">stb Libraries</div><div class="rd">Single-file C libs</div></div></a>
+    <a class="ra" href="https://www.openssl.org/docs/" target="_blank"><span class="ri">🔒</span><div><div class="rn">OpenSSL Docs</div><div class="rd">Cryptography in C</div></div></a>
+  </div>
+</div>
+
+<div class="footer">// C_LANGUAGE_ROADMAP_2026 :: ZERO_TO_KERNEL :: SAVE_AND_FOLLOW_THE_PATH</div>
+
+</div>
+
+<script>
+// Generate particles
+const pts=document.getElementById('pts');
+for(let i=0;i<40;i++){
+  const p=document.createElement('div');
+  p.className='p';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(Math.random()*15+8)+'s';
+  p.style.animationDelay=(-Math.random()*20)+'s';
+  p.style.opacity=Math.random()*0.5;
+  const colors=['#00c8ff','#00ff9f','#bf5fff','#ffdd00'];
+  p.style.background=colors[Math.floor(Math.random()*colors.length)];
+  pts.appendChild(p);
+}
+
+function tog(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function expandAll(){
+  document.querySelectorAll('.stage').forEach(s=>s.classList.add('open'));
+}
+function collapseAll(){
+  document.querySelectorAll('.stage').forEach(s=>s.classList.remove('open'));
+}
+function jumpTo(phase){
+  collapseAll();
+  if(phase==='fund'){
+    ['s1','s2','s3','s4'].forEach(id=>document.getElementById(id).classList.add('open'));
+    document.getElementById('s1').scrollIntoView({behavior:'smooth'});
+  } else if(phase==='adv'){
+    ['s5','s6','s7'].forEach(id=>document.getElementById(id).classList.add('open'));
+    document.getElementById('s5').scrollIntoView({behavior:'smooth'});
+  } else {
+    ['s8','s9','s10','s11'].forEach(id=>document.getElementById(id).classList.add('open'));
+    document.getElementById('s8').scrollIntoView({behavior:'smooth'});
+  }
+}
+// Open first stage
+document.getElementById('s1').classList.add('open');
+</script>
+</body>
+</html>
