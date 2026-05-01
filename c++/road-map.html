@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>C++ Complete Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Inconsolata:wght@300;400;600;700&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07080a;
+  --bg2:#0b0d10;
+  --card:#0d1014;
+  --cpp:#00aaff;
+  --cpp2:#0077cc;
+  --silver:#a8b8cc;
+  --steel:#4a6080;
+  --chrome:#c8d8e8;
+  --red:#ff3355;
+  --green:#00e676;
+  --amber:#ffaa00;
+  --purple:#aa44ff;
+  --teal:#00ddbb;
+  --pink:#ff44aa;
+  --border:rgba(0,170,255,0.1);
+  --text:#8aa8c8;
+  --muted:#2a3a4a;
+  --white:#e8f4ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inconsolata',monospace;
+  overflow-x:hidden;
+}
+
+/* Industrial steel grid bg */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,170,255,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 60% at 100% 50%,rgba(0,119,204,0.04) 0%,transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(0,170,255,0.025) 59px,rgba(0,170,255,0.025) 60px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(0,170,255,0.015) 59px,rgba(0,170,255,0.015) 60px);
+}
+
+/* Animated scan line */
+body::after{
+  content:'';position:fixed;top:0;left:0;right:0;height:2px;z-index:9998;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--cpp),transparent);
+  animation:scan 8s linear infinite;
+  opacity:.3;
+}
+@keyframes scan{from{top:-2px;}to{top:100vh;}}
+
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 100px;}
+
+/* ===== HERO ===== */
+.hero{padding:68px 0 52px;position:relative;}
+.hero-grid{display:grid;grid-template-columns:1fr 280px;align-items:center;gap:48px;}
+
+.badge{
+  font-family:'Inconsolata',monospace;
+  font-size:10px;letter-spacing:5px;color:var(--cpp);
+  border:1px solid rgba(0,170,255,0.3);
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 16px;border-radius:2px;
+  margin-bottom:24px;
+  background:rgba(0,170,255,0.04);
+}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cpp);animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+.hero-title{
+  font-family:'Antonio',sans-serif;
+  font-size:clamp(3.5rem,9vw,7.5rem);
+  font-weight:700;
+  line-height:.9;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+  color:var(--white);
+}
+.hero-title .cpp-accent{
+  background:linear-gradient(135deg,var(--cpp) 0%,var(--cpp2) 50%,var(--teal) 100%);
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(0,170,255,0.4));
+}
+.hero-title .plus{
+  color:var(--silver);font-size:.7em;vertical-align:super;
+}
+.hero-desc{font-size:11px;color:var(--muted);letter-spacing:2px;line-height:1.9;}
+
+/* Rotating gear visual */
+.gear-wrap{text-align:center;}
+.gear-text{
+  font-family:'Antonio',sans-serif;
+  font-size:7rem;line-height:1;
+  color:var(--cpp);
+  animation:gearSpin 20s linear infinite;
+  display:inline-block;
+  filter:drop-shadow(0 0 30px rgba(0,170,255,0.5));
+  transform-origin:center;
+}
+@keyframes gearSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.std-badge{
+  font-family:'Inconsolata',monospace;
+  font-size:11px;letter-spacing:3px;color:var(--muted);
+  margin-top:8px;
+  border-top:1px solid var(--border);
+  padding-top:8px;
+}
+
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--cpp),var(--cpp2),transparent);
+  margin:48px 0;opacity:.25;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* Stats */
+.stats{
+  display:flex;flex-wrap:wrap;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  overflow:hidden;margin-bottom:36px;
+}
+.stat{
+  flex:1;min-width:85px;padding:16px 12px;text-align:center;
+  border-right:1px solid var(--border);
+  background:rgba(0,170,255,0.02);
+}
+.stat:last-child{border-right:none;}
+.stat-n{
+  font-family:'Antonio',sans-serif;
+  font-size:30px;color:var(--cpp);letter-spacing:1px;
+}
+.stat-l{font-size:8px;color:var(--muted);letter-spacing:3px;margin-top:3px;}
+
+/* Controls */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:38px;}
+.btn{
+  padding:8px 18px;
+  border:1px solid rgba(0,170,255,0.2);border-radius:2px;
+  background:rgba(0,170,255,0.04);color:var(--cpp);
+  font-family:'Inconsolata',monospace;font-size:11px;letter-spacing:2px;
+  cursor:pointer;transition:all .2s;
+}
+.btn:hover{background:rgba(0,170,255,0.1);border-color:var(--cpp);box-shadow:0 0 20px rgba(0,170,255,0.15);}
+
+/* Phase header */
+.phase{
+  display:flex;align-items:center;gap:0;
+  margin:52px 0 16px;
+  position:relative;
+}
+.phase-box{
+  font-family:'Oswald',sans-serif;
+  font-size:11px;letter-spacing:5px;
+  color:var(--bg);
+  background:var(--cpp);
+  padding:6px 18px;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);
+  white-space:nowrap;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.phase-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(0,170,255,0.3),transparent);}
+
+/* Stage */
+.stage{margin-bottom:10px;border:1px solid var(--border);border-radius:3px;overflow:hidden;transition:all .3s;}
+.stage:hover{border-color:rgba(0,170,255,0.22);}
+.stage.open{border-color:rgba(0,170,255,0.35);box-shadow:0 2px 30px rgba(0,170,255,0.06);}
+
+.shdr{
+  display:flex;align-items:center;gap:14px;
+  padding:17px 22px;cursor:pointer;
+  background:var(--card);transition:background .2s;
+  position:relative;overflow:hidden;user-select:none;
+}
+.shdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.shdr::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:40px;
+  background:linear-gradient(90deg,transparent,rgba(0,170,255,0.03));
+}
+.shdr:hover{background:rgba(0,170,255,0.03);}
+
+.s-icon{font-size:24px;flex-shrink:0;}
+.s-info{flex:1;}
+.s-tag{font-size:8px;letter-spacing:5px;font-weight:700;margin-bottom:4px;}
+.s-title{
+  font-family:'Antonio',sans-serif;
+  font-size:21px;letter-spacing:2px;color:var(--white);
+}
+.s-desc{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1px;}
+.s-time{font-size:9px;color:var(--muted);margin-top:3px;}
+.s-cnt{
+  font-size:9px;color:var(--muted);padding:2px 9px;
+  border:1px solid var(--border);border-radius:1px;flex-shrink:0;
+}
+.s-arr{font-size:12px;color:var(--muted);transition:transform .3s;flex-shrink:0;margin-left:6px;}
+.stage.open .s-arr{transform:rotate(180deg);}
+
+.sbody{display:none;background:#080b0f;border-top:1px solid var(--border);}
+.stage.open .sbody{display:block;}
+
+/* Topic grid */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:7px;padding:16px;}
+.tc{
+  padding:11px 14px;
+  background:rgba(0,170,255,0.025);border-radius:2px;
+  border-left:2px solid;transition:all .2s;
+}
+.tc:hover{background:rgba(0,170,255,0.06);transform:translateX(3px);}
+.tn{font-size:11px;font-weight:700;color:var(--white);margin-bottom:2px;letter-spacing:.5px;}
+.td{font-size:9px;color:var(--muted);line-height:1.6;}
+
+/* Framework cards */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:11px;padding:16px;}
+.fc{
+  padding:17px;
+  background:rgba(0,170,255,0.02);border:1px solid var(--border);
+  border-radius:3px;transition:all .25s;
+}
+.fc:hover{background:rgba(0,170,255,0.05);transform:translateY(-3px);border-color:rgba(0,170,255,0.2);}
+.fc-top{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
+.fc-icon{font-size:19px;}
+.fc-name{font-family:'Antonio',sans-serif;font-size:15px;letter-spacing:2px;color:var(--white);}
+.fc-badge{font-size:8px;padding:2px 7px;border-radius:1px;margin-left:auto;letter-spacing:1px;}
+.fc-items{list-style:none;}
+.fc-item{font-size:10px;color:#3a5060;padding:3px 0;border-bottom:1px solid rgba(0,170,255,0.05);}
+.fc-item:last-child{border-bottom:none;}
+.fc-item::before{content:':: ';color:var(--muted);}
+
+/* Inner label */
+.ilabel{
+  font-size:8px;letter-spacing:5px;color:var(--muted);
+  padding:12px 16px 2px;text-transform:uppercase;
+}
+
+/* Code block */
+.codeblock{
+  margin:6px 16px 14px;
+  background:#050709;border:1px solid rgba(0,170,255,0.07);
+  border-radius:3px;padding:14px 16px;
+  font-family:'Inconsolata',monospace;font-size:11px;
+  color:#4a7090;line-height:1.75;overflow-x:auto;
+}
+.kw{color:var(--cpp);}
+.tp{color:var(--amber);}
+.fn{color:var(--teal);}
+.cm{color:#1a2a35;}
+.str{color:var(--green);}
+.num{color:var(--pink);}
+.pp{color:var(--purple);}
+
+/* Career grid */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:16px;}
+.ccard{padding:18px;border-radius:3px;border:1px solid;transition:all .25s;}
+.ccard:hover{transform:translateY(-4px);}
+.ctitle{font-family:'Antonio',sans-serif;font-size:16px;letter-spacing:3px;margin-bottom:12px;}
+.citem{font-size:9px;color:#3a5060;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.citem:last-child{border-bottom:none;}
+.citem::before{content:'▸ ';}
+
+/* Color themes */
+.cb .shdr::before{background:var(--cpp);}
+.cb .s-tag{color:var(--cpp);}
+.cb .tc{border-color:var(--cpp);}
+.cg .shdr::before{background:var(--green);}
+.cg .s-tag{color:var(--green);}
+.cg .tc{border-color:var(--green);}
+.ca .shdr::before{background:var(--amber);}
+.ca .s-tag{color:var(--amber);}
+.ca .tc{border-color:var(--amber);}
+.cr .shdr::before{background:var(--red);}
+.cr .s-tag{color:var(--red);}
+.cr .tc{border-color:var(--red);}
+.cp .shdr::before{background:var(--purple);}
+.cp .s-tag{color:var(--purple);}
+.cp .tc{border-color:var(--purple);}
+.ct .shdr::before{background:var(--teal);}
+.ct .s-tag{color:var(--teal);}
+.ct .tc{border-color:var(--teal);}
+.ck .shdr::before{background:var(--pink);}
+.ck .s-tag{color:var(--pink);}
+.ck .tc{border-color:var(--pink);}
+.cs .shdr::before{background:var(--silver);}
+.cs .s-tag{color:var(--silver);}
+.cs .tc{border-color:var(--silver);}
+
+/* Resources */
+.resources{
+  margin-top:54px;padding:30px;
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+}
+.resources h2{
+  font-family:'Antonio',sans-serif;font-size:26px;letter-spacing:4px;
+  color:var(--white);margin-bottom:20px;padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px;}
+.ra{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;
+  background:rgba(0,170,255,0.02);border:1px solid var(--border);
+  border-radius:2px;text-decoration:none;color:var(--text);
+  font-size:11px;transition:all .2s;
+}
+.ra:hover{background:rgba(0,170,255,0.08);border-color:var(--cpp);color:var(--cpp);transform:translateY(-2px);}
+.ri{font-size:17px;}
+.rn{font-weight:700;font-size:11px;color:var(--white);}
+.rd{font-size:9px;color:var(--muted);margin-top:1px;}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#0a1520;border-radius:2px;}
+
+.footer{
+  text-align:center;margin-top:60px;
+  font-size:9px;color:var(--muted);letter-spacing:4px;
+}
+
+@media(max-width:680px){
+  .hero-grid{grid-template-columns:1fr;}
+  .gear-wrap{display:none;}
+  .tgrid,.fgrid,.rgrid,.cgrid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="badge">// 2026 COMPLETE EDITION · ZERO TO EXPERT</div>
+      <h1 class="hero-title">
+        <span class="cpp-accent">C<span class="plus">++</span></span><br>
+        <span style="color:var(--silver);font-size:.55em;letter-spacing:6px;">DEVELOPER ROADMAP</span>
+      </h1>
+      <p class="hero-desc">
+        // Power. Performance. Control.<br>
+        // Systems · Games · Embedded · Finance · AI<br>
+        // C++11 through C++26 — every feature<br>
+        // The language that runs the world
+      </p>
+    </div>
+    <div class="gear-wrap">
+      <div class="gear-text">⚙</div>
+      <div class="std-badge">C++11 → C++26</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">13</div><div class="stat-l">STAGES</div></div>
+  <div class="stat"><div class="stat-n">120+</div><div class="stat-l">TOPICS</div></div>
+  <div class="stat"><div class="stat-n">C++26</div><div class="stat-l">LATEST STD</div></div>
+  <div class="stat"><div class="stat-n">7</div><div class="stat-l">CAREER PATHS</div></div>
+  <div class="stat"><div class="stat-n">STL</div><div class="stat-l">LIBRARY</div></div>
+  <div class="stat"><div class="stat-n">18+</div><div class="stat-l">MONTHS</div></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn" onclick="expandAll()">[+] EXPAND ALL</button>
+  <button class="btn" onclick="collapseAll()">[-] COLLAPSE ALL</button>
+  <button class="btn" onclick="jump('fund')">FOUNDATIONS</button>
+  <button class="btn" onclick="jump('oop')">OOP &amp; TEMPLATES</button>
+  <button class="btn" onclick="jump('modern')">MODERN C++</button>
+  <button class="btn" onclick="jump('expert')">EXPERT</button>
+</div>
+
+<!-- ========================== -->
+<!--  PHASE 1: FOUNDATIONS      -->
+<!-- ========================== -->
+<div class="phase" id="fund">
+  <div class="phase-box">PHASE 01 :: FOUNDATIONS (Month 0–2)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 1: Setup -->
+<div class="stage cb" id="s1">
+  <div class="shdr" onclick="tog('s1')">
+    <span class="s-icon">🔧</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 01 :: TOOLCHAIN</div>
+      <div class="s-title">Environment & Build System</div>
+      <div class="s-desc">// configure your arsenal before writing a single line</div>
+      <div class="s-time">⏱ Week 1–2</div>
+    </div>
+    <div class="s-cnt">10 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Compilers</div><div class="td">GCC (g++), Clang (clang++), MSVC — flags: -std=c++17/20/23, -Wall, -Wextra, -O2</div></div>
+      <div class="tc"><div class="tn">Build: CMake</div><div class="td">CMakeLists.txt, target_sources, target_link_libraries, modern CMake (3.15+)</div></div>
+      <div class="tc"><div class="tn">Build: Ninja / Make</div><div class="td">cmake --build, ninja generator, parallel builds (-j), incremental builds</div></div>
+      <div class="tc"><div class="tn">Package Manager: vcpkg</div><div class="td">vcpkg install, manifest mode, CMake integration, triplets</div></div>
+      <div class="tc"><div class="tn">Package Manager: Conan</div><div class="td">conanfile.txt/py, profiles, generators, binary cache</div></div>
+      <div class="tc"><div class="tn">IDE Setup</div><div class="td">CLion (best), VS Code + clangd, Visual Studio, Qt Creator</div></div>
+      <div class="tc"><div class="tn">Debugger: GDB / LLDB</div><div class="td">breakpoints, watchpoints, pretty-printers for STL, TUI mode</div></div>
+      <div class="tc"><div class="tn">Static Analysis</div><div class="td">clang-tidy, cppcheck, clang-format, cpplint, IWYU</div></div>
+      <div class="tc"><div class="tn">Sanitizers</div><div class="td">AddressSanitizer, UBSan, ThreadSanitizer, MemorySanitizer (-fsanitize=)</div></div>
+      <div class="tc"><div class="tn">Valgrind / heaptrack</div><div class="td">memcheck, massif, DHAT — memory profiling and leak detection</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 2: C++ Fundamentals -->
+<div class="stage cg" id="s2">
+  <div class="shdr" onclick="tog('s2')">
+    <span class="s-icon">⚡</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 02 :: SYNTAX</div>
+      <div class="s-title">Core Syntax & C Fundamentals</div>
+      <div class="s-desc">// C++ is a superset of C — master the base first</div>
+      <div class="s-time">⏱ Month 1</div>
+    </div>
+    <div class="s-cnt">14 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Data Types</div><div class="td">int, long, float, double, char, bool, void — sizes, signed/unsigned, fixed-width (cstdint)</div></div>
+      <div class="tc"><div class="tn">Variables & const</div><div class="td">declaration, initialization, const, constexpr, volatile, static, extern</div></div>
+      <div class="tc"><div class="tn">Operators</div><div class="td">Arithmetic, relational, logical, bitwise, comma, sizeof, typeid, ternary</div></div>
+      <div class="tc"><div class="tn">Control Flow</div><div class="td">if/else, switch, for, while, do-while, range-for (C++11), break, continue, goto</div></div>
+      <div class="tc"><div class="tn">Functions</div><div class="td">Declaration vs definition, overloading, default params, inline, noexcept</div></div>
+      <div class="tc"><div class="tn">Arrays & Pointers</div><div class="td">Raw arrays, pointer arithmetic, pointer to array, nullptr (C++11), const pointers</div></div>
+      <div class="tc"><div class="tn">References</div><div class="td">lvalue references (&), reference binding, pass-by-reference, const refs</div></div>
+      <div class="tc"><div class="tn">Strings</div><div class="td">std::string, string_view (C++17), substr, find, replace, +, compare, c_str()</div></div>
+      <div class="tc"><div class="tn">Structs & Enums</div><div class="td">struct, union, enum class (C++11), underlying type, bitmask enums</div></div>
+      <div class="tc"><div class="tn">Namespaces</div><div class="td">namespace, using, anonymous namespaces, nested namespaces (C++17 ::)</div></div>
+      <div class="tc"><div class="tn">Input / Output</div><div class="td">std::cin/cout/cerr, &lt;&lt; &gt;&gt; operators, iomanip, file streams</div></div>
+      <div class="tc"><div class="tn">Type Casting</div><div class="td">static_cast, dynamic_cast, const_cast, reinterpret_cast — avoid C-style casts</div></div>
+      <div class="tc"><div class="tn">Exception Handling</div><div class="td">try/catch/throw, std::exception hierarchy, catch(...), stack unwinding</div></div>
+      <div class="tc"><div class="tn">Preprocessor</div><div class="td">#include, #define, #ifdef, #pragma once, include guards</div></div>
+    </div>
+    <div class="ilabel">// FIRST C++ PROGRAM</div>
+    <div class="codeblock">
+<span class="pp">#include</span> <span class="str">&lt;iostream&gt;</span><br>
+<span class="pp">#include</span> <span class="str">&lt;string&gt;</span><br><br>
+<span class="kw">int</span> <span class="fn">main</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">const</span> std::<span class="tp">string</span> msg = <span class="str">"Hello, C++ World!"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; msg &lt;&lt; <span class="str">'\n'</span>;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// Range-based for loop (C++11)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> (<span class="kw">const auto</span>&amp; ch : msg) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; ch;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="num">0</span>;<br>
+}
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 3: OOP -->
+<div class="stage ca" id="s3">
+  <div class="shdr" onclick="tog('s3')">
+    <span class="s-icon">🏛️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 03 :: OOP</div>
+      <div class="s-title">Object-Oriented Programming</div>
+      <div class="s-desc">// classes, inheritance, polymorphism — the C++ way</div>
+      <div class="s-time">⏱ Month 1–2</div>
+    </div>
+    <div class="s-cnt">14 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Classes & Objects</div><div class="td">class vs struct, member variables, member functions, this pointer, object lifecycle</div></div>
+      <div class="tc"><div class="tn">Access Specifiers</div><div class="td">public, private, protected — friend functions, friend classes</div></div>
+      <div class="tc"><div class="tn">Constructors</div><div class="td">Default, parameterized, copy, move (C++11), delegating, explicit keyword</div></div>
+      <div class="tc"><div class="tn">Destructor</div><div class="td">~ClassName(), RAII pattern, virtual destructor, = default / = delete</div></div>
+      <div class="tc"><div class="tn">Rule of 0/3/5</div><div class="td">When to define destructor, copy/move constructor, copy/move assignment</div></div>
+      <div class="tc"><div class="tn">Operator Overloading</div><div class="td">+, -, *, ==, !=, <<, >>, [], (), ->, member vs non-member overloads</div></div>
+      <div class="tc"><div class="tn">Inheritance</div><div class="td">public/private/protected inheritance, constructor chaining, base class access</div></div>
+      <div class="tc"><div class="tn">Virtual Functions</div><div class="td">virtual, override, final, pure virtual (= 0), abstract classes, vtable</div></div>
+      <div class="tc"><div class="tn">Polymorphism</div><div class="td">Runtime dispatch via vtable, static vs dynamic dispatch, CRTP (static polymorphism)</div></div>
+      <div class="tc"><div class="tn">Multiple Inheritance</div><div class="td">Diamond problem, virtual inheritance, mixin pattern, interface simulation</div></div>
+      <div class="tc"><div class="tn">static Members</div><div class="td">Static data members, static member functions, singleton pattern</div></div>
+      <div class="tc"><div class="tn">const Member Functions</div><div class="td">const correctness, mutable keyword, const overloads</div></div>
+      <div class="tc"><div class="tn">Nested Classes</div><div class="td">Inner classes, local classes, access to enclosing class</div></div>
+      <div class="tc"><div class="tn">Conversion Operators</div><div class="td">operator bool(), operator int(), explicit conversion, conversion constructors</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--  PHASE 2: OOP & TEMPLATES  -->
+<!-- ========================== -->
+<div class="phase" id="oop">
+  <div class="phase-box">PHASE 02 :: TEMPLATES & STL (Month 2–5)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 4: Memory Management -->
+<div class="stage cr" id="s4">
+  <div class="shdr" onclick="tog('s4')">
+    <span class="s-icon">🧠</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 04 :: MEMORY</div>
+      <div class="s-title">Memory Management & RAII</div>
+      <div class="s-desc">// C++'s crown jewel — and greatest challenge</div>
+      <div class="s-time">⏱ Month 2–3</div>
+    </div>
+    <div class="s-cnt">12 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Stack vs Heap</div><div class="td">Automatic vs dynamic storage, lifetime, allocation speed, stack overflow</div></div>
+      <div class="tc"><div class="tn">new & delete</div><div class="td">new/delete, new[]/delete[], placement new, bad_alloc exception</div></div>
+      <div class="tc"><div class="tn">RAII Pattern</div><div class="td">Resource Acquisition Is Initialization — constructors acquire, destructors release</div></div>
+      <div class="tc"><div class="tn">unique_ptr</div><div class="td">Exclusive ownership, make_unique, move semantics, custom deleters</div></div>
+      <div class="tc"><div class="tn">shared_ptr</div><div class="td">Reference counting, make_shared, control block, thread-safe ref count</div></div>
+      <div class="tc"><div class="tn">weak_ptr</div><div class="td">Break cyclic references, lock(), expired(), observer pattern</div></div>
+      <div class="tc"><div class="tn">Move Semantics</div><div class="td">rvalue references (&&), std::move, move constructor, move assignment</div></div>
+      <div class="tc"><div class="tn">Perfect Forwarding</div><div class="td">std::forward, universal references, forwarding constructors</div></div>
+      <div class="tc"><div class="tn">Memory Layout</div><div class="td">Object size, alignment, padding, alignof, alignas, std::aligned_storage</div></div>
+      <div class="tc"><div class="tn">Custom Allocators</div><div class="td">std::allocator, pmr (C++17), polymorphic_allocator, arena, pool allocators</div></div>
+      <div class="tc"><div class="tn">Common Bugs</div><div class="td">Double-free, use-after-free, dangling refs, buffer overflow, memory leaks</div></div>
+      <div class="tc"><div class="tn">std::span (C++20)</div><div class="td">Non-owning view over contiguous data, replaces pointer+size pairs</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 5: Templates -->
+<div class="stage cp" id="s5">
+  <div class="shdr" onclick="tog('s5')">
+    <span class="s-icon">🔩</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 05 :: TEMPLATES</div>
+      <div class="s-title">Templates & Generic Programming</div>
+      <div class="s-desc">// C++'s most powerful — and most complex — feature</div>
+      <div class="s-time">⏱ Month 3–5</div>
+    </div>
+    <div class="s-cnt">14 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Function Templates</div><div class="td">template&lt;typename T&gt;, type deduction, explicit instantiation, specialization</div></div>
+      <div class="tc"><div class="tn">Class Templates</div><div class="td">template class, member templates, template parameters (type, non-type, template)</div></div>
+      <div class="tc"><div class="tn">Template Specialization</div><div class="td">Full specialization, partial specialization, SFINAE basics</div></div>
+      <div class="tc"><div class="tn">Variadic Templates</div><div class="td">Parameter packs, sizeof..., fold expressions (C++17), recursive unpacking</div></div>
+      <div class="tc"><div class="tn">Concepts (C++20)</div><div class="td">concept keyword, requires clause, requires expressions, standard concepts</div></div>
+      <div class="tc"><div class="tn">Type Traits</div><div class="td">std::is_integral, is_same, remove_const, enable_if, conditional, void_t</div></div>
+      <div class="tc"><div class="tn">SFINAE</div><div class="td">Substitution Failure Is Not An Error, enable_if, detection idiom</div></div>
+      <div class="tc"><div class="tn">Template Metaprogramming</div><div class="td">Compile-time computation, type lists, recursive templates, Boost.MPL patterns</div></div>
+      <div class="tc"><div class="tn">CRTP</div><div class="td">Curiously Recurring Template Pattern — static polymorphism, mixins</div></div>
+      <div class="tc"><div class="tn">Policy-Based Design</div><div class="td">Template policies for behavior customization, Alexandrescu's Modern C++ Design</div></div>
+      <div class="tc"><div class="tn">constexpr if (C++17)</div><div class="td">Compile-time branch selection, replaces SFINAE in many cases</div></div>
+      <div class="tc"><div class="tn">Deduction Guides (C++17)</div><div class="td">Class template argument deduction (CTAD), custom guides</div></div>
+      <div class="tc"><div class="tn">Abbreviated Templates (C++20)</div><div class="td">auto parameters, terse syntax: void f(auto x)</div></div>
+      <div class="tc"><div class="tn">Template Lambda (C++20)</div><div class="td">[]&lt;typename T&gt;(T x) — generic lambdas with explicit type params</div></div>
+    </div>
+    <div class="ilabel">// CONCEPT EXAMPLE (C++20)</div>
+    <div class="codeblock">
+<span class="cm">// Define a concept</span><br>
+<span class="kw">template</span>&lt;<span class="kw">typename</span> <span class="tp">T</span>&gt;<br>
+<span class="kw">concept</span> <span class="tp">Numeric</span> = std::integral&lt;<span class="tp">T</span>&gt; || std::floating_point&lt;<span class="tp">T</span>&gt;;<br><br>
+<span class="cm">// Constrain a function template</span><br>
+<span class="tp">Numeric</span> <span class="kw">auto</span> <span class="fn">add</span>(<span class="tp">Numeric</span> <span class="kw">auto</span> a, <span class="tp">Numeric</span> <span class="kw">auto</span> b) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> a + b;<br>
+}
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 6: STL -->
+<div class="stage ct" id="s6">
+  <div class="shdr" onclick="tog('s6')">
+    <span class="s-icon">📦</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 06 :: STL</div>
+      <div class="s-title">Standard Template Library</div>
+      <div class="s-desc">// the battle-tested toolkit every C++ dev must know</div>
+      <div class="s-time">⏱ Month 3–5</div>
+    </div>
+    <div class="s-cnt">16 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ilabel">// CONTAINERS</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">std::vector</div><div class="td">Dynamic array, push_back, emplace_back, reserve, capacity, iterators</div></div>
+      <div class="tc"><div class="tn">std::array</div><div class="td">Fixed-size array, stack-allocated, std::array&lt;T,N&gt;, at(), fill()</div></div>
+      <div class="tc"><div class="tn">std::list / forward_list</div><div class="td">Doubly/singly linked, O(1) insert/erase anywhere, splice</div></div>
+      <div class="tc"><div class="tn">std::deque</div><div class="td">Double-ended queue, push_front, push_back, random access</div></div>
+      <div class="tc"><div class="tn">std::map / multimap</div><div class="td">Ordered key-value (red-black tree), O(log n) ops, structured bindings</div></div>
+      <div class="tc"><div class="tn">std::unordered_map</div><div class="td">Hash table, O(1) avg, custom hash, bucket_count, load_factor</div></div>
+      <div class="tc"><div class="tn">std::set / unordered_set</div><div class="td">Unique sorted/hashed elements, contains() (C++20)</div></div>
+      <div class="tc"><div class="tn">std::stack / queue / priority_queue</div><div class="td">Adapters, underlying containers, comparators for priority_queue</div></div>
+      <div class="tc"><div class="tn">std::span (C++20)</div><div class="td">Non-owning view, dynamic/static extent</div></div>
+    </div>
+    <div class="ilabel">// ALGORITHMS & ITERATORS</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Iterators</div><div class="td">Input, output, forward, bidirectional, random-access, contiguous; begin/end</div></div>
+      <div class="tc"><div class="tn">std::algorithm (key ones)</div><div class="td">sort, find, find_if, count, transform, copy, fill, for_each, accumulate</div></div>
+      <div class="tc"><div class="tn">std::ranges (C++20)</div><div class="td">ranges::sort, ranges::views::filter/transform/take, lazy pipelines</div></div>
+      <div class="tc"><div class="tn">std::views (C++20)</div><div class="td">views::filter, views::transform, views::take, views::iota — composable</div></div>
+      <div class="tc"><div class="tn">std::optional / variant / any</div><div class="td">Optional values, type-safe union (variant), type-erased container (any)</div></div>
+      <div class="tc"><div class="tn">std::tuple / pair</div><div class="td">get&lt;N&gt;(), structured bindings (C++17), make_tuple, tie, apply</div></div>
+      <div class="tc"><div class="tn">std::function / bind</div><div class="td">Type-erased callable, std::bind, placeholders, lambda vs std::function</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--  PHASE 3: MODERN C++       -->
+<!-- ========================== -->
+<div class="phase" id="modern">
+  <div class="phase-box">PHASE 03 :: MODERN C++ (Month 5–10)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 7: C++11/14/17 -->
+<div class="stage ca" id="s7">
+  <div class="shdr" onclick="tog('s7')">
+    <span class="s-icon">🆕</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 07 :: C++11/14/17</div>
+      <div class="s-title">Modern C++ — The Revolution</div>
+      <div class="s-desc">// C++11 changed everything — master every feature</div>
+      <div class="s-time">⏱ Month 5–7</div>
+    </div>
+    <div class="s-cnt">16 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ilabel">// C++11 ESSENTIALS</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">auto</div><div class="td">Type deduction for variables, trailing return types, auto in function templates</div></div>
+      <div class="tc"><div class="tn">Lambda Expressions</div><div class="td">[capture](params)->ret{body}, capture by value/ref, mutable, generic lambdas</div></div>
+      <div class="tc"><div class="tn">Initializer Lists</div><div class="td">Uniform initialization {}, std::initializer_list, brace-enclosed init</div></div>
+      <div class="tc"><div class="tn">Range-Based For</div><div class="td">for(auto& x : container), custom begin/end, structured bindings</div></div>
+      <div class="tc"><div class="tn">nullptr</div><div class="td">Replaces NULL, nullptr_t type, pointer vs integer overloads</div></div>
+      <div class="tc"><div class="tn">constexpr (C++11)</div><div class="td">Compile-time functions, constexpr constructors, if constexpr (C++17)</div></div>
+      <div class="tc"><div class="tn">noexcept</div><div class="td">noexcept specifier, noexcept operator, move semantics optimization</div></div>
+      <div class="tc"><div class="tn">Delegating Constructors</div><div class="td">Constructor calling another constructor, reducing code duplication</div></div>
+    </div>
+    <div class="ilabel">// C++14 / C++17 FEATURES</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Generic Lambdas (C++14)</div><div class="td">auto parameters in lambda, polymorphic lambdas</div></div>
+      <div class="tc"><div class="tn">Structured Bindings (C++17)</div><div class="td">auto [a, b] = pair; auto [k, v] = map entry; tuple decomposition</div></div>
+      <div class="tc"><div class="tn">if / switch init (C++17)</div><div class="td">if (auto p = map.find(k); p != end) — init statement in condition</div></div>
+      <div class="tc"><div class="tn">Fold Expressions (C++17)</div><div class="td">(args + ...) — unary/binary folds over parameter packs</div></div>
+      <div class="tc"><div class="tn">std::filesystem (C++17)</div><div class="td">path, directory_iterator, copy, exists, file_size, create_directories</div></div>
+      <div class="tc"><div class="tn">Parallel Algorithms (C++17)</div><div class="td">Execution policies: seq, par, par_unseq — std::sort with par</div></div>
+      <div class="tc"><div class="tn">std::string_view (C++17)</div><div class="td">Non-owning string reference, zero-copy, substr, find, starts_with</div></div>
+      <div class="tc"><div class="tn">Inline Variables (C++17)</div><div class="td">inline static members, inline constexpr — one definition rule relaxation</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 8: C++20/23 -->
+<div class="stage cp" id="s8">
+  <div class="shdr" onclick="tog('s8')">
+    <span class="s-icon">🚀</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 08 :: C++20/23/26</div>
+      <div class="s-title">C++20 Big Four & Beyond</div>
+      <div class="s-desc">// the biggest leap since C++11</div>
+      <div class="s-time">⏱ Month 6–9</div>
+    </div>
+    <div class="s-cnt">16 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ilabel">// C++20 BIG FOUR</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Concepts</div><div class="td">Constrain templates, concept definitions, requires expressions, std concepts library</div></div>
+      <div class="tc"><div class="tn">Coroutines</div><div class="td">co_await, co_yield, co_return, coroutine_handle, promise_type, generators</div></div>
+      <div class="tc"><div class="tn">Ranges</div><div class="td">std::ranges namespace, range adaptors, views::filter/transform, pipe operator |</div></div>
+      <div class="tc"><div class="tn">Modules</div><div class="td">export module, import, module partitions — replaces headers long-term</div></div>
+    </div>
+    <div class="ilabel">// MORE C++20 FEATURES</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">std::format (C++20)</div><div class="td">Python-like string formatting, type-safe, custom formatters</div></div>
+      <div class="tc"><div class="tn">std::jthread (C++20)</div><div class="td">Automatically joining thread, stop_token, cooperative cancellation</div></div>
+      <div class="tc"><div class="tn">std::span (C++20)</div><div class="td">View over contiguous data, static/dynamic extent, safer array passing</div></div>
+      <div class="tc"><div class="tn">Three-way Comparison (&lt;=&gt;)</div><div class="td">Spaceship operator, std::strong_ordering, auto-generates comparisons</div></div>
+      <div class="tc"><div class="tn">consteval / constinit</div><div class="td">consteval = must be constexpr, constinit = constant initialization</div></div>
+      <div class="tc"><div class="tn">Designated Initializers (C++20)</div><div class="td">.field = value — aggregate init with named fields (like C99)</div></div>
+    </div>
+    <div class="ilabel">// C++23 / C++26 HIGHLIGHTS</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">std::print / println (C++23)</div><div class="td">std::print("Hello {}!", name) — replaces printf/cout for output</div></div>
+      <div class="tc"><div class="tn">std::expected (C++23)</div><div class="td">Type-safe error handling, expected&lt;T, E&gt; — Rust Result-like</div></div>
+      <div class="tc"><div class="tn">Deducing this (C++23)</div><div class="td">Explicit object parameter — enables CRTP without CRTP</div></div>
+      <div class="tc"><div class="tn">std::flat_map (C++23)</div><div class="td">Sorted vector-based map, cache-friendly, faster for iteration</div></div>
+      <div class="tc"><div class="tn">Reflection (C++26)</div><div class="td">Compile-time reflection, ^T, members_of — the most anticipated feature</div></div>
+      <div class="tc"><div class="tn">Contracts (C++26)</div><div class="td">pre/post conditions, invariants — design-by-contract in the standard</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 9: Concurrency -->
+<div class="stage cr" id="s9">
+  <div class="shdr" onclick="tog('s9')">
+    <span class="s-icon">⚡</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 09 :: CONCURRENCY</div>
+      <div class="s-title">Multithreading & Concurrency</div>
+      <div class="s-desc">// parallel power — use it carefully</div>
+      <div class="s-time">⏱ Month 7–10</div>
+    </div>
+    <div class="s-cnt">12 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">std::thread</div><div class="td">thread creation, join(), detach(), get_id(), hardware_concurrency()</div></div>
+      <div class="tc"><div class="tn">std::mutex family</div><div class="td">mutex, recursive_mutex, timed_mutex, shared_mutex (C++17)</div></div>
+      <div class="tc"><div class="tn">Lock Guards</div><div class="td">lock_guard, unique_lock, scoped_lock (C++17), shared_lock — RAII locking</div></div>
+      <div class="tc"><div class="tn">std::condition_variable</div><div class="td">wait(), notify_one(), notify_all(), wait_for(), producer-consumer</div></div>
+      <div class="tc"><div class="tn">std::atomic</div><div class="td">atomic&lt;T&gt;, load/store, fetch_add, compare_exchange, memory_order</div></div>
+      <div class="tc"><div class="tn">Memory Order</div><div class="td">relaxed, acquire, release, acq_rel, seq_cst — happens-before relationships</div></div>
+      <div class="tc"><div class="tn">std::future / promise</div><div class="td">async(), future::get(), promise::set_value(), shared_future</div></div>
+      <div class="tc"><div class="tn">std::async</div><div class="td">launch::async, launch::deferred, future result, exception propagation</div></div>
+      <div class="tc"><div class="tn">Thread Pool</div><div class="td">Custom thread pool, task queue, work stealing — common interview topic</div></div>
+      <div class="tc"><div class="tn">std::jthread (C++20)</div><div class="td">Auto-joining, stop_source, stop_token, cooperative cancellation</div></div>
+      <div class="tc"><div class="tn">Coroutines (C++20)</div><div class="td">co_await for async I/O, cppcoro library, async generators</div></div>
+      <div class="tc"><div class="tn">Lock-Free Programming</div><div class="td">CAS loops, ABA problem, hazard pointers, lock-free queue/stack patterns</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--  PHASE 4: EXPERT           -->
+<!-- ========================== -->
+<div class="phase" id="expert">
+  <div class="phase-box">PHASE 04 :: EXPERT & APPLICATIONS (Month 10–18+)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 10: Performance -->
+<div class="stage cg" id="s10">
+  <div class="shdr" onclick="tog('s10')">
+    <span class="s-icon">🏎️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 10 :: PERFORMANCE</div>
+      <div class="s-title">Performance Engineering & Optimization</div>
+      <div class="s-desc">// squeeze every nanosecond — this is why we use C++</div>
+      <div class="s-time">⏱ Month 10–13</div>
+    </div>
+    <div class="s-cnt">12 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Compiler Optimizations</div><div class="td">-O2/-O3, -march=native, -flto, PGO, -ffast-math, volatile as barrier</div></div>
+      <div class="tc"><div class="tn">CPU Cache Optimization</div><div class="td">Cache lines (64B), AoS vs SoA, data-oriented design, prefetching</div></div>
+      <div class="tc"><div class="tn">Branch Prediction</div><div class="td">[[likely]]/[[unlikely]] (C++20), cmov, branchless algorithms</div></div>
+      <div class="tc"><div class="tn">SIMD Intrinsics</div><div class="td">SSE4, AVX2, AVX-512, _mm256_*, auto-vectorization, highway library</div></div>
+      <div class="tc"><div class="tn">Profiling: perf</div><div class="td">perf stat/record, flame graphs, hardware PMU counters, cache miss rate</div></div>
+      <div class="tc"><div class="tn">Benchmarking: Google Benchmark</div><div class="td">BENCHMARK macro, DoNotOptimize, ClobberMemory, benchmark fixtures</div></div>
+      <div class="tc"><div class="tn">Memory Allocators</div><div class="td">jemalloc, tcmalloc, mimalloc, arena allocators, pmr (C++17)</div></div>
+      <div class="tc"><div class="tn">Small Buffer Optimization</div><div class="td">SBO in std::string, std::any, std::function — heap avoidance</div></div>
+      <div class="tc"><div class="tn">Copy Elision (RVO/NRVO)</div><div class="td">Return value optimization, guaranteed copy elision (C++17)</div></div>
+      <div class="tc"><div class="tn">Compile-Time Computation</div><div class="td">constexpr, consteval, template metaprogramming, compile-time tables</div></div>
+      <div class="tc"><div class="tn">Profile-Guided Optimization</div><div class="td">-fprofile-generate / -fprofile-use, Bolt, AutoFDO</div></div>
+      <div class="tc"><div class="tn">Binary Size Optimization</div><div class="td">-Os, LTO, dead code elimination, -fvisibility=hidden, strip</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 11: Design Patterns -->
+<div class="stage ck" id="s11">
+  <div class="shdr" onclick="tog('s11')">
+    <span class="s-icon">🏗️</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 11 :: DESIGN PATTERNS</div>
+      <div class="s-title">Design Patterns & Architecture in C++</div>
+      <div class="s-desc">// write code that lasts, scales, and doesn't hurt others</div>
+      <div class="s-time">⏱ Month 9–13</div>
+    </div>
+    <div class="s-cnt">12 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Creational Patterns</div><div class="td">Singleton (Meyer's), Factory, Abstract Factory, Builder, Prototype</div></div>
+      <div class="tc"><div class="tn">Structural Patterns</div><div class="td">Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy</div></div>
+      <div class="tc"><div class="tn">Behavioral Patterns</div><div class="td">Observer, Strategy, Command, State, Visitor, Chain of Responsibility</div></div>
+      <div class="tc"><div class="tn">CRTP Patterns</div><div class="td">Static polymorphism, mixins, enable_shared_from_this, interface injection</div></div>
+      <div class="tc"><div class="tn">Type Erasure</div><div class="td">std::any, std::function, virtual concepts, Dyno library, Sean Parent's talk</div></div>
+      <div class="tc"><div class="tn">Policy-Based Design</div><div class="td">Template policies, Loki/Modern C++ Design patterns</div></div>
+      <div class="tc"><div class="tn">ECS (Entity Component System)</div><div class="td">Data-oriented design, EnTT library, cache-friendly game arch</div></div>
+      <div class="tc"><div class="tn">Pimpl Idiom</div><div class="td">Pointer to implementation, ABI stability, compilation firewall</div></div>
+      <div class="tc"><div class="tn">SOLID in C++</div><div class="td">Applying SOLID principles with templates and concepts, not just inheritance</div></div>
+      <div class="tc"><div class="tn">Error Handling Patterns</div><div class="td">std::expected (C++23), outcome library, exception-free design, Result types</div></div>
+      <div class="tc"><div class="tn">Dependency Injection</div><div class="td">Constructor injection, template-based DI, Boost.DI</div></div>
+      <div class="tc"><div class="tn">Observer Pattern (Modern)</div><div class="td">Signal/slot (Boost.Signals2), reactive patterns, event buses</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 12: Libraries & Frameworks -->
+<div class="stage cs" id="s12">
+  <div class="shdr" onclick="tog('s12')">
+    <span class="s-icon">📚</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 12 :: ECOSYSTEM</div>
+      <div class="s-title">Libraries, Frameworks & Ecosystem</div>
+      <div class="s-desc">// don't reinvent — stand on the shoulders of giants</div>
+      <div class="s-time">⏱ Month 11–15</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="fgrid">
+      <div class="fc" style="border-top:3px solid var(--amber);">
+        <div class="fc-top"><span class="fc-icon">🎮</span><span class="fc-name">Game Dev</span><span class="fc-badge" style="background:rgba(255,170,0,0.1);color:var(--amber);">HIGH DEMAND</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Unreal Engine 5 (C++ core)</li>
+          <li class="fc-item">SDL2 / SDL3 (windowing, input)</li>
+          <li class="fc-item">SFML (simple multimedia)</li>
+          <li class="fc-item">Raylib (simple game framework)</li>
+          <li class="fc-item">OpenGL / Vulkan / DirectX</li>
+          <li class="fc-item">EnTT (entity-component system)</li>
+          <li class="fc-item">Box2D (physics)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--cpp);">
+        <div class="fc-top"><span class="fc-icon">🌐</span><span class="fc-name">Networking</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Boost.Asio (async I/O)</li>
+          <li class="fc-item">libuv (event loop)</li>
+          <li class="fc-item">POCO (enterprise networking)</li>
+          <li class="fc-item">libcurl (HTTP client)</li>
+          <li class="fc-item">gRPC C++ (RPC framework)</li>
+          <li class="fc-item">ZeroMQ / nanomsg (messaging)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--green);">
+        <div class="fc-top"><span class="fc-icon">🧪</span><span class="fc-name">Testing</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Google Test (gtest)</li>
+          <li class="fc-item">Catch2 (header-only)</li>
+          <li class="fc-item">doctest (fast, minimal)</li>
+          <li class="fc-item">Google Mock (gmock)</li>
+          <li class="fc-item">Fuzzing: libFuzzer, AFL++</li>
+          <li class="fc-item">Benchmarking: Google Benchmark</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--purple);">
+        <div class="fc-top"><span class="fc-icon">🤖</span><span class="fc-name">AI / ML / HPC</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Eigen (linear algebra)</li>
+          <li class="fc-item">PyTorch C++ API (LibTorch)</li>
+          <li class="fc-item">ONNX Runtime C++ API</li>
+          <li class="fc-item">OpenCV (computer vision)</li>
+          <li class="fc-item">CUDA C++ (GPU compute)</li>
+          <li class="fc-item">OpenMP / MPI (parallel)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--teal);">
+        <div class="fc-top"><span class="fc-icon">🔧</span><span class="fc-name">General Purpose</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Boost (comprehensive toolkit)</li>
+          <li class="fc-item">fmtlib (std::format before C++20)</li>
+          <li class="fc-item">spdlog (fast logging)</li>
+          <li class="fc-item">nlohmann/json (JSON)</li>
+          <li class="fc-item">abseil-cpp (Google's base)</li>
+          <li class="fc-item">range-v3 (ranges before C++20)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--red);">
+        <div class="fc-top"><span class="fc-icon">💾</span><span class="fc-name">Databases & Storage</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">SQLite3 C++ wrappers</li>
+          <li class="fc-item">libpqxx (PostgreSQL)</li>
+          <li class="fc-item">RocksDB (key-value store)</li>
+          <li class="fc-item">LevelDB (Google)</li>
+          <li class="fc-item">LMDB (memory-mapped)</li>
+          <li class="fc-item">ODB ORM for C++</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 13: Career Paths -->
+<div class="stage cb" id="s13">
+  <div class="shdr" onclick="tog('s13')">
+    <span class="s-icon">👑</span>
+    <div class="s-info">
+      <div class="s-tag">STAGE 13 :: MASTERY</div>
+      <div class="s-title">Expert Topics & Career Paths</div>
+      <div class="s-desc">// where C++ developers become legends</div>
+      <div class="s-time">⏱ Month 14–18+</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ilabel">// EXPERT TOPICS</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">ABI Stability</div><div class="td">ABI compatibility, pimpl, symbol versioning, why C++ ABIs break</div></div>
+      <div class="tc"><div class="tn">Undefined Behavior</div><div class="td">UB taxonomy, UBSan, -fwrapv, strict aliasing, signed overflow</div></div>
+      <div class="tc"><div class="tn">ODR (One Definition Rule)</div><div class="td">ODR violations, inline, templates, LTO, hidden symbols</div></div>
+      <div class="tc"><div class="tn">Compile-time Reflection (C++26)</div><div class="td">Static reflection, metaclasses, meta-programming without macros</div></div>
+      <div class="tc"><div class="tn">C++ & Rust Interop</div><div class="td">cxx crate, cbindgen, FFI, C ABI bridging, safety boundaries</div></div>
+      <div class="tc"><div class="tn">C++ & Python Binding</div><div class="td">pybind11, nanobind, Cython, SWIG — expose C++ to Python</div></div>
+      <div class="tc"><div class="tn">WebAssembly (Emscripten)</div><div class="td">Compile C++ to WASM, Emscripten, emcc, browser performance</div></div>
+      <div class="tc"><div class="tn">Embedded C++</div><div class="td">freestanding mode, no RTTI, no exceptions, Arduino, STM32, Zephyr</div></div>
+    </div>
+    <div class="ilabel">// CAREER PATHS</div>
+    <div class="cgrid">
+      <div class="ccard" style="border-color:rgba(255,170,0,0.25);background:rgba(255,170,0,0.03);">
+        <div class="ctitle" style="color:var(--amber);">🎮 Game Developer</div>
+        <div class="citem">Unreal Engine 5 C++</div>
+        <div class="citem">Game engine internals</div>
+        <div class="citem">Graphics programming</div>
+        <div class="citem">Physics simulation</div>
+        <div class="citem">Performance-critical code</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(0,170,255,0.25);background:rgba(0,170,255,0.03);">
+        <div class="ctitle" style="color:var(--cpp);">⚡ Systems Programmer</div>
+        <div class="citem">OS kernel modules</div>
+        <div class="citem">Device drivers</div>
+        <div class="citem">Hypervisors/VMs</div>
+        <div class="citem">Network stack dev</div>
+        <div class="citem">DPDK / high-perf I/O</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(0,230,118,0.25);background:rgba(0,230,118,0.03);">
+        <div class="ctitle" style="color:var(--green);">🏦 Finance / HFT</div>
+        <div class="citem">Low-latency trading</div>
+        <div class="citem">Lock-free data structs</div>
+        <div class="citem">FPGA integration</div>
+        <div class="citem">Market data feeds</div>
+        <div class="citem">Highest-paid C++ jobs</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(170,68,255,0.25);background:rgba(170,68,255,0.03);">
+        <div class="ctitle" style="color:var(--purple);">🤖 AI / ML Infra</div>
+        <div class="citem">CUDA / GPU kernels</div>
+        <div class="citem">ML framework dev</div>
+        <div class="citem">PyTorch/TF internals</div>
+        <div class="citem">ONNX optimization</div>
+        <div class="citem">Inference engines</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(0,221,187,0.25);background:rgba(0,221,187,0.03);">
+        <div class="ctitle" style="color:var(--teal);">💻 Compiler / Tools</div>
+        <div class="citem">LLVM/Clang dev</div>
+        <div class="citem">Language design</div>
+        <div class="citem">Static analysis tools</div>
+        <div class="citem">Profiler development</div>
+        <div class="citem">Sanitizer internals</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(255,68,170,0.25);background:rgba(255,68,170,0.03);">
+        <div class="ctitle" style="color:var(--pink);">🔌 Embedded / IoT</div>
+        <div class="citem">Bare-metal C++</div>
+        <div class="citem">RTOS (FreeRTOS)</div>
+        <div class="citem">Automotive (AUTOSAR)</div>
+        <div class="citem">Medical/aerospace</div>
+        <div class="citem">Safety-critical systems</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(255,51,85,0.25);background:rgba(255,51,85,0.03);">
+        <div class="ctitle" style="color:var(--red);">🔒 Security Research</div>
+        <div class="citem">Vulnerability research</div>
+        <div class="citem">Exploit development</div>
+        <div class="citem">Fuzzing infrastructure</div>
+        <div class="citem">Malware analysis</div>
+        <div class="citem">Reverse engineering</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="resources">
+  <h2>// ESSENTIAL RESOURCES</h2>
+  <div class="rgrid">
+    <a class="ra" href="https://en.cppreference.com/w/cpp" target="_blank"><span class="ri">📘</span><div><div class="rn">cppreference.com</div><div class="rd">The definitive C++ reference</div></div></a>
+    <a class="ra" href="https://isocpp.org/faq" target="_blank"><span class="ri">📗</span><div><div class="rn">isocpp.org FAQ</div><div class="rd">Official C++ FAQ</div></div></a>
+    <a class="ra" href="https://learncpp.com" target="_blank"><span class="ri">🎓</span><div><div class="rn">learncpp.com</div><div class="rd">Best free C++ tutorial</div></div></a>
+    <a class="ra" href="https://cppcon.org" target="_blank"><span class="ri">🎤</span><div><div class="rn">CppCon (YouTube)</div><div class="rd">Expert talks, yearly</div></div></a>
+    <a class="ra" href="https://godbolt.org" target="_blank"><span class="ri">🔍</span><div><div class="rn">Compiler Explorer</div><div class="rd">See your assembly output</div></div></a>
+    <a class="ra" href="https://quick-bench.com" target="_blank"><span class="ri">⏱️</span><div><div class="rn">quick-bench.com</div><div class="rd">Online benchmarking</div></div></a>
+    <a class="ra" href="https://github.com/fffaraz/awesome-cpp" target="_blank"><span class="ri">⭐</span><div><div class="rn">Awesome C++</div><div class="rd">Curated library list</div></div></a>
+    <a class="ra" href="https://cmake.org/documentation/" target="_blank"><span class="ri">🔧</span><div><div class="rn">CMake Docs</div><div class="rd">Build system mastery</div></div></a>
+    <a class="ra" href="https://boost.org/doc/" target="_blank"><span class="ri">🚀</span><div><div class="rn">Boost Docs</div><div class="rd">The C++ toolkit</div></div></a>
+    <a class="ra" href="https://github.com/google/googletest" target="_blank"><span class="ri">🧪</span><div><div class="rn">Google Test</div><div class="rd">Unit testing framework</div></div></a>
+    <a class="ra" href="https://abseil.io/docs/cpp" target="_blank"><span class="ri">🏢</span><div><div class="rn">Abseil C++</div><div class="rd">Google's C++ base libs</div></div></a>
+    <a class="ra" href="https://www.open-std.org/jtc1/sc22/wg21/" target="_blank"><span class="ri">📋</span><div><div class="rn">WG21 Papers</div><div class="rd">C++ standards proposals</div></div></a>
+  </div>
+</div>
+
+<div class="footer">// C++_COMPLETE_ROADMAP_2026 :: ZERO_TO_EXPERT :: SAVE_AND_FOLLOW_THE_PATH</div>
+
+</div>
+
+<script>
+function tog(id){document.getElementById(id).classList.toggle('open');}
+function expandAll(){document.querySelectorAll('.stage').forEach(s=>s.classList.add('open'));}
+function collapseAll(){document.querySelectorAll('.stage').forEach(s=>s.classList.remove('open'));}
+function jump(phase){
+  collapseAll();
+  const map={
+    'fund':['s1','s2','s3'],
+    'oop':['s4','s5','s6'],
+    'modern':['s7','s8','s9'],
+    'expert':['s10','s11','s12','s13']
+  };
+  map[phase].forEach(id=>document.getElementById(id).classList.add('open'));
+  document.getElementById(map[phase][0]).scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('s1').classList.add('open');
+</script>
+</body>
+</html>
