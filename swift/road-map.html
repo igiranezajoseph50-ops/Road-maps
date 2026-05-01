@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Swift Complete Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&family=Nunito:wght@300;400;600;700;800;900&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f0f4f8;
+  --bg2:#e8edf4;
+  --card:#ffffff;
+  --swift:#f05138;
+  --swift2:#ff6b50;
+  --swift3:#ff9580;
+  --blue:#007aff;
+  --purple:#af52de;
+  --green:#34c759;
+  --teal:#5ac8fa;
+  --pink:#ff2d55;
+  --yellow:#ffcc00;
+  --indigo:#5856d6;
+  --orange:#ff9500;
+  --text:#1c1c1e;
+  --muted:#8e8e93;
+  --light:#c7c7cc;
+  --border:rgba(0,0,0,0.07);
+  --glass:rgba(255,255,255,0.7);
+  --shadow:0 2px 20px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* Gradient mesh background */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 20%,rgba(240,81,56,0.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%,rgba(0,122,255,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 90%,rgba(175,82,222,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 70%,rgba(52,199,89,0.05) 0%,transparent 50%);
+}
+
+/* Floating blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:blobFloat 15s ease-in-out infinite alternate;}
+.b1{width:500px;height:500px;background:rgba(240,81,56,0.07);top:-150px;right:-100px;animation-delay:0s;}
+.b2{width:400px;height:400px;background:rgba(0,122,255,0.06);bottom:-100px;left:-100px;animation-delay:-6s;}
+.b3{width:300px;height:300px;background:rgba(175,82,222,0.05);top:40%;left:50%;animation-delay:-12s;}
+@keyframes blobFloat{from{transform:translate(0,0)scale(1);}to{transform:translate(30px,25px)scale(1.08);}}
+
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 20px 100px;}
+
+/* ===== HERO ===== */
+.hero{padding:72px 0 56px;text-align:center;position:relative;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:3px;font-weight:700;
+  color:var(--swift);
+  background:rgba(240,81,56,0.08);
+  border:1px solid rgba(240,81,56,0.2);
+  padding:6px 18px;border-radius:20px;
+  margin-bottom:28px;
+  animation:fadeUp .5s ease both;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--swift);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+
+.hero-logo{
+  font-size:clamp(5rem,15vw,11rem);
+  line-height:1;
+  margin-bottom:8px;
+  animation:fadeUp .4s .1s ease both;
+  filter:drop-shadow(0 8px 30px rgba(240,81,56,0.3));
+}
+
+.hero-title{
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(2.2rem,6vw,4.8rem);
+  font-weight:900;
+  line-height:1.05;
+  margin-bottom:16px;
+  animation:fadeUp .4s .15s ease both;
+  letter-spacing:-1px;
+}
+.hero-title .accent{
+  background:linear-gradient(135deg,var(--swift) 0%,var(--swift2) 50%,var(--orange) 100%);
+  -webkit-background-clip:text;
+  background-clip: text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+  font-size:14px;color:var(--muted);letter-spacing:1px;
+  animation:fadeUp .4s .2s ease both;
+  font-weight:600;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* Stats bar */
+.stats{
+  display:flex;flex-wrap:wrap;gap:0;
+  margin:44px 0 36px;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.stat{
+  flex:1;min-width:90px;
+  padding:18px 14px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none;}
+.stat-n{
+  font-family:'Nunito',sans-serif;
+  font-size:26px;font-weight:900;
+  color:var(--swift);
+  letter-spacing:-1px;
+}
+.stat-l{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:3px;font-weight:700;text-transform:uppercase;}
+
+/* Controls */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.btn{
+  padding:9px 20px;
+  border:none;border-radius:12px;
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  color:var(--swift);
+  font-family:'Nunito',sans-serif;
+  font-size:12px;font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;transition:all .2s;
+  border:1px solid rgba(240,81,56,0.15);
+  box-shadow:var(--shadow);
+}
+.btn:hover{background:var(--swift);color:white;box-shadow:0 4px 20px rgba(240,81,56,0.3);transform:translateY(-1px);}
+
+/* Phase header */
+.phase{
+  display:flex;align-items:center;gap:14px;
+  margin:52px 0 16px;
+}
+.phase-pill{
+  font-size:10px;letter-spacing:3px;font-weight:800;
+  color:white;
+  padding:6px 18px;border-radius:20px;
+  white-space:nowrap;text-transform:uppercase;
+  box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+.phase-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+/* Stage */
+.stage{
+  margin-bottom:12px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  transition:all .3s;
+  background:var(--card);
+}
+.stage:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
+.stage.open{box-shadow:var(--shadow-lg);}
+
+.shdr{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;
+  cursor:pointer;
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  transition:background .2s;
+  user-select:none;
+  position:relative;
+}
+.shdr:hover{background:rgba(255,255,255,0.9);}
+.shdr::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  border-radius:0 3px 3px 0;
+}
+
+.s-icon{font-size:26px;flex-shrink:0;}
+.s-info{flex:1;}
+.s-tag{font-size:9px;letter-spacing:4px;font-weight:800;margin-bottom:4px;text-transform:uppercase;}
+.s-title{
+  font-family:'Nunito',sans-serif;
+  font-size:19px;font-weight:900;color:var(--text);
+  letter-spacing:-.3px;
+}
+.s-desc{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;}
+.s-time{font-size:10px;color:var(--muted);margin-top:3px;font-weight:600;}
+.s-cnt{
+  font-size:9px;color:var(--muted);
+  padding:3px 10px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  flex-shrink:0;font-weight:700;
+}
+.s-arr{
+  font-size:14px;color:var(--muted);
+  transition:transform .3s;flex-shrink:0;margin-left:6px;
+}
+.stage.open .s-arr{transform:rotate(180deg);}
+
+.sbody{
+  display:none;
+  background:var(--card);
+  border-top:1px solid var(--border);
+}
+.stage.open .sbody{display:block;}
+
+/* Topic grid */
+.tgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(252px,1fr));
+  gap:8px;padding:18px;
+}
+.tc{
+  padding:13px 16px;
+  background:var(--bg);
+  border-radius:12px;
+  border-left:3px solid;
+  transition:all .2s;
+}
+.tc:hover{background:var(--bg2);transform:translateX(3px);box-shadow:var(--shadow);}
+.tn{font-size:12px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.td{font-size:10px;color:var(--muted);line-height:1.6;font-family:'Fira Code',monospace;font-weight:400;}
+
+/* Framework cards */
+.fgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(272px,1fr));
+  gap:12px;padding:18px;
+}
+.fc{
+  padding:18px;
+  background:var(--bg);
+  border-radius:14px;
+  border:1px solid var(--border);
+  transition:all .25s;
+}
+.fc:hover{background:white;transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.fc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.fc-icon{font-size:22px;}
+.fc-name{font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;color:var(--text);}
+.fc-badge{
+  font-size:9px;padding:2px 9px;border-radius:8px;
+  margin-left:auto;font-weight:800;letter-spacing:.5px;
+}
+.fc-items{list-style:none;}
+.fc-item{
+  font-size:10px;color:var(--muted);
+  padding:3px 0;
+  border-bottom:1px solid var(--border);
+  font-weight:600;
+}
+.fc-item:last-child{border-bottom:none;}
+.fc-item::before{content:'→ ';color:var(--light);}
+
+/* Code block */
+.codeblock{
+  margin:8px 18px 16px;
+  background:#1c1c1e;
+  border-radius:12px;
+  padding:16px 18px;
+  font-family:'Fira Code',monospace;
+  font-size:11px;
+  color:#8e9aaf;
+  line-height:1.8;
+  overflow-x:auto;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,0.3);
+}
+.kw{color:#ff6b6b;}
+.tp{color:#ffd93d;}
+.fn{color:#6bceff;}
+.cm{color:#4a5568;}
+.str{color:#a8ff78;}
+.num{color:#ff9580;}
+.an{color:#c084fc;}
+.pr{color:#f97316;}
+
+/* Inner label */
+.ilabel{
+  font-size:9px;letter-spacing:4px;font-weight:800;
+  color:var(--muted);
+  padding:14px 18px 4px;
+  text-transform:uppercase;
+}
+
+/* Career cards */
+.cgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:12px;padding:18px;
+}
+.ccard{
+  padding:18px;border-radius:14px;
+  border:1px solid;
+  transition:all .25s;
+  background:white;
+}
+.ccard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.ctitle{
+  font-family:'Nunito',sans-serif;
+  font-size:15px;font-weight:900;
+  margin-bottom:12px;
+}
+.citem{
+  font-size:10px;color:var(--muted);
+  padding:3px 0;
+  border-bottom:1px solid var(--border);
+  font-weight:600;
+}
+.citem:last-child{border-bottom:none;}
+.citem::before{content:'✦ ';font-size:8px;}
+
+/* Color themes */
+.swift-theme .shdr::before{background:var(--swift);}
+.swift-theme .s-tag{color:var(--swift);}
+.swift-theme .tc{border-color:var(--swift);}
+.blue-theme .shdr::before{background:var(--blue);}
+.blue-theme .s-tag{color:var(--blue);}
+.blue-theme .tc{border-color:var(--blue);}
+.purple-theme .shdr::before{background:var(--purple);}
+.purple-theme .s-tag{color:var(--purple);}
+.purple-theme .tc{border-color:var(--purple);}
+.green-theme .shdr::before{background:var(--green);}
+.green-theme .s-tag{color:var(--green);}
+.green-theme .tc{border-color:var(--green);}
+.teal-theme .shdr::before{background:var(--teal);}
+.teal-theme .s-tag{color:var(--teal);}
+.teal-theme .tc{border-color:var(--teal);}
+.pink-theme .shdr::before{background:var(--pink);}
+.pink-theme .s-tag{color:var(--pink);}
+.pink-theme .tc{border-color:var(--pink);}
+.indigo-theme .shdr::before{background:var(--indigo);}
+.indigo-theme .s-tag{color:var(--indigo);}
+.indigo-theme .tc{border-color:var(--indigo);}
+.orange-theme .shdr::before{background:var(--orange);}
+.orange-theme .s-tag{color:var(--orange);}
+.orange-theme .tc{border-color:var(--orange);}
+.yellow-theme .shdr::before{background:var(--yellow);}
+.yellow-theme .s-tag{color:#b8860b;}
+.yellow-theme .tc{border-color:var(--yellow);}
+
+/* Resources */
+.resources{
+  margin-top:56px;padding:30px;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+.resources h2{
+  font-family:'Nunito',sans-serif;
+  font-size:22px;font-weight:900;
+  color:var(--text);margin-bottom:20px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;}
+.ra{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 15px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-decoration:none;color:var(--text);
+  font-size:12px;transition:all .2s;
+  box-shadow:var(--shadow);
+}
+.ra:hover{background:var(--swift);color:white;border-color:var(--swift);transform:translateY(-2px);box-shadow:0 6px 20px rgba(240,81,56,0.25);}
+.ra:hover .rd{color:rgba(255,255,255,0.7);}
+.ri{font-size:18px;}
+.rn{font-weight:800;font-size:12px;}
+.rd{font-size:9px;color:var(--muted);margin-top:1px;font-weight:600;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--light);border-radius:3px;}
+
+.footer{
+  text-align:center;margin-top:60px;
+  font-size:10px;color:var(--muted);letter-spacing:3px;font-weight:700;
+  text-transform:uppercase;
+}
+
+@media(max-width:600px){
+  .tgrid,.fgrid,.rgrid,.cgrid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+  .hero-logo{font-size:5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="b1 blob"></div>
+<div class="b2 blob"></div>
+<div class="b3 blob"></div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">🍎 2026 COMPLETE EDITION · APPLE ECOSYSTEM</div>
+  <div class="hero-logo">🦅</div>
+  <h1 class="hero-title">
+    <span class="accent">Swift</span> Developer<br>Roadmap
+  </h1>
+  <p class="hero-sub">iOS · macOS · watchOS · tvOS · visionOS · Server-Side · Zero to Expert</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">13</div><div class="stat-l">Stages</div></div>
+  <div class="stat"><div class="stat-n">110+</div><div class="stat-l">Topics</div></div>
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Platforms</div></div>
+  <div class="stat"><div class="stat-n">Swift 6</div><div class="stat-l">Latest</div></div>
+  <div class="stat"><div class="stat-n">2014</div><div class="stat-l">Born</div></div>
+  <div class="stat"><div class="stat-n">18+</div><div class="stat-l">Months</div></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn" onclick="expandAll()">✦ Expand All</button>
+  <button class="btn" onclick="collapseAll()">▪ Collapse All</button>
+  <button class="btn" onclick="jump('core')">Swift Core</button>
+  <button class="btn" onclick="jump('uikit')">UIKit / SwiftUI</button>
+  <button class="btn" onclick="jump('advanced')">Advanced</button>
+  <button class="btn" onclick="jump('platforms')">Platforms</button>
+</div>
+
+<!-- ======================== -->
+<!--   PHASE 1: SWIFT CORE   -->
+<!-- ======================== -->
+<div class="phase" id="core">
+  <div class="phase-pill" style="background:linear-gradient(135deg,var(--swift),var(--swift2));">Phase 01 · Swift Core Language (Month 0–3)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 1: Setup -->
+<div class="stage swift-theme" id="s1">
+  <div class="shdr" onclick="tog('s1')">
+    <span class="s-icon">⚙️</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 01 · Setup</div>
+      <div class="s-title">Environment & Toolchain</div>
+      <div class="s-desc">Get your Mac ready — Swift lives in the Apple ecosystem</div>
+      <div class="s-time">⏱ Week 1</div>
+    </div>
+    <div class="s-cnt">10 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Xcode IDE</div><div class="td">Download from Mac App Store, Interface Builder, Simulator, Instruments</div></div>
+      <div class="tc"><div class="tn">Swift Playgrounds</div><div class="td">iPad/Mac app for learning Swift interactively without Xcode projects</div></div>
+      <div class="tc"><div class="tn">Swift Compiler (swiftc)</div><div class="td">swiftc file.swift, LLVM backend, -O optimization, swift repl</div></div>
+      <div class="tc"><div class="tn">Swift Package Manager (SPM)</div><div class="td">Package.swift, dependencies, targets, products, swift build/test/run</div></div>
+      <div class="tc"><div class="tn">Project Structure</div><div class="td">App target, test target, modules, groups, Info.plist, entitlements</div></div>
+      <div class="tc"><div class="tn">iOS Simulator</div><div class="td">Device simulators, different iOS versions, push notification testing</div></div>
+      <div class="tc"><div class="tn">Instruments</div><div class="td">Time Profiler, Memory Graph, Allocations, Leaks, Energy Log</div></div>
+      <div class="tc"><div class="tn">Apple Developer Account</div><div class="td">Free vs paid ($99/yr), certificates, provisioning profiles, device testing</div></div>
+      <div class="tc"><div class="tn">Git with Xcode</div><div class="td">Source control navigator, .gitignore for Xcode, .xcodeproj vs .xcworkspace</div></div>
+      <div class="tc"><div class="tn">Swift Versions</div><div class="td">Swift 5.x (ABI stable), Swift 6 (strict concurrency) — migration guide</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 2: Swift Fundamentals -->
+<div class="stage blue-theme" id="s2">
+  <div class="shdr" onclick="tog('s2')">
+    <span class="s-icon">⚡</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 02 · Fundamentals</div>
+      <div class="s-title">Swift Language Basics</div>
+      <div class="s-desc">Clean, expressive syntax — easier than you think</div>
+      <div class="s-time">⏱ Month 1</div>
+    </div>
+    <div class="s-cnt">14 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Variables & Constants</div><div class="td">var (mutable), let (immutable), type inference, explicit annotation</div></div>
+      <div class="tc"><div class="tn">Data Types</div><div class="td">Int, Double, Float, Bool, String, Character, UInt, typealias</div></div>
+      <div class="tc"><div class="tn">String Interpolation</div><div class="td">"Hello \(name)", multi-line strings ("""), raw strings (#"..."#)</div></div>
+      <div class="tc"><div class="tn">Optionals</div><div class="td">String?, Optional&lt;T&gt;, nil, forced unwrap (!), optional binding (if let)</div></div>
+      <div class="tc"><div class="tn">Optional Chaining & Nil Coalescing</div><div class="td">user?.address?.city, value ?? "default" — safe optional access</div></div>
+      <div class="tc"><div class="tn">Control Flow</div><div class="td">if/else, switch (exhaustive), for-in, while, repeat-while, guard, break, continue</div></div>
+      <div class="tc"><div class="tn">guard Statement</div><div class="td">Early exit pattern, guard let, guard condition else, clean code</div></div>
+      <div class="tc"><div class="tn">Functions</div><div class="td">func, argument labels, parameter names, default values, inout, @discardableResult</div></div>
+      <div class="tc"><div class="tn">Closures</div><div class="td">{args in body}, trailing closure, $0/$1 shorthand, escaping, @autoclosure</div></div>
+      <div class="tc"><div class="tn">Collections</div><div class="td">Array, Dictionary, Set — literals, methods, subscripts, slices</div></div>
+      <div class="tc"><div class="tn">Tuples</div><div class="td">Named and unnamed tuples, decomposition, function multiple returns</div></div>
+      <div class="tc"><div class="tn">Ranges</div><div class="td">1...5 (closed), 1..&lt;5 (half-open), one-sided ranges, PartialRangeFrom</div></div>
+      <div class="tc"><div class="tn">Error Handling</div><div class="td">throws, try, try?, try!, catch, Error protocol, Result&lt;T,E&gt; type</div></div>
+      <div class="tc"><div class="tn">Type Casting</div><div class="td">is operator, as, as?, as! — upcasting, downcasting, type checking</div></div>
+    </div>
+    <div class="ilabel">// SWIFT IN ACTION</div>
+    <div class="codeblock">
+<span class="cm">// Optionals — Swift's safety superpower</span><br>
+<span class="kw">func</span> <span class="fn">greetUser</span>(_ name: <span class="tp">String</span>?) -> <span class="tp">String</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">guard let</span> name = name, !name.isEmpty <span class="kw">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Hello, Guest!"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Hello, \(name)!"</span><br>
+}<br><br>
+<span class="cm">// Nil coalescing</span><br>
+<span class="kw">let</span> city = user?.address?.city ?? <span class="str">"Unknown"</span>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 3: OOP & Protocols -->
+<div class="stage purple-theme" id="s3">
+  <div class="shdr" onclick="tog('s3')">
+    <span class="s-icon">🏛️</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 03 · Types & Protocols</div>
+      <div class="s-title">Structs, Classes, Enums & Protocols</div>
+      <div class="s-desc">Protocol-oriented programming — Swift's design philosophy</div>
+      <div class="s-time">⏱ Month 1–2</div>
+    </div>
+    <div class="s-cnt">16 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Structs</div><div class="td">Value types, memberwise init, mutating methods, copy semantics</div></div>
+      <div class="tc"><div class="tn">Classes</div><div class="td">Reference types, inheritance, deinit, ARC, identity operators (===)</div></div>
+      <div class="tc"><div class="tn">Value vs Reference Types</div><div class="td">Stack vs heap, COW (Copy-on-Write), when to use struct vs class</div></div>
+      <div class="tc"><div class="tn">Enums</div><div class="td">Associated values, raw values, recursive enums, CaseIterable, indirect</div></div>
+      <div class="tc"><div class="tn">Properties</div><div class="td">Stored, computed, lazy, property observers (willSet/didSet), static</div></div>
+      <div class="tc"><div class="tn">Methods</div><div class="td">Instance, type methods (static/class), mutating, subscripts</div></div>
+      <div class="tc"><div class="tn">Initializers</div><div class="td">Designated, convenience, failable (init?), required, two-phase init</div></div>
+      <div class="tc"><div class="tn">Protocols</div><div class="td">protocol definition, conformance, protocol as type, protocol composition (&)</div></div>
+      <div class="tc"><div class="tn">Protocol Extensions</div><div class="td">Default implementations, retroactive conformance, where clause</div></div>
+      <div class="tc"><div class="tn">Generics</div><div class="td">func f&lt;T&gt;(), type constraints (&lt;T: Equatable&gt;), generic types, where</div></div>
+      <div class="tc"><div class="tn">Associated Types</div><div class="td">associatedtype in protocols, type erasure (AnyPublisher), opaque types</div></div>
+      <div class="tc"><div class="tn">Opaque Types (some)</div><div class="td">some View, some Collection — reverse generics, return type abstraction</div></div>
+      <div class="tc"><div class="tn">Existential Types (any)</div><div class="td">any Animal vs some Animal — Swift 5.7 distinction, boxing overhead</div></div>
+      <div class="tc"><div class="tn">Extensions</div><div class="td">Extend types, add methods/computed props, protocol conformance via extension</div></div>
+      <div class="tc"><div class="tn">Access Control</div><div class="td">open, public, internal, fileprivate, private — module visibility</div></div>
+      <div class="tc"><div class="tn">Memory Management (ARC)</div><div class="td">Strong, weak, unowned — retain cycles, capture lists in closures</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 4: Modern Swift -->
+<div class="stage green-theme" id="s4">
+  <div class="shdr" onclick="tog('s4')">
+    <span class="s-icon">🆕</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 04 · Modern Swift</div>
+      <div class="s-title">Modern Swift Features (5.x → 6)</div>
+      <div class="s-desc">Advanced syntax that makes Swift feel magical</div>
+      <div class="s-time">⏱ Month 2–3</div>
+    </div>
+    <div class="s-cnt">14 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">async/await</div><div class="td">async functions, await, Task, async let, TaskGroup — Swift's concurrency</div></div>
+      <div class="tc"><div class="tn">Structured Concurrency</div><div class="td">Task.init, task cancellation, withTaskGroup, withThrowingTaskGroup</div></div>
+      <div class="tc"><div class="tn">Actors</div><div class="td">actor keyword, data isolation, await on actor methods, actor reentrancy</div></div>
+      <div class="tc"><div class="tn">@MainActor</div><div class="td">Run on main thread, @MainActor class/func, MainActor.run { }</div></div>
+      <div class="tc"><div class="tn">Sendable</div><div class="td">Sendable protocol, @Sendable closures, @unchecked Sendable — Swift 6</div></div>
+      <div class="tc"><div class="tn">Result Builders</div><div class="td">@resultBuilder, buildBlock, buildOptional — powers SwiftUI DSL</div></div>
+      <div class="tc"><div class="tn">Property Wrappers</div><div class="td">@propertyWrapper, wrappedValue, projectedValue — custom @State, @Binding</div></div>
+      <div class="tc"><div class="tn">Macros (Swift 5.9)</div><div class="td">@Observable, @Model, freestanding (#stringify), attached macros</div></div>
+      <div class="tc"><div class="tn">if/switch Expressions</div><div class="td">let x = if condition { a } else { b } — expressions everywhere</div></div>
+      <div class="tc"><div class="tn">Typed Throws (Swift 6)</div><div class="td">throws(MyError) — specific error type in function signature</div></div>
+      <div class="tc"><div class="tn">Parameter Packs</div><div class="td">each T in &lt;each T&gt; — variadic generics, tuples of any length</div></div>
+      <div class="tc"><div class="tn">String Catalogs (Xcode 15)</div><div class="td">.xcstrings, String(localized:), automatic extraction</div></div>
+      <div class="tc"><div class="tn">@Observable Macro</div><div class="td">Replaces ObservableObject, automatic observation tracking</div></div>
+      <div class="tc"><div class="tn">Noncopyable Types</div><div class="td">~Copyable, consume operator, unique ownership — Swift 5.9+</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--   PHASE 2: UI FRAMEWORKS   -->
+<!-- ========================== -->
+<div class="phase" id="uikit">
+  <div class="phase-pill" style="background:linear-gradient(135deg,var(--blue),var(--indigo));">Phase 02 · UI Frameworks (Month 3–9)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 5: SwiftUI -->
+<div class="stage swift-theme" id="s5">
+  <div class="shdr" onclick="tog('s5')">
+    <span class="s-icon">✦</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 05 · SwiftUI</div>
+      <div class="s-title">SwiftUI — Apple's Modern UI Framework</div>
+      <div class="s-desc">Declarative, cross-platform, the future of Apple UIs</div>
+      <div class="s-time">⏱ Month 3–6</div>
+    </div>
+    <div class="s-cnt">massive</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ilabel">// SWIFTUI CORE</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Views & Modifiers</div><div class="td">Text, Image, Button, VStack/HStack/ZStack, modifiers chain, ViewModifier</div></div>
+      <div class="tc"><div class="tn">@State & @Binding</div><div class="td">Local state, binding to parent state, two-way data flow, $ prefix</div></div>
+      <div class="tc"><div class="tn">@Observable / @StateObject</div><div class="td">Observable macro (iOS 17+), ObservableObject, @Published, @StateObject</div></div>
+      <div class="tc"><div class="tn">@ObservedObject & @EnvironmentObject</div><div class="td">Pass model down view tree, inject into environment, EnvironmentValues</div></div>
+      <div class="tc"><div class="tn">@Environment</div><div class="td">colorScheme, locale, dismiss, openURL, modelContext — system values</div></div>
+      <div class="tc"><div class="tn">Lists & ForEach</div><div class="td">List, ForEach, Identifiable, Section, editing mode, swipe actions</div></div>
+      <div class="tc"><div class="tn">Navigation</div><div class="td">NavigationStack, NavigationSplitView, .navigationDestination, deep linking</div></div>
+      <div class="tc"><div class="tn">Layout System</div><div class="td">Spacer, padding, frame, GeometryReader, ViewThatFits, Layout protocol</div></div>
+      <div class="tc"><div class="tn">Animations & Transitions</div><div class="td">withAnimation, .animation, Animation.spring(), matchedGeometryEffect, transitions</div></div>
+      <div class="tc"><div class="tn">Gestures</div><div class="td">TapGesture, DragGesture, LongPressGesture, gesture combinators, @GestureState</div></div>
+      <div class="tc"><div class="tn">Custom Shapes & Drawing</div><div class="td">Shape protocol, Path, Canvas, TimelineView, GraphicsContext</div></div>
+      <div class="tc"><div class="tn">Grid Layouts</div><div class="td">LazyVGrid, LazyHGrid, GridItem, fixed/flexible/adaptive columns</div></div>
+    </div>
+    <div class="ilabel">// SWIFTUI DATA & LIFECYCLE</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">App & Scene</div><div class="td">@main App, WindowGroup, DocumentGroup, onAppear/onDisappear, task()</div></div>
+      <div class="tc"><div class="tn">SwiftData (iOS 17+)</div><div class="td">@Model, ModelContainer, ModelContext, @Query, relationships, migrations</div></div>
+      <div class="tc"><div class="tn">Previews</div><div class="td">#Preview macro, preview providers, different devices, dark mode previews</div></div>
+      <div class="tc"><div class="tn">Sheets & Popovers</div><div class="td">.sheet, .fullScreenCover, .popover, .confirmationDialog, .alert</div></div>
+      <div class="tc"><div class="tn">Forms & Controls</div><div class="td">Form, TextField, Toggle, Slider, Stepper, Picker, DatePicker, ColorPicker</div></div>
+      <div class="tc"><div class="tn">Accessibility</div><div class="td">accessibilityLabel, accessibilityHint, .accessibilityElement, Dynamic Type</div></div>
+    </div>
+    <div class="ilabel">// HELLO SWIFTUI</div>
+    <div class="codeblock">
+<span class="an">@Observable</span><br>
+<span class="kw">class</span> <span class="tp">CounterModel</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">var</span> count = <span class="num">0</span><br>
+}<br><br>
+<span class="kw">struct</span> <span class="tp">CounterView</span>: <span class="tp">View</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="an">@State</span> <span class="kw">private var</span> model = <span class="tp">CounterModel</span>()<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">var</span> body: <span class="kw">some</span> <span class="tp">View</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tp">VStack</span>(spacing: <span class="num">20</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tp">Text</span>(<span class="str">"Count: \(model.count)"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.font(.largeTitle).bold()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tp">Button</span>(<span class="str">"Increment"</span>) { model.count += <span class="num">1</span> }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.buttonStyle(.borderedProminent)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 6: UIKit -->
+<div class="stage indigo-theme" id="s6">
+  <div class="shdr" onclick="tog('s6')">
+    <span class="s-icon">📱</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 06 · UIKit</div>
+      <div class="s-title">UIKit — The Proven iOS Framework</div>
+      <div class="s-desc">Still essential — most companies have UIKit codebases</div>
+      <div class="s-time">⏱ Month 4–7</div>
+    </div>
+    <div class="s-cnt">16 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">UIViewController</div><div class="td">Lifecycle: viewDidLoad, viewWillAppear, viewDidAppear, viewDidDisappear</div></div>
+      <div class="tc"><div class="tn">UIView & Auto Layout</div><div class="td">NSLayoutConstraint, NSLayoutAnchor, UIStackView, intrinsicContentSize</div></div>
+      <div class="tc"><div class="tn">Storyboards & XIBs</div><div class="td">Interface Builder, IBOutlet, IBAction, segues, unwind segues</div></div>
+      <div class="tc"><div class="tn">Programmatic UI</div><div class="td">Building views in code, no storyboards, Auto Layout in code, SnapKit</div></div>
+      <div class="tc"><div class="tn">UITableView</div><div class="td">UITableViewDataSource/Delegate, dequeueReusableCell, diffable data source</div></div>
+      <div class="tc"><div class="tn">UICollectionView</div><div class="td">Compositional Layout, UICollectionViewDiffableDataSource, cells, supplementary</div></div>
+      <div class="tc"><div class="tn">Navigation</div><div class="td">UINavigationController, push/pop, present/dismiss, tab bar controller</div></div>
+      <div class="tc"><div class="tn">UITabBarController</div><div class="td">Tab bar setup, viewControllers, selected index, tab bar items</div></div>
+      <div class="tc"><div class="tn">Animations (UIKit)</div><div class="td">UIView.animate, UIViewPropertyAnimator, layer animations, CAAnimation</div></div>
+      <div class="tc"><div class="tn">Gesture Recognizers</div><div class="td">UITapGestureRecognizer, UIPanGestureRecognizer, targets and actions</div></div>
+      <div class="tc"><div class="tn">UIKit + SwiftUI</div><div class="td">UIViewRepresentable, UIViewControllerRepresentable, hosting controllers</div></div>
+      <div class="tc"><div class="tn">Responder Chain</div><div class="td">UIResponder, first responder, keyboard handling, becomeFirstResponder</div></div>
+      <div class="tc"><div class="tn">UIImage & Drawing</div><div class="td">UIImageView, UIGraphicsImageRenderer, Core Graphics drawing</div></div>
+      <div class="tc"><div class="tn">WKWebView</div><div class="td">WebKit, loadURL, evaluateJavaScript, navigation delegate, message handler</div></div>
+      <div class="tc"><div class="tn">UIScrollView</div><div class="td">contentSize, contentOffset, zoom, paging, embedded collection/table</div></div>
+      <div class="tc"><div class="tn">Notifications (NotificationCenter)</div><div class="td">addObserver, removeObserver, post, userInfo, keyboard notifications</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--   PHASE 3: ADVANCED        -->
+<!-- ========================== -->
+<div class="phase" id="advanced">
+  <div class="phase-pill" style="background:linear-gradient(135deg,var(--purple),var(--pink));">Phase 03 · Advanced iOS (Month 7–13)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 7: Networking & Data -->
+<div class="stage teal-theme" id="s7">
+  <div class="shdr" onclick="tog('s7')">
+    <span class="s-icon">🌐</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 07 · Networking</div>
+      <div class="s-title">Networking, APIs & Data Persistence</div>
+      <div class="s-desc">Connect to the world and store data locally</div>
+      <div class="s-time">⏱ Month 5–8</div>
+    </div>
+    <div class="s-cnt">14 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">URLSession</div><div class="td">dataTask, async/await API, URLRequest, URLResponse, URLSessionConfiguration</div></div>
+      <div class="tc"><div class="tn">Codable (JSON)</div><div class="td">Encodable, Decodable, Codable, JSONDecoder/Encoder, CodingKeys, custom decoding</div></div>
+      <div class="tc"><div class="tn">REST API Integration</div><div class="td">GET/POST/PUT/DELETE, authentication headers, multipart/form-data, pagination</div></div>
+      <div class="tc"><div class="tn">Async Networking</div><div class="td">async let parallel requests, TaskGroup for concurrent fetches, cancellation</div></div>
+      <div class="tc"><div class="tn">Error Handling in Networks</div><div class="td">HTTP status codes, NetworkError enum, retry logic, timeout handling</div></div>
+      <div class="tc"><div class="tn">UserDefaults</div><div class="td">Simple key-value persistence, @AppStorage in SwiftUI, app groups</div></div>
+      <div class="tc"><div class="tn">Core Data</div><div class="td">NSManagedObject, NSPersistentContainer, NSFetchRequest, relationships, migration</div></div>
+      <div class="tc"><div class="tn">SwiftData (iOS 17+)</div><div class="td">@Model macro, ModelContainer, @Query, relationships, iCloud sync</div></div>
+      <div class="tc"><div class="tn">Keychain</div><div class="td">Secure credential storage, Security framework, KeychainAccess library</div></div>
+      <div class="tc"><div class="tn">File System</div><div class="td">FileManager, documents directory, app container, iCloud documents</div></div>
+      <div class="tc"><div class="tn">Combine Framework</div><div class="td">Publisher, Subscriber, sink, assign, map, filter, flatMap, debounce</div></div>
+      <div class="tc"><div class="tn">WebSocket</div><div class="td">URLSessionWebSocketTask, send/receive, ping, realtime messaging</div></div>
+      <div class="tc"><div class="tn">Caching</div><div class="td">NSCache, URLCache, image caching (SDWebImage, Kingfisher, AsyncImage)</div></div>
+      <div class="tc"><div class="tn">GraphQL (Apollo iOS)</div><div class="td">Apollo client, code generation, queries, mutations, subscriptions</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 8: Architecture -->
+<div class="stage pink-theme" id="s8">
+  <div class="shdr" onclick="tog('s8')">
+    <span class="s-icon">🏗️</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 08 · Architecture</div>
+      <div class="s-title">App Architecture Patterns</div>
+      <div class="s-desc">Structure apps so they scale and stay maintainable</div>
+      <div class="s-time">⏱ Month 6–10</div>
+    </div>
+    <div class="s-cnt">10 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="fgrid">
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🍎</span><span class="fc-name">MVC</span><span class="fc-badge" style="background:rgba(0,122,255,0.1);color:var(--blue);">UIKit Default</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Model — data & business logic</li>
+          <li class="fc-item">View — UIView hierarchy</li>
+          <li class="fc-item">Controller — UIViewController</li>
+          <li class="fc-item">Massive View Controller problem</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">✦</span><span class="fc-name">MVVM</span><span class="fc-badge" style="background:rgba(240,81,56,0.1);color:var(--swift);">SwiftUI Standard</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">ViewModel with @Observable</li>
+          <li class="fc-item">View binds to ViewModel</li>
+          <li class="fc-item">Two-way data binding</li>
+          <li class="fc-item">Unit testable business logic</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🔄</span><span class="fc-name">TCA (The Composable Architecture)</span><span class="fc-badge" style="background:rgba(175,82,222,0.1);color:var(--purple);">Point-Free</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">State, Action, Reducer, Store</li>
+          <li class="fc-item">Unidirectional data flow</li>
+          <li class="fc-item">Side effects via Effects</li>
+          <li class="fc-item">Highly testable, composable</li>
+          <li class="fc-item">Growing industry adoption</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🧅</span><span class="fc-name">Clean Architecture</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Domain, Data, Presentation layers</li>
+          <li class="fc-item">Use cases / Interactors</li>
+          <li class="fc-item">Repository pattern</li>
+          <li class="fc-item">Dependency injection</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">🔷</span><span class="fc-name">VIPER</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">View, Interactor, Presenter</li>
+          <li class="fc-item">Entity, Router</li>
+          <li class="fc-item">Very modular, protocol-driven</li>
+          <li class="fc-item">Common in large teams</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><span class="fc-icon">📦</span><span class="fc-name">Modular Architecture</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Feature modules via SPM</li>
+          <li class="fc-item">Tuist / XcodeGen</li>
+          <li class="fc-item">Faster build times</li>
+          <li class="fc-item">Team scalability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 9: Apple Frameworks -->
+<div class="stage orange-theme" id="s9">
+  <div class="shdr" onclick="tog('s9')">
+    <span class="s-icon">🧰</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 09 · Apple Frameworks</div>
+      <div class="s-title">Core Apple Frameworks & APIs</div>
+      <div class="s-desc">The rich ecosystem that makes Apple platforms special</div>
+      <div class="s-time">⏱ Month 7–11</div>
+    </div>
+    <div class="s-cnt">wide</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="fgrid">
+      <div class="fc" style="border-top:3px solid var(--blue);">
+        <div class="fc-top"><span class="fc-icon">🔔</span><span class="fc-name">Push Notifications</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">APNs (Apple Push Notification service)</li>
+          <li class="fc-item">UNUserNotificationCenter</li>
+          <li class="fc-item">Local & remote notifications</li>
+          <li class="fc-item">Notification extensions</li>
+          <li class="fc-item">Firebase Cloud Messaging (FCM)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--green);">
+        <div class="fc-top"><span class="fc-icon">📍</span><span class="fc-name">Location & Maps</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">CoreLocation, CLLocationManager</li>
+          <li class="fc-item">MapKit / MapKit SwiftUI</li>
+          <li class="fc-item">Geofencing, region monitoring</li>
+          <li class="fc-item">Background location updates</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--purple);">
+        <div class="fc-top"><span class="fc-icon">🤖</span><span class="fc-name">Core ML & Vision</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Core ML model integration</li>
+          <li class="fc-item">Create ML (train models)</li>
+          <li class="fc-item">Vision framework (face, text, objects)</li>
+          <li class="fc-item">Natural Language framework</li>
+          <li class="fc-item">On-device privacy-first AI</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--swift);">
+        <div class="fc-top"><span class="fc-icon">🔐</span><span class="fc-name">Authentication & Security</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Sign in with Apple</li>
+          <li class="fc-item">Face ID / Touch ID (LocalAuthentication)</li>
+          <li class="fc-item">CryptoKit</li>
+          <li class="fc-item">App Transport Security (ATS)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--teal);">
+        <div class="fc-top"><span class="fc-icon">💳</span><span class="fc-name">StoreKit & In-App Purchase</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">StoreKit 2 (async/await API)</li>
+          <li class="fc-item">Products, transactions, subscriptions</li>
+          <li class="fc-item">Receipt validation</li>
+          <li class="fc-item">RevenueCat (3rd party)</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--orange);">
+        <div class="fc-top"><span class="fc-icon">📸</span><span class="fc-name">Camera & Photos</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">AVFoundation (camera, audio, video)</li>
+          <li class="fc-item">PhotosUI — PHPickerViewController</li>
+          <li class="fc-item">AVCaptureSession</li>
+          <li class="fc-item">ImageIO, Core Image filters</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--indigo);">
+        <div class="fc-top"><span class="fc-icon">☁️</span><span class="fc-name">CloudKit & iCloud</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">CKContainer, CKDatabase</li>
+          <li class="fc-item">Public, private, shared databases</li>
+          <li class="fc-item">CloudKit Subscriptions (push)</li>
+          <li class="fc-item">SwiftData + CloudKit sync</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--pink);">
+        <div class="fc-top"><span class="fc-icon">🎮</span><span class="fc-name">GameKit & ARKit</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">GameCenter, leaderboards, achievements</li>
+          <li class="fc-item">ARKit — world tracking, plane detection</li>
+          <li class="fc-item">RealityKit — 3D rendering</li>
+          <li class="fc-item">SceneKit — 3D game engine</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 10: Testing -->
+<div class="stage green-theme" id="s10">
+  <div class="shdr" onclick="tog('s10')">
+    <span class="s-icon">🧪</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 10 · Testing</div>
+      <div class="s-title">Testing, CI/CD & Code Quality</div>
+      <div class="s-desc">Ship with confidence — professional-grade quality</div>
+      <div class="s-time">⏱ Month 8–11</div>
+    </div>
+    <div class="s-cnt">12 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">XCTest</div><div class="td">XCTestCase, setUp/tearDown, XCTAssert family, async testing, measure()</div></div>
+      <div class="tc"><div class="tn">Swift Testing (new)</div><div class="td">@Test macro, #expect, #require, @Suite, traits — Xcode 16 framework</div></div>
+      <div class="tc"><div class="tn">UI Testing (XCUITest)</div><div class="td">XCUIApplication, element queries, tap/swipe/type, accessibility IDs</div></div>
+      <div class="tc"><div class="tn">Mocking & Protocols</div><div class="td">Protocol-based mocks, dependency injection, MockNetworkClient pattern</div></div>
+      <div class="tc"><div class="tn">TCA Testing</div><div class="td">TestStore, send/receive actions, exhaustive state assertions</div></div>
+      <div class="tc"><div class="tn">Snapshot Testing</div><div class="td">swift-snapshot-testing library, view snapshot comparisons, regression</div></div>
+      <div class="tc"><div class="tn">Code Coverage</div><div class="td">Xcode coverage report, target thresholds, Slather for CI reports</div></div>
+      <div class="tc"><div class="tn">SwiftLint</div><div class="td">Enforce Swift style guide, custom rules, autocorrect, Xcode integration</div></div>
+      <div class="tc"><div class="tn">Xcode Cloud</div><div class="td">Apple's CI/CD, workflows, TestFlight integration, App Store distribution</div></div>
+      <div class="tc"><div class="tn">Fastlane</div><div class="td">Automate screenshots, beta builds, code signing, App Store uploads</div></div>
+      <div class="tc"><div class="tn">GitHub Actions for iOS</div><div class="td">xcodebuild, macOS runners, cache pods/SPM, simulator testing</div></div>
+      <div class="tc"><div class="tn">Performance Testing</div><div class="td">measure() blocks, XCTMetric, Instruments Time Profiler, memory usage</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== -->
+<!--   PHASE 4: PLATFORMS       -->
+<!-- ========================== -->
+<div class="phase" id="platforms">
+  <div class="phase-pill" style="background:linear-gradient(135deg,var(--green),var(--teal));">Phase 04 · Platforms & Expert (Month 12–18+)</div>
+  <div class="phase-line"></div>
+</div>
+
+<!-- STAGE 11: Multi-Platform -->
+<div class="stage teal-theme" id="s11">
+  <div class="shdr" onclick="tog('s11')">
+    <span class="s-icon">🌐</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 11 · Multi-Platform</div>
+      <div class="s-title">macOS · watchOS · tvOS · visionOS</div>
+      <div class="s-desc">One codebase, five platforms — SwiftUI makes it real</div>
+      <div class="s-time">⏱ Month 10–14</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="fgrid">
+      <div class="fc" style="border-top:3px solid var(--blue);">
+        <div class="fc-top"><span class="fc-icon">🖥️</span><span class="fc-name">macOS (AppKit)</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">AppKit vs SwiftUI for Mac</li>
+          <li class="fc-item">NSWindowController, NSViewController</li>
+          <li class="fc-item">Menu bar, toolbar, sidebar</li>
+          <li class="fc-item">Mac Catalyst (iPad → Mac)</li>
+          <li class="fc-item">Designed for iPad on M1/M2</li>
+          <li class="fc-item">Sandboxing, entitlements</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--pink);">
+        <div class="fc-top"><span class="fc-icon">⌚</span><span class="fc-name">watchOS</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">WatchKit → full SwiftUI</li>
+          <li class="fc-item">Complications (WidgetKit)</li>
+          <li class="fc-item">Health data (HealthKit)</li>
+          <li class="fc-item">WCSession (Watch ↔ iPhone)</li>
+          <li class="fc-item">Background refresh, navigation</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--orange);">
+        <div class="fc-top"><span class="fc-icon">📺</span><span class="fc-name">tvOS</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Focus engine (remote navigation)</li>
+          <li class="fc-item">TVUIKit, SwiftUI on tvOS</li>
+          <li class="fc-item">Top Shelf Extension</li>
+          <li class="fc-item">AVKit for video playback</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--purple);">
+        <div class="fc-top"><span class="fc-icon">🥽</span><span class="fc-name">visionOS (Vision Pro)</span><span class="fc-badge" style="background:rgba(175,82,222,0.1);color:var(--purple);">NEW</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Windows, volumes, spaces</li>
+          <li class="fc-item">RealityKit for 3D content</li>
+          <li class="fc-item">Hand tracking, eye tracking input</li>
+          <li class="fc-item">Immersive spaces, portals</li>
+          <li class="fc-item">Shared space vs full immersion</li>
+          <li class="fc-item">SwiftUI + RealityView</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--green);">
+        <div class="fc-top"><span class="fc-icon">🧩</span><span class="fc-name">Extensions & Widgets</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">WidgetKit — home/lock screen</li>
+          <li class="fc-item">Live Activities (Dynamic Island)</li>
+          <li class="fc-item">App Intents / Siri</li>
+          <li class="fc-item">Share Extension</li>
+          <li class="fc-item">Notification Content Extension</li>
+        </ul>
+      </div>
+      <div class="fc" style="border-top:3px solid var(--teal);">
+        <div class="fc-top"><span class="fc-icon">🌐</span><span class="fc-name">Server-Side Swift</span></div>
+        <ul class="fc-items">
+          <li class="fc-item">Vapor 4 (most popular)</li>
+          <li class="fc-item">Hummingbird 2 (lightweight)</li>
+          <li class="fc-item">Fluent ORM (Vapor)</li>
+          <li class="fc-item">Swift OpenAPI Generator</li>
+          <li class="fc-item">Deploy on Linux / Docker</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 12: App Store & Distribution -->
+<div class="stage yellow-theme" id="s12">
+  <div class="shdr" onclick="tog('s12')">
+    <span class="s-icon">🚀</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 12 · Distribution</div>
+      <div class="s-title">App Store & Distribution</div>
+      <div class="s-desc">Ship it — from code to millions of users</div>
+      <div class="s-time">⏱ Month 11–13</div>
+    </div>
+    <div class="s-cnt">10 topics</div><div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="tgrid">
+      <div class="tc"><div class="tn">App Store Connect</div><div class="td">App metadata, screenshots, ratings, in-app purchases, subscriptions mgmt</div></div>
+      <div class="tc"><div class="tn">Code Signing</div><div class="td">Certificates, provisioning profiles, distribution vs development, Xcode automatic</div></div>
+      <div class="tc"><div class="tn">TestFlight</div><div class="td">Internal testers (100), external beta (10,000), feedback, crash reports</div></div>
+      <div class="tc"><div class="tn">App Review Guidelines</div><div class="td">Human Interface Guidelines, common rejection reasons, appeal process</div></div>
+      <div class="tc"><div class="tn">Analytics & Crash Reporting</div><div class="td">Firebase Analytics, Crashlytics, Sentry, App Store Connect analytics</div></div>
+      <div class="tc"><div class="tn">App Store Optimization (ASO)</div><div class="td">Keywords, screenshots, preview videos, ratings strategy, A/B testing</div></div>
+      <div class="tc"><div class="tn">Privacy Manifest & Labels</div><div class="td">PrivacyInfo.xcprivacy, data use declarations, required reasons API</div></div>
+      <div class="tc"><div class="tn">Monetization</div><div class="td">StoreKit 2, subscriptions, one-time purchase, freemium, ads (AdMob)</div></div>
+      <div class="tc"><div class="tn">App Clips</div><div class="td">Lightweight app experience, 10MB limit, QR code / NFC / Safari launch</div></div>
+      <div class="tc"><div class="tn">Enterprise Distribution</div><div class="td">In-house apps, MDM, Apple Business Manager, ad-hoc distribution</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE 13: Expert & Career Paths -->
+<div class="stage swift-theme" id="s13">
+  <div class="shdr" onclick="tog('s13')">
+    <span class="s-icon">👑</span>
+    <div class="s-info">
+      <div class="s-tag">Stage 13 · Expert</div>
+      <div class="s-title">Expert Topics & Career Paths</div>
+      <div class="s-desc">Where great iOS developers become irreplaceable</div>
+      <div class="s-time">⏱ Month 14–18+</div>
+    </div>
+    <div class="s-arr">▾</div>
+  </div>
+  <div class="sbody">
+    <div class="ilabel">// EXPERT TOPICS</div>
+    <div class="tgrid">
+      <div class="tc"><div class="tn">Swift Compiler Internals</div><div class="td">SIL (Swift Intermediate Language), type checker, generics system</div></div>
+      <div class="tc"><div class="tn">Custom SwiftUI Layout</div><div class="td">Layout protocol, custom layout algorithms, ViewDimensions, guide lines</div></div>
+      <div class="tc"><div class="tn">Metal (GPU Programming)</div><div class="td">Metal shaders, MTLDevice, render pipeline, compute pipeline, game graphics</div></div>
+      <div class="tc"><div class="tn">Swift Concurrency Internals</div><div class="td">Executor, actor hopping, task priority, cooperative thread pool, Swift 6 migration</div></div>
+      <div class="tc"><div class="tn">Performance Profiling</div><div class="td">Instruments deep dive, hangs/hitches, energy impact, memory leaks, OOM</div></div>
+      <div class="tc"><div class="tn">Swift on Embedded</div><div class="td">Embedded Swift mode, bare-metal, Arduino-like boards — Swift 6 feature</div></div>
+      <div class="tc"><div class="tn">Reverse Engineering</div><div class="td">Hopper, class-dump, dyld, Objective-C runtime, symbol lookup</div></div>
+      <div class="tc"><div class="tn">Contributing to Swift OSS</div><div class="td">Swift Evolution (SE proposals), compiler contributions, Swift Forums</div></div>
+    </div>
+    <div class="ilabel">// CAREER PATHS</div>
+    <div class="cgrid">
+      <div class="ccard" style="border-color:rgba(240,81,56,0.2);">
+        <div class="ctitle" style="color:var(--swift);">📱 iOS Developer</div>
+        <div class="citem">SwiftUI + UIKit apps</div>
+        <div class="citem">App Store shipping</div>
+        <div class="citem">Most common path</div>
+        <div class="citem">Startup to FAANG</div>
+        <div class="citem">$120k–$200k+ salary</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(0,122,255,0.2);">
+        <div class="ctitle" style="color:var(--blue);">🖥️ macOS Developer</div>
+        <div class="citem">Desktop app development</div>
+        <div class="citem">AppKit + SwiftUI</div>
+        <div class="citem">Productivity tools</div>
+        <div class="citem">Developer tools market</div>
+        <div class="citem">Less competitive niche</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(175,82,222,0.2);">
+        <div class="ctitle" style="color:var(--purple);">🥽 visionOS Developer</div>
+        <div class="citem">Spatial computing</div>
+        <div class="citem">RealityKit / Reality Composer</div>
+        <div class="citem">3D UI experiences</div>
+        <div class="citem">First-mover advantage</div>
+        <div class="citem">Rarest & most exciting</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(52,199,89,0.2);">
+        <div class="ctitle" style="color:var(--green);">🤖 ML/AI Engineer (Apple)</div>
+        <div class="citem">Core ML model integration</div>
+        <div class="citem">On-device inference</div>
+        <div class="citem">Vision + NLP frameworks</div>
+        <div class="citem">Create ML training</div>
+        <div class="citem">Privacy-first AI</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(90,200,250,0.2);">
+        <div class="ctitle" style="color:var(--teal);">🌐 Server-Side Swift</div>
+        <div class="citem">Vapor / Hummingbird APIs</div>
+        <div class="citem">Full-stack Swift</div>
+        <div class="citem">Swift on Linux</div>
+        <div class="citem">Small but growing niche</div>
+        <div class="citem">Shared code with iOS</div>
+      </div>
+      <div class="ccard" style="border-color:rgba(255,45,85,0.2);">
+        <div class="ctitle" style="color:var(--pink);">🎮 Apple Game Developer</div>
+        <div class="citem">SpriteKit (2D games)</div>
+        <div class="citem">SceneKit / RealityKit (3D)</div>
+        <div class="citem">Metal (custom rendering)</div>
+        <div class="citem">GameKit (Game Center)</div>
+        <div class="citem">App Store games market</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="resources">
+  <h2>Essential Resources ✦</h2>
+  <div class="rgrid">
+    <a class="ra" href="https://developer.apple.com/documentation/swift" target="_blank"><span class="ri">📘</span><div><div class="rn">Apple Swift Docs</div><div class="rd">Official Swift reference</div></div></a>
+    <a class="ra" href="https://developer.apple.com/tutorials/swiftui" target="_blank"><span class="ri">✦</span><div><div class="rn">SwiftUI Tutorials</div><div class="rd">Apple's official guide</div></div></a>
+    <a class="ra" href="https://www.hackingwithswift.com" target="_blank"><span class="ri">🎓</span><div><div class="rn">Hacking with Swift</div><div class="rd">Best free Swift site</div></div></a>
+    <a class="ra" href="https://www.swift.org" target="_blank"><span class="ri">🦅</span><div><div class="rn">swift.org</div><div class="rd">Open source Swift</div></div></a>
+    <a class="ra" href="https://developer.apple.com/design/human-interface-guidelines" target="_blank"><span class="ri">🎨</span><div><div class="rn">HIG</div><div class="rd">Human Interface Guidelines</div></div></a>
+    <a class="ra" href="https://pointfree.co" target="_blank"><span class="ri">📺</span><div><div class="rn">Point-Free</div><div class="rd">Advanced Swift, TCA</div></div></a>
+    <a class="ra" href="https://www.avanderlee.com" target="_blank"><span class="ri">✍️</span><div><div class="rn">SwiftLee</div><div class="rd">In-depth Swift articles</div></div></a>
+    <a class="ra" href="https://docs.vapor.codes" target="_blank"><span class="ri">💧</span><div><div class="rn">Vapor Docs</div><div class="rd">Server-side Swift</div></div></a>
+    <a class="ra" href="https://github.com/nicklockwood/SwiftFormat" target="_blank"><span class="ri">🔧</span><div><div class="rn">SwiftFormat</div><div class="rd">Code formatter</div></div></a>
+    <a class="ra" href="https://github.com/realm/SwiftLint" target="_blank"><span class="ri">🔍</span><div><div class="rn">SwiftLint</div><div class="rd">Style enforcement</div></div></a>
+    <a class="ra" href="https://forums.swift.org" target="_blank"><span class="ri">💬</span><div><div class="rn">Swift Forums</div><div class="rd">Community & proposals</div></div></a>
+    <a class="ra" href="https://developer.apple.com/wwdc/" target="_blank"><span class="ri">🍎</span><div><div class="rn">WWDC Sessions</div><div class="rd">Apple's yearly videos</div></div></a>
+  </div>
+</div>
+
+<div class="footer">🦅 Swift Developer Roadmap 2026 · Zero to App Store · Save & Follow the Path 🍎</div>
+
+</div>
+
+<script>
+function tog(id){document.getElementById(id).classList.toggle('open');}
+function expandAll(){document.querySelectorAll('.stage').forEach(s=>s.classList.add('open'));}
+function collapseAll(){document.querySelectorAll('.stage').forEach(s=>s.classList.remove('open'));}
+function jump(phase){
+  collapseAll();
+  const map={
+    'core':['s1','s2','s3','s4'],
+    'uikit':['s5','s6'],
+    'advanced':['s7','s8','s9','s10'],
+    'platforms':['s11','s12','s13']
+  };
+  map[phase].forEach(id=>document.getElementById(id).classList.add('open'));
+  document.getElementById(map[phase][0]).scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('s1').classList.add('open');
+</script>
+</body>
+</html>
